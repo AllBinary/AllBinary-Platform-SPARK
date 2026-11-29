@@ -1,0 +1,148 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPSpark</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPSpark</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibrarySparkM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibrarySparkM</module>        
+
+        <module>../data/DataTableInterfacesSparkM</module>
+        
+        <module>../QueueJavaLibrarySparkM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibrarySparkM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibrarySparkM</module>
+
+        <module>../JavaUtilLibrarySparkM</module>
+        <module>../NullInitInfoJavaLibrarySparkM</module>        
+        <module>../InitInfoJavaLibrarySparkM</module>
+        <module>../PreLoaderHttpJavaLibrarySparkM</module>
+        
+        <module>../TagsBaseJavaLibrarySparkM</module>
+        <module>../CustomLoaderJavaLibrarySparkM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibrarySparkM</module>
+        <module>../logic/data/file/FileJavaLibrarySparkM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibrarySparkM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibrarySparkM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibrarySparkM</module>
+
+        <module>../VisualStyleJavaLibrarySparkM</module>
+
+        <module>../ConfigurationJavaLibrarySparkM</module>
+
+        <module>../VisualTransformBaseJavaLibrarySparkM</module>
+
+        <module>../CategoryBaseJavaLibrarySparkM</module>
+        <module>../CategoryJavaLibrarySparkM</module>
+
+        <module>../UserJavaLibrarySparkM</module>
+
+        <module>../PaymentGatewayBaseJavaLibrarySparkM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibrarySparkM</module>
+        <module>../PaymentGatewayJavaLibrarySparkM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibrarySparkM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibrarySparkM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibrarySparkM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibrarySparkM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibrarySparkM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibrarySparkM</module>
+        <module>../data/EntityOrderHistoryJavaLibrarySparkM</module>
+        <module>../data/EntityPaymentGatewayJavaLibrarySparkM</module>
+        <module>../data/EntityVisualTransformJavaLibrarySparkM</module>
+        <module>../data/EntityUserJavaLibrarySparkM</module>
+        <module>../data/EntityWorkflowJavaLibrarySparkM</module>
+
+        <module>../SMTPConfigurationJavaLibrarySparkM</module>
+        <module>../SMTPBaseJavaLibrarySparkM</module>
+
+        <module>../VisualTransformJavaLibrarySparkM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibrarySparkM</module>
+        <module>../GatewayJavaLibrarySparkM</module>
+        
+        <module>../WorkflowBaseJavaLibrarySparkM</module>
+        <module>../WorkflowJavaLibrarySparkM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibrarySparkM</module>
+        <module>../BlisketPreVOJavaLibrarySparkM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibrarySparkM</module>
+
+        <module>../UserCommerceJavaLibrarySparkM</module>
+
+        <module>../CustomizerValidatorsJavaLibrarySparkM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibrarySparkM</module>
+        <module>../BlisketBaseJavaLibrarySparkM</module>
+
+        <module>../logging/LoggingGAEAllSparkM</module>
+        <module>../BlisketJavaLibrarySparkM</module>
+        
+    </modules>
+
+</project>
+

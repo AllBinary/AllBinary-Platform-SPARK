@@ -1,0 +1,101 @@
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2022 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+--  Generated Code Do Not Modify
+
+
+with org.allbinary.canvas.Processor_Package; use org.allbinary.canvas.Processor_Package;
+with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.graphics.color.BasicColor_Package_References;
+with org.allbinary.graphics.paint.NullPaintable_Package; use org.allbinary.graphics.paint.NullPaintable_Package;
+with org.allbinary.image.ImageCacheFactory_Package; use org.allbinary.image.ImageCacheFactory_Package;
+
+package body org.allbinary.graphics.canvas.transition.progress.LazyProgressCanvas_Package is
+
+   package Processor_Package renames Standard.org.allbinary.canvas.Processor_Package;
+   package NullPaintable_Package renames Standard.org.allbinary.graphics.paint.NullPaintable_Package;
+   package ImageCacheFactory_Package renames Standard.org.allbinary.image.ImageCacheFactory_Package;
+   subtype BasicColor_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access;
+   function "=" (Left, Right : BasicColor_Access) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array;
+   function "=" (Left, Right : BasicColor_Access_Array) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access;
+   function "=" (Left, Right : BasicColor_Access_Array_Access) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array;
+   function "=" (Left, Right : BasicColor_Access_Array_Access_Array) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : BasicColor_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   procedure Initialize_Fields (This : in out LazyProgressCanvas'Class) is
+   begin
+      null;
+   end Initialize_Fields;
+
+
+   procedure Initialize (This : in out LazyProgressCanvas'Class; title : Unbounded_String; backgroundBasicColor_Param : access BasicColor_Package.BasicColor'Class; foregroundBasicColor_Param : access BasicColor_Package.BasicColor'Class) is
+      backgroundBasicColor : constant BasicColor_Access := BasicColor_Access (backgroundBasicColor_Param);
+      foregroundBasicColor : constant BasicColor_Access := BasicColor_Access (foregroundBasicColor_Param);
+   begin
+        ProgressCanvas_Package.Initialize (This, title, backgroundBasicColor, foregroundBasicColor);
+   end Initialize;
+
+   function Create (title : Unbounded_String; backgroundBasicColor_Param : access BasicColor_Package.BasicColor'Class; foregroundBasicColor_Param : access BasicColor_Package.BasicColor'Class) return LazyProgressCanvas_Access is
+      This : constant LazyProgressCanvas_Access := new LazyProgressCanvas;
+   begin
+      LazyProgressCanvas_Package.Initialize (This.all, title, backgroundBasicColor_Param, foregroundBasicColor_Param);
+      return This;
+   end Create;
+
+   procedure start (This : in out LazyProgressCanvas) is
+   begin
+        ProgressCanvas_Package.ProgressCanvas (This).start;
+        This.hasPainted := False;
+   end start;
+
+   procedure end_Id (This : in out LazyProgressCanvas) is
+   begin
+        begin
+            This.logUtil.putF (This.commonStrings.START, LazyProgressCanvas_Access'(This'Unchecked_Access), This.commonStrings.END_METHOD_NAME);
+            LazyProgressCanvas'Class (This).endActual;
+            This.paintable := This.GAUGE_PAINTABLE;
+            ImageCacheFactory_Package.getInstance.runTask;
+            ImageCacheFactory_Package.getInstance.progressEnded;
+        exception
+            when Java_Occurrence : others =>
+                declare
+                    e : Java_Throwable := Java_To_Throwable (Java_Occurrence);
+                begin
+            This.logUtil.putF (This.commonStrings.EXCEPTION_Id, LazyProgressCanvas_Access'(This'Unchecked_Access), This.commonStrings.END_METHOD_NAME);
+                end;
+        end;
+   end end_Id;
+
+   procedure inGame (This : in out LazyProgressCanvas) is
+   begin
+        This.inGameProcessor := Processor_Package.getInstance;
+   end inGame;
+
+   procedure endFromInitialLazyLoadingComplete (This : in out LazyProgressCanvas) is
+   begin
+        ProgressCanvas_Package.ProgressCanvas (This).endFromInitialLazyLoadingComplete;
+        This.paintable := NullPaintable_Package.getInstance;
+   end endFromInitialLazyLoadingComplete;
+
+   procedure endIfPaintedSinceStart (This : in out LazyProgressCanvas) is
+   begin
+        if ((This.paintable) = (This.GAUGE_PAINTABLE)) and then (This.hasPainted) then
+            LazyProgressCanvas'Class (This).endFromInitialLazyLoadingComplete;
+        end if;
+   end endIfPaintedSinceStart;
+
+end org.allbinary.graphics.canvas.transition.progress.LazyProgressCanvas_Package;
+
+

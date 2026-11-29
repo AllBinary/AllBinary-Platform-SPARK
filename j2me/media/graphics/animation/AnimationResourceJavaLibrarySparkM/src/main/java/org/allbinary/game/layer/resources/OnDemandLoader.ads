@@ -1,0 +1,145 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+with AllBinary_Java;
+limited with org.allbinary.game.layer.resources.OnDemandLoader_Package;
+package org.allbinary.game.layer.resources.OnDemandLoader_Package_References is
+   type OnDemandLoader_Access is access all org.allbinary.game.layer.resources.OnDemandLoader_Package.OnDemandLoader'Class;
+   type OnDemandLoader_Access_Array is array (Natural range <>) of OnDemandLoader_Access;
+   type OnDemandLoader_Access_Array_Access is access all OnDemandLoader_Access_Array;
+   type OnDemandLoader_Access_Array_Access_Array is array (Natural range <>) of OnDemandLoader_Access_Array_Access;
+   type OnDemandLoader_Access_Array_Access_Array_Access is access all OnDemandLoader_Access_Array_Access_Array;
+   type OnDemandLoader_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : OnDemandLoader_Access_Array_Access;
+   end record;
+   function Java_Box (Value : OnDemandLoader_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new OnDemandLoader_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_OnDemandLoader_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return OnDemandLoader_Access_Array_Access is (if Value /= null and then Value.all in OnDemandLoader_Access_Array_Object'Class then OnDemandLoader_Access_Array_Object'Class (Value.all).Value else null);
+   type OnDemandLoader_Access_Array_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : OnDemandLoader_Access_Array_Access_Array_Access;
+   end record;
+   function Java_Box (Value : OnDemandLoader_Access_Array_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new OnDemandLoader_Access_Array_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_OnDemandLoader_Access_Array_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return OnDemandLoader_Access_Array_Access_Array_Access is (if Value /= null and then Value.all in OnDemandLoader_Access_Array_Access_Array_Object'Class then OnDemandLoader_Access_Array_Access_Array_Object'Class (Value.all).Value else null);
+end org.allbinary.game.layer.resources.OnDemandLoader_Package_References;
+
+with org.allbinary.game.layer.resources.OnDemandLoader_Package_References;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Strings.Maps.Constants;
+with Ada.Characters.Handling;
+with Ada.Exceptions;
+with Ada.Numerics.Long_Elementary_Functions;
+with Ada.Tags;
+with Ada.Text_IO;
+with AllBinary_Java; use AllBinary_Java;
+limited with org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package;
+with org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package_References;
+limited with org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package;
+with org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package_References;
+limited with org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package;
+with org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package_References;
+limited with org.allbinary.image.ImageCache_Package;
+with org.allbinary.image.ImageCache_Package_References;
+limited with org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package;
+with org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package_References;
+
+package org.allbinary.game.layer.resources.OnDemandLoader_Package is
+
+   package BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package renames Standard.org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package;
+   package GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package renames Standard.org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package;
+   package LayerPlacementInterfaceBasicArrayListFactoryInterface_Package renames Standard.org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package;
+   package ImageCache_Package renames Standard.org.allbinary.image.ImageCache_Package;
+   package Reference_Types is
+   subtype BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access is org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package_References.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access;
+   use type BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access;
+   subtype BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array is org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package_References.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array;
+   use type BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array;
+   subtype BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access is org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package_References.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access;
+   use type BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access;
+   subtype BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access_Array is org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package_References.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access_Array;
+   use type BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access_Array;
+   subtype BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access_Array_Access is org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package_References.BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access_Array_Access;
+   use type BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access_Array_Access_Array_Access;
+   subtype GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access is org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package_References.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access;
+   use type GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access;
+   subtype GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array is org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package_References.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array;
+   use type GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array;
+   subtype GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access is org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package_References.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access;
+   use type GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access;
+   subtype GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access_Array is org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package_References.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access_Array;
+   use type GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access_Array;
+   subtype GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access_Array_Access is org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package_References.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access_Array_Access;
+   use type GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access_Array_Access_Array_Access;
+   subtype LayerPlacementInterfaceBasicArrayListFactoryInterface_Access is org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package_References.LayerPlacementInterfaceBasicArrayListFactoryInterface_Access;
+   use type LayerPlacementInterfaceBasicArrayListFactoryInterface_Access;
+   subtype LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array is org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package_References.LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array;
+   use type LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array;
+   subtype LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access is org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package_References.LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access;
+   use type LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access;
+   subtype LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access_Array is org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package_References.LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access_Array;
+   use type LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access_Array;
+   subtype LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access_Array_Access is org.allbinary.game.layer.LayerPlacementInterfaceBasicArrayListFactoryInterface_Package_References.LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access_Array_Access;
+   use type LayerPlacementInterfaceBasicArrayListFactoryInterface_Access_Array_Access_Array_Access;
+   subtype ImageCache_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access;
+   use type ImageCache_Access;
+   subtype ImageCache_Access_Array is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array;
+   use type ImageCache_Access_Array;
+   subtype ImageCache_Access_Array_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array_Access;
+   use type ImageCache_Access_Array_Access;
+   subtype ImageCache_Access_Array_Access_Array is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array_Access_Array;
+   use type ImageCache_Access_Array_Access_Array;
+   subtype ImageCache_Access_Array_Access_Array_Access is org.allbinary.image.ImageCache_Package_References.ImageCache_Access_Array_Access_Array_Access;
+   use type ImageCache_Access_Array_Access_Array_Access;
+   subtype OnDemandResourcesFactory_Access is org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package_References.OnDemandResourcesFactory_Access;
+   use type OnDemandResourcesFactory_Access;
+   subtype OnDemandResourcesFactory_Access_Array is org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package_References.OnDemandResourcesFactory_Access_Array;
+   use type OnDemandResourcesFactory_Access_Array;
+   subtype OnDemandResourcesFactory_Access_Array_Access is org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package_References.OnDemandResourcesFactory_Access_Array_Access;
+   use type OnDemandResourcesFactory_Access_Array_Access;
+   subtype OnDemandResourcesFactory_Access_Array_Access_Array is org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package_References.OnDemandResourcesFactory_Access_Array_Access_Array;
+   use type OnDemandResourcesFactory_Access_Array_Access_Array;
+   subtype OnDemandResourcesFactory_Access_Array_Access_Array_Access is org.allbinary.game.layer.resources.OnDemandResourcesFactory_Package_References.OnDemandResourcesFactory_Access_Array_Access_Array_Access;
+   use type OnDemandResourcesFactory_Access_Array_Access_Array_Access;
+   end Reference_Types;
+   use Reference_Types;
+
+
+   subtype OnDemandLoader_Access is org.allbinary.game.layer.resources.OnDemandLoader_Package_References.OnDemandLoader_Access;
+   function "=" (Left, Right : OnDemandLoader_Access) return Boolean renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References."=";
+   subtype OnDemandLoader_Access_Array is org.allbinary.game.layer.resources.OnDemandLoader_Package_References.OnDemandLoader_Access_Array;
+   function "=" (Left, Right : OnDemandLoader_Access_Array) return Boolean renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References."=";
+   subtype OnDemandLoader_Access_Array_Access is org.allbinary.game.layer.resources.OnDemandLoader_Package_References.OnDemandLoader_Access_Array_Access;
+   function "=" (Left, Right : OnDemandLoader_Access_Array_Access) return Boolean renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References."=";
+   function Java_Box (Value : OnDemandLoader_Access_Array_Access) return Java_Object_Access renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References.Java_Box;
+   function Java_Unbox_OnDemandLoader_Access_Array (Value : access Java_Object'Class) return OnDemandLoader_Access_Array_Access renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References.Java_Unbox_OnDemandLoader_Access_Array;
+   subtype OnDemandLoader_Access_Array_Access_Array is org.allbinary.game.layer.resources.OnDemandLoader_Package_References.OnDemandLoader_Access_Array_Access_Array;
+   function "=" (Left, Right : OnDemandLoader_Access_Array_Access_Array) return Boolean renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References."=";
+   subtype OnDemandLoader_Access_Array_Access_Array_Access is org.allbinary.game.layer.resources.OnDemandLoader_Package_References.OnDemandLoader_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : OnDemandLoader_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References."=";
+   function Java_Box (Value : OnDemandLoader_Access_Array_Access_Array_Access) return Java_Object_Access renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References.Java_Box;
+   function Java_Unbox_OnDemandLoader_Access_Array_Access_Array (Value : access Java_Object'Class) return OnDemandLoader_Access_Array_Access_Array_Access renames org.allbinary.game.layer.resources.OnDemandLoader_Package_References.Java_Unbox_OnDemandLoader_Access_Array_Access_Array;
+
+   type OnDemandLoader is new Java_Object with record
+      onDemandResourcesFactory : OnDemandResourcesFactory_Access;
+      gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory : GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Access;
+      resourceAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory_Access;
+   end record;
+
+   procedure Initialize (This : in out OnDemandLoader'Class; onDemandResourcesFactory_Param : access OnDemandResourcesFactory_Package.OnDemandResourcesFactory'Class; gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Param : access GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory'Class; resourceAnimationInterfaceFactoryInterfaceFactory_Param : access BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package.BaseResourceAnimationInterfaceFactoryInterfaceFactory'Class);
+   function Create (onDemandResourcesFactory_Param : access OnDemandResourcesFactory_Package.OnDemandResourcesFactory'Class; gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Param : access GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_Package.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory'Class; resourceAnimationInterfaceFactoryInterfaceFactory_Param : access BaseResourceAnimationInterfaceFactoryInterfaceFactory_Package.BaseResourceAnimationInterfaceFactoryInterfaceFactory'Class) return OnDemandLoader_Access;
+   procedure init (This : in out OnDemandLoader; imageCache_Param : access ImageCache_Package.ImageCache'Class; level : Integer; loadingString : Unbounded_String);
+   procedure initAll (This : in out OnDemandLoader; imageCache_Param : access ImageCache_Package.ImageCache'Class; loadingString : Unbounded_String);
+   procedure initLevel (This : in out OnDemandLoader; layerPlacementInterfaceBasicArrayListFactoryInterface_Param : access LayerPlacementInterfaceBasicArrayListFactoryInterface_Package.LayerPlacementInterfaceBasicArrayListFactoryInterface'Class; imageCache_Param : access ImageCache_Package.ImageCache'Class; level : Integer; loadingString : Unbounded_String);
+
+end org.allbinary.game.layer.resources.OnDemandLoader_Package;
+
+

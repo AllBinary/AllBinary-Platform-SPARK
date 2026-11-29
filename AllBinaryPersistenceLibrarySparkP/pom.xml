@@ -1,0 +1,59 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryPersistenceLibraryPSpark</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryPersistenceLibraryPSpark</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+        <!--
+        -->
+        <module>../allbinary_src/cache/AllBinaryCacheLibrarySparkM</module>
+        <module>../allbinary_src/PermutationsJavaLibrarySparkM</module>
+        <module>../allbinary_src/logic/BasePreloaderFileJavaLibrarySparkM</module>
+        <module>../allbinary_src/logic/data/file/FileJavaLibrarySparkM</module>
+        <module>../allbinary_src/logic/data/file/FileJ2SEJavaLibrarySparkM</module>
+<!--        <module>../allbinary_src/data/DataJavaLibrarySparkM</module>-->
+<!--        <module>../allbinary_src/logic/data/file/FileUnamedJavaLibrarySparkM</module>
+        <module>../allbinary_src/logic/data/file/FileAdvancedJavaLibrarySparkM</module>-->
+<!--        <module>../allbinary_src/PreLoaderJavaLibrarySparkM</module>-->
+<!--        <module>../allbinary_src/FileInitInfoJavaLibrarySparkM</module>
+        <module>../allbinary_src/PreLoaderFileJavaLibrarySparkM</module>
+        <module>../allbinary_src/PreLoaderLicenseJavaLibrarySparkM</module>-->
+        <module>../j2me/PCResourceLibrarySparkM</module>
+        <module>../j2me/ProgressJ2MEJavaLibrarySparkM</module>
+        <module>../allbinary_src/licensing/ClientInfoBaseJavaLibrarySparkM</module>
+<!--        <module>../allbinary_src/licensing/RemoteXmlRpcJavaLibrarySparkM</module>
+        <module>../allbinary_src/licensing/LicenseClientJavaLibrarySparkM</module>-->
+
+        <!--
+        <module>../allbinary_src/PreLoaderLicenseJavaLibrarySparkM</module>
+        -->
+    </modules>
+
+</project>
+

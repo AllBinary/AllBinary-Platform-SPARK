@@ -1,0 +1,124 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+
+
+package body org.allbinary.input.automation.module.generic_Id.configuration.profile.actions.script.ActionScriptItemJPanel_Package is
+
+   procedure Initialize_Fields (This : in out ActionScriptItemJPanel'Class) is
+   begin
+      null;
+      This.childActionScriptConditionJPanel := null;
+      This.newActionScriptConditionJPanel := null;
+      This.newActionScriptInputJPanel := null;
+      This.removeJPanel := null;
+      This.scriptItemJPanel := null;
+   end Initialize_Fields;
+
+
+   procedure Initialize (This : in out ActionScriptItemJPanel'Class) is
+   begin
+      Initialize_Fields (This);
+        ActionScriptItemJPanel'Class (This).initComponents;
+   end Initialize;
+
+   function Create return ActionScriptItemJPanel_Access is
+      This : constant ActionScriptItemJPanel_Access := new ActionScriptItemJPanel;
+   begin
+      ActionScriptItemJPanel_Package.Initialize (This.all);
+      return This;
+   end Create;
+
+   function getNewActionScriptInputJPanel (This : in out ActionScriptItemJPanel) return JPanel_Access is
+   begin
+        return This.newActionScriptInputJPanel;
+   end getNewActionScriptInputJPanel;
+
+   procedure setNewActionScriptInputJPanel (This : in out ActionScriptItemJPanel; newActionScriptInputJPanel_Param : access JPanel_Package.JPanel'Class) is
+      newActionScriptInputJPanel : constant JPanel_Access := JPanel_Access (newActionScriptInputJPanel_Param);
+   begin
+        This.newActionScriptInputJPanel := newActionScriptInputJPanel;
+   end setNewActionScriptInputJPanel;
+
+   function getRemoveJPanel (This : in out ActionScriptItemJPanel) return JPanel_Access is
+   begin
+        return This.removeJPanel;
+   end getRemoveJPanel;
+
+   procedure setRemoveJPanel (This : in out ActionScriptItemJPanel; removeJPanel_Param : access JPanel_Package.JPanel'Class) is
+      removeJPanel : constant JPanel_Access := JPanel_Access (removeJPanel_Param);
+   begin
+        This.removeJPanel := removeJPanel;
+   end setRemoveJPanel;
+
+   function getScriptItemJPanel (This : in out ActionScriptItemJPanel) return JPanel_Access is
+   begin
+        return This.scriptItemJPanel;
+   end getScriptItemJPanel;
+
+   procedure setScriptItemJPanel (This : in out ActionScriptItemJPanel; scriptItemJPanel_Param : access JPanel_Package.JPanel'Class) is
+      scriptItemJPanel : constant JPanel_Access := JPanel_Access (scriptItemJPanel_Param);
+   begin
+        This.scriptItemJPanel := scriptItemJPanel;
+   end setScriptItemJPanel;
+
+   function getNewActionScriptConditionJPanel (This : in out ActionScriptItemJPanel) return JPanel_Access is
+   begin
+        return This.newActionScriptConditionJPanel;
+   end getNewActionScriptConditionJPanel;
+
+   procedure setNewActionScriptConditionJPanel (This : in out ActionScriptItemJPanel; newActionScriptConditionJPanel_Param : access JPanel_Package.JPanel'Class) is
+      newActionScriptConditionJPanel : constant JPanel_Access := JPanel_Access (newActionScriptConditionJPanel_Param);
+   begin
+        This.newActionScriptConditionJPanel := newActionScriptConditionJPanel;
+   end setNewActionScriptConditionJPanel;
+
+   function getChildActionScriptConditionJPanel (This : in out ActionScriptItemJPanel) return JPanel_Access is
+   begin
+        return This.childActionScriptConditionJPanel;
+   end getChildActionScriptConditionJPanel;
+
+   procedure setChildActionScriptConditionJPanel (This : in out ActionScriptItemJPanel; childActionScriptConditionJPanel_Param : access JPanel_Package.JPanel'Class) is
+      childActionScriptConditionJPanel : constant JPanel_Access := JPanel_Access (childActionScriptConditionJPanel_Param);
+   begin
+        This.childActionScriptConditionJPanel := childActionScriptConditionJPanel;
+   end setChildActionScriptConditionJPanel;
+
+   procedure initComponents (This : in out ActionScriptItemJPanel) is
+      childActionScriptConditionJPanelLayout : GroupLayout_Access;
+      layout : GroupLayout_Access;
+   begin
+        This.newActionScriptInputJPanel := JPanel_Package.Create;
+        This.childActionScriptConditionJPanel := JPanel_Package.Create;
+        This.newActionScriptConditionJPanel := JPanel_Package.Create;
+        This.scriptItemJPanel := JPanel_Package.Create;
+        This.removeJPanel := JPanel_Package.Create;
+        This.newActionScriptInputJPanel.setLayout (GridLayout_Package.Create (1, 0));
+        childActionScriptConditionJPanelLayout := GroupLayout_Package.Create (This.childActionScriptConditionJPanel);
+        This.childActionScriptConditionJPanel.setLayout (childActionScriptConditionJPanelLayout);
+        childActionScriptConditionJPanelLayout.setHorizontalGroup (childActionScriptConditionJPanelLayout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addGap (0, 229, Short_Integer'Last));
+        childActionScriptConditionJPanelLayout.setVerticalGroup (childActionScriptConditionJPanelLayout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addGap (0, 8, Short_Integer'Last));
+        This.newActionScriptConditionJPanel.setLayout (GridLayout_Package.Create (1, 0));
+        This.scriptItemJPanel.setLayout (GridLayout_Package.Create (1, 1));
+        This.removeJPanel.setLayout (GridLayout_Package.Create (1, 1));
+        This.removeJPanel.setMinimumSize (Dimension_Package.Create (30, 20));
+        layout := GroupLayout_Package.Create (ActionScriptItemJPanel_Access'(This'Unchecked_Access));
+        ActionScriptItemJPanel'Class (This).setLayout (layout);
+        layout.setHorizontalGroup (layout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addGroup (layout.createSequentialGroup.addComponent (This.scriptItemJPanel, GroupLayout_Package.PREFERRED_SIZE, 167, GroupLayout_Package.PREFERRED_SIZE).addPreferredGap (LayoutStyle_Package.ComponentPlacement.RELATED).addComponent (This.removeJPanel, GroupLayout_Package.DEFAULT_SIZE, 56, Short_Integer'Last)).addComponent (This.newActionScriptInputJPanel, GroupLayout_Package.DEFAULT_SIZE, 229, Short_Integer'Last).addComponent (This.newActionScriptConditionJPanel, GroupLayout_Package.DEFAULT_SIZE, 229, Short_Integer'Last).addComponent (This.childActionScriptConditionJPanel, GroupLayout_Package.DEFAULT_SIZE, GroupLayout_Package.DEFAULT_SIZE, Short_Integer'Last));
+        layout.setVerticalGroup (layout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addGroup (layout.createSequentialGroup.addGroup (layout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addComponent (This.scriptItemJPanel, GroupLayout_Package.DEFAULT_SIZE, 31, Short_Integer'Last).addComponent (This.removeJPanel, GroupLayout_Package.Alignment.TRAILING, GroupLayout_Package.DEFAULT_SIZE, 31, Short_Integer'Last)).addPreferredGap (LayoutStyle_Package.ComponentPlacement.RELATED).addComponent (This.childActionScriptConditionJPanel, GroupLayout_Package.PREFERRED_SIZE, GroupLayout_Package.DEFAULT_SIZE, GroupLayout_Package.PREFERRED_SIZE).addPreferredGap (LayoutStyle_Package.ComponentPlacement.RELATED).addComponent (This.newActionScriptConditionJPanel, GroupLayout_Package.PREFERRED_SIZE, 28, GroupLayout_Package.PREFERRED_SIZE).addPreferredGap (LayoutStyle_Package.ComponentPlacement.RELATED).addComponent (This.newActionScriptInputJPanel, GroupLayout_Package.PREFERRED_SIZE, 30, GroupLayout_Package.PREFERRED_SIZE)));
+   end initComponents;
+
+end org.allbinary.input.automation.module.generic_Id.configuration.profile.actions.script.ActionScriptItemJPanel_Package;
+
+

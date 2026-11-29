@@ -1,0 +1,111 @@
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2025 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+--  Generated Code Do Not Modify
+
+package org.allbinary.logic.math.J2SEMath_SPARK with SPARK_Mode => On is
+   procedure abs_Id_SPARK (value : Float; Java_Result : out Float);
+   procedure absdouble_SPARK (value : Long_Float; Java_Result : out Long_Float);
+end org.allbinary.logic.math.J2SEMath_SPARK;
+
+with AllBinary_Java; use AllBinary_Java;
+package body org.allbinary.logic.math.J2SEMath_SPARK with SPARK_Mode => On is
+
+   procedure abs_Id_SPARK (value : Float; Java_Result : out Float) is
+   begin
+        Java_Result := (if ((value) < (0.0)) then -(value) else value);
+        return;
+   end abs_Id_SPARK;
+
+   procedure absdouble_SPARK (value : Long_Float; Java_Result : out Long_Float) is
+   begin
+        Java_Result := (if ((value) < (0.0)) then -(value) else value);
+        return;
+   end absdouble_SPARK;
+
+end org.allbinary.logic.math.J2SEMath_SPARK;
+
+with org.allbinary.logic.math.J2SEMath_SPARK;
+
+
+package body org.allbinary.logic.math.J2SEMath_Package is
+
+   procedure Initialize_Fields (This : in out J2SEMath'Class) is
+   begin
+      null;
+   end Initialize_Fields;
+
+   procedure Initialize (This : in out J2SEMath'Class) is
+   begin
+      Initialize_Fields (This);
+   end Initialize;
+
+   function Create return J2SEMath_Access is
+      This : constant J2SEMath_Access := new J2SEMath;
+   begin
+      J2SEMath_Package.Initialize (This.all);
+      return This;
+   end Create;
+
+
+   function getInstance return J2SEMath_Access is
+   begin
+        return J2SEMath_Package.instance;
+   end getInstance;
+
+   function round (This : in out J2SEMath; value : Float) return Integer is
+   begin
+        return Integer (Float'Rounding (value));
+   end round;
+
+   function abs_Id (This : in out J2SEMath; value : Float) return Float is
+      Java_Result : Float;
+   begin
+        Standard.org.allbinary.logic.math.J2SEMath_SPARK.abs_Id_SPARK (value, Java_Result);
+        return Java_Result;
+   end abs_Id;
+
+   function absdouble (This : in out J2SEMath; value : Long_Float) return Long_Float is
+      Java_Result : Long_Float;
+   begin
+        Standard.org.allbinary.logic.math.J2SEMath_SPARK.absdouble_SPARK (value, Java_Result);
+        return Java_Result;
+   end absdouble;
+
+   procedure round (This : in out J2SEMath; value : Float) is
+      Java_Result : constant Integer := J2SEMath'Class (This).round (value => value);
+      pragma Unreferenced (Java_Result);
+   begin
+      null;
+   end round;
+
+   procedure abs_Id (This : in out J2SEMath; value : Float) is
+      Java_Result : constant Float := J2SEMath'Class (This).abs_Id (value => value);
+      pragma Unreferenced (Java_Result);
+   begin
+      null;
+   end abs_Id;
+
+   procedure absdouble (This : in out J2SEMath; value : Long_Float) is
+      Java_Result : constant Long_Float := J2SEMath'Class (This).absdouble (value => value);
+      pragma Unreferenced (Java_Result);
+   begin
+      null;
+   end absdouble;
+
+begin
+   null;
+   instance := J2SEMath_Package.Create;
+
+end org.allbinary.logic.math.J2SEMath_Package;
+
+

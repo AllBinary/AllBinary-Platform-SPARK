@@ -1,0 +1,115 @@
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2022 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+--  Generated Code Do Not Modify
+
+package org.allbinary.platform.graphics.PlatformBitmapBase_SPARK with SPARK_Mode => On is
+   procedure getWidth_SPARK (Java_Result : out Integer);
+   procedure getHeight_SPARK (Java_Result : out Integer);
+end org.allbinary.platform.graphics.PlatformBitmapBase_SPARK;
+
+with AllBinary_Java; use AllBinary_Java;
+package body org.allbinary.platform.graphics.PlatformBitmapBase_SPARK with SPARK_Mode => On is
+
+   procedure getWidth_SPARK (Java_Result : out Integer) is
+   begin
+        Java_Result := 0;
+        return;
+   end getWidth_SPARK;
+
+   procedure getHeight_SPARK (Java_Result : out Integer) is
+   begin
+        Java_Result := 0;
+        return;
+   end getHeight_SPARK;
+
+end org.allbinary.platform.graphics.PlatformBitmapBase_SPARK;
+
+with org.allbinary.platform.graphics.PlatformBitmapBase_SPARK;
+
+with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_Package;
+with javax.microedition.lcdui.Image_Package_References;
+with javax.microedition.lcdui.NullImage_Package; use javax.microedition.lcdui.NullImage_Package;
+with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.graphics.color.BasicColor_Package_References;
+with org.allbinary.graphics.color.BasicColorFactory_Package; use org.allbinary.graphics.color.BasicColorFactory_Package;
+
+package body org.allbinary.platform.graphics.PlatformBitmapBase_Package is
+
+   package NullImage_Package renames Standard.javax.microedition.lcdui.NullImage_Package;
+   package BasicColorFactory_Package renames Standard.org.allbinary.graphics.color.BasicColorFactory_Package;
+   subtype Image_Access is javax.microedition.lcdui.Image_Package_References.Image_Access;
+   function "=" (Left, Right : Image_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array;
+   function "=" (Left, Right : Image_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access;
+   function "=" (Left, Right : Image_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access_Array is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array;
+   function "=" (Left, Right : Image_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype Image_Access_Array_Access_Array_Access is javax.microedition.lcdui.Image_Package_References.Image_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Image_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Image_Package_References."=";
+   subtype BasicColor_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access;
+   function "=" (Left, Right : BasicColor_Access) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array;
+   function "=" (Left, Right : BasicColor_Access_Array) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access;
+   function "=" (Left, Right : BasicColor_Access_Array_Access) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array;
+   function "=" (Left, Right : BasicColor_Access_Array_Access_Array) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   subtype BasicColor_Access_Array_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : BasicColor_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.graphics.color.BasicColor_Package_References."=";
+   procedure Initialize_Fields (This : in out PlatformBitmapBase'Class) is
+   begin
+      null;
+      This.alpha := 255;
+      This.basicColor := BasicColor_Access (BasicColorFactory_Package.getInstance.NULL_COLOR);
+   end Initialize_Fields;
+
+   procedure Initialize (This : in out PlatformBitmapBase'Class) is
+   begin
+      Initialize_Fields (This);
+   end Initialize;
+
+   function Create return PlatformBitmapBase_Access is
+      This : constant PlatformBitmapBase_Access := new PlatformBitmapBase;
+   begin
+      PlatformBitmapBase_Package.Initialize (This.all);
+      return This;
+   end Create;
+
+
+   function getWidth (This : in out PlatformBitmapBase) return Integer is
+      Java_Result : Integer;
+   begin
+        Standard.org.allbinary.platform.graphics.PlatformBitmapBase_SPARK.getWidth_SPARK (Java_Result);
+        return Java_Result;
+   end getWidth;
+
+   function getHeight (This : in out PlatformBitmapBase) return Integer is
+      Java_Result : Integer;
+   begin
+        Standard.org.allbinary.platform.graphics.PlatformBitmapBase_SPARK.getHeight_SPARK (Java_Result);
+        return Java_Result;
+   end getHeight;
+
+   function getImage (This : in out PlatformBitmapBase) return Image_Access is
+   begin
+        return Image_Access (NullImage_Package.NULL_IMAGE);
+   end getImage;
+
+begin
+   null;
+   NULL_PLATFORM_BITMAP_BASE := PlatformBitmapBase_Package.Create;
+
+end org.allbinary.platform.graphics.PlatformBitmapBase_Package;
+
+

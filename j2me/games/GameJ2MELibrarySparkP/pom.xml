@@ -1,0 +1,191 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMSpark</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMSpark</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+<!--        <module>../../android/AndroidUtilJavaLibrarySparkM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibrarySparkM</module>
+        <!--
+        <module>../../../../working_thirdparty/security/BouncyCastleDESJavaLibrarySparkM</module>
+        <module>../../../../working_thirdparty/communication/XmlRpc/XmlRpcJavaLibrarySparkM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibrarySparkM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibrarySparkM</module>
+<!--        <module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibrarySparkM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibrarySparkM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibrarySparkM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibrarySparkM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibrarySparkM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibrarySparkM</module>
+
+        <module>../../DebugJavaLibrarySparkM</module>             
+        <module>../../ResourceLibrarySparkM</module>
+        <module>../../ResourceJ2MEJavaLibrarySparkM</module>
+<!--        <module>../../AndroidResourceLibrarySparkM</module>-->
+<!--        <module>../../../allbinary_src/hardware/AndroidSystemJavaLibrarySparkM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibrarySparkM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibrarySparkM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibrarySparkM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibrarySparkM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibrarySparkM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibrarySparkM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibrarySparkM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibrarySparkM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibrarySparkM</module>
+
+        <module>../../media/graphics/animation/AnimationLibrarySparkM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibrarySparkM</module>
+
+        <module>../../games/GameInputLibrarySparkM</module>
+
+        <module>../../games/GameScoresBaseJavaLibrarySparkM</module>
+        <module>../../games/GameScoresBaseJ2MELibrarySparkM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibrarySparkM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibrarySparkM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibrarySparkM</module>   
+        <module>../../games/GameConfigurationJavaLibrarySparkM</module>
+
+        <module>../../games/GameIntermissionLibrarySparkM</module>
+
+        <module>../../GroupLibrarySparkM</module>
+
+        <module>../../input/NoSensorJavaLibrarySparkM</module>
+
+        <module>../../input/AllBinarySensorJavaLibrarySparkM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibrarySparkM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibrarySparkM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibrarySparkM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibrarySparkM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibrarySparkM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibrarySparkM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibrarySparkM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibrarySparkM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibrarySparkM</module>
+        <module>../../input/MotionGestureJavaLibrarySparkM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibrarySparkM</module>
+
+        <module>../../games/GameInputPersistanceLibrarySparkM</module>
+        <module>../../games/GameInputNoPersistanceLibrarySparkM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibrarySparkM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibrarySparkM</module>
+        <module>../../input/NoGyroSensorJavaLibrarySparkM</module>
+        <module>../../input/JSEGyroSensorJavaLibrarySparkM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibrarySparkM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibrarySparkM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibrarySparkM</module>
+        <module>../../media/sound/NoPlayerJavaLibrarySparkM</module>
+        <module>../../media/sound/SoundJ2MELibrarySparkM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibrarySparkM</module>
+        <module>../../media/motion/NoVibrateJavaLibrarySparkM</module>
+<!--        <module>../../media/motion/VibrateAndroidJavaLibrarySparkM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibrarySparkM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibrarySparkM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibrarySparkM</module>
+        
+        <module>../../media/graphics/FormJavaLibrarySparkM</module>
+        <module>../../media/graphics/FormBaseJavaLibrarySparkM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibrarySparkM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibrarySparkM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibrarySparkM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibrarySparkM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibrarySparkM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibrarySparkM</module>
+        <module>../../games/GameResourceJavaLibrarySparkM</module>
+        <module>../../games/GameSoundsJavaLibrarySparkM</module>
+
+        <module>../../input/TouchInputLibrarySparkP</module>
+
+        <module>../../media/MediaDataSparkM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibrarySparkM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibrarySparkM</module>
+<!--        <module>../../../allbinary_src/content/ContentAndroidJavaLibrarySparkM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibrarySparkM</module>
+
+        <module>../../FullScreenNoneJavaLibrarySparkM</module>
+        <!--
+        <module>../../FullScreenJavaLibrarySparkM</module>
+        -->
+
+        <module>../../../physics/VelocityLibrarySparkM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibrarySparkM</module>
+
+        <module>../../lib/TrigJ2MELibrarySparkM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibrarySparkM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibrarySparkM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibrarySparkM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibrarySparkM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibrarySparkM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibrarySparkM</module>
+
+        <module>../GameNotificationJavaLibrarySparkM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibrarySparkM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibrarySparkM</module>
+        <module>../SWTJavaLibrarySparkM</module>
+        <module>../GameJ2MELibrarySparkM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOSparkM</module>
+        -->
+    
+    </modules>
+
+</project>

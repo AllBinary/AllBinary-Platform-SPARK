@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMSpark</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMSpark</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibrarySparkM</module>
+        <module>../TempBaseJavaLibrarySparkM</module>
+        
+        <module>../../allbinary_src/LogSparkM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcSparkM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibrarySparkM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibrarySparkM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibrarySparkM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibrarySparkM</module>
+
+        <module>../ExceptionHTMLJavaLibrarySparkM</module>
+        <module>../J2MEExceptionLibrarySparkM</module>
+        <module>../../allbinary_src/J2SEExceptionLibrarySparkM</module>
+        <module>../J2MEUtilJavaLibrarySparkM</module>
+        <module>../J2MEColorJavaLibrarySparkM</module>
+        <module>../EventJ2MELibrarySparkM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibrarySparkM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibrarySparkM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibrarySparkM</module>
+<!--        <module>../../allbinary_src/LogAndroidJavaLibrarySparkM</module>-->
+        <module>../logging/LoggingNoneSparkM</module>
+        <module>../logging/LoggingJ2MEAllSparkM</module>
+        <module>../logging/LoggingJ2MEExceptionSparkM</module>
+<!--        <module>../logging/LoggingAndroidAllSparkM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionSparkM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibrarySparkM</module>
+        
+        <module>../lib/BaseMathLibrarySparkM</module>
+        <module>../lib/BasicMathLibrarySparkM</module>
+        
+        <module>../../allbinary_src/ThreadLibrarySparkM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibrarySparkM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibrarySparkM</module>
+        <module>../../allbinary_src/ThreadJ2MELibrarySparkM</module>
+        <module>../time/TimeJavaLibrarySparkM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibrarySparkM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibrarySparkM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibrarySparkM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibrarySparkM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibrarySparkM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOSparkM</module>
+
+        <module>../lib/TrigBaseLibrarySparkM</module>
+
+    </modules>
+
+</project>
+

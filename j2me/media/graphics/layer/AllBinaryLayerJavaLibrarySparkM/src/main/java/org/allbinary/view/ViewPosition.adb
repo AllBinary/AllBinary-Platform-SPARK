@@ -1,0 +1,113 @@
+-- 
+-- AllBinary Open License Version 1 
+-- Copyright (c) 2025 AllBinary 
+--  
+-- By agreeing to this license you and any business entity you represent are 
+-- legally bound to the AllBinary Open License Version 1 legal agreement. 
+--  
+-- You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+--  
+-- Created By: Travis Berthelot 
+--   
+--  Generated Code Do Not Modify
+
+
+with org.allbinary.layer.AllBinaryLayer_Package; use org.allbinary.layer.AllBinaryLayer_Package;
+with org.allbinary.layer.AllBinaryLayer_Package_References;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
+with org.allbinary.string_Id.CommonSeps_Package;
+with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.layer.Layer_Package;
+with org.allbinary.layer.LayerInterface_Package;
+with org.allbinary.logic.communication.log.Log_Package;
+with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package;
+with org.allbinary.layer.NamedInterface_Package;
+with org.allbinary.logic.NullUtil_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.view.event.ViewPositionEvent_Package;
+
+package body org.allbinary.view.ViewPosition_Package is
+
+   subtype AllBinaryLayer_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access;
+   function "=" (Left, Right : AllBinaryLayer_Access) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array_Access) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array_Access_Array) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   procedure Initialize_Fields (This : in out ViewPosition'Class) is
+   begin
+      null;
+      This.allbinaryLayer := AllBinaryLayer_Access (AllBinaryLayer_Package.NULL_ALLBINARY_LAYER);
+   end Initialize_Fields;
+
+
+   function getInstanceD return ViewPosition_Access is
+   begin
+        return ViewPosition_Package.Create (0, 0, 0);
+   end getInstanceD;
+
+   procedure Initialize (This : in out ViewPosition'Class; x : Integer; y : Integer; z : Integer) is
+   begin
+        ViewPositionBase_Package.Initialize (This, x, y, z);
+        Initialize_Fields (This);
+   end Initialize;
+
+   function Create (x : Integer; y : Integer; z : Integer) return ViewPosition_Access is
+      This : constant ViewPosition_Access := new ViewPosition;
+   begin
+      ViewPosition_Package.Initialize (This.all, x, y, z);
+      return This;
+   end Create;
+
+   function getX (This : in out ViewPosition) return Integer is
+   begin
+        return This.allbinaryLayer.getXP;
+   end getX;
+
+   function getY (This : in out ViewPosition) return Integer is
+   begin
+        return This.allbinaryLayer.getYP;
+   end getY;
+
+   function getZ (This : in out ViewPosition) return Integer is
+   begin
+        return This.allbinaryLayer.getZP;
+   end getZ;
+
+   function getX2 (This : in out ViewPosition) return Integer is
+   begin
+        return (ViewPosition'Class (This).getX) + (This.allbinaryLayer.getWidth);
+   end getX2;
+
+   function getY2 (This : in out ViewPosition) return Integer is
+   begin
+        return (ViewPosition'Class (This).getY) + (This.allbinaryLayer.getHeight);
+   end getY2;
+
+   function getZ2 (This : in out ViewPosition) return Integer is
+   begin
+        return Integer (((Long_Long_Integer (ViewPosition'Class (This).getZ)) + (This.allbinaryLayer.getDepth)));
+   end getZ2;
+
+   procedure setAllbinaryLayer (This : in out ViewPosition; allbinaryLayer_Param : access Java_Object'Class) is
+      allbinaryLayer : constant Java_Object_Access := Java_Object_Access (allbinaryLayer_Param);
+   begin
+        This.allbinaryLayer := AllBinaryLayer_Access (allbinaryLayer);
+   end setAllbinaryLayer;
+
+   procedure setAllbinaryLayer (This : in out ViewPosition; Value : Unbounded_String) is
+   begin
+      ViewPosition'Class (This).setAllbinaryLayer (Java_Box (Value));
+   end setAllbinaryLayer;
+
+end org.allbinary.view.ViewPosition_Package;
+
+

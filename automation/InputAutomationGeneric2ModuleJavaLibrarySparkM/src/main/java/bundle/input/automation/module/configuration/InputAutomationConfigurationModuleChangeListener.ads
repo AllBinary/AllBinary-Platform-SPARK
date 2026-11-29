@@ -1,0 +1,86 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+with AllBinary_Java;
+limited with bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package;
+package bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References is
+   type InputAutomationConfigurationModuleChangeListener_Access is access all bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package.InputAutomationConfigurationModuleChangeListener'Class;
+   type InputAutomationConfigurationModuleChangeListener_Access_Array is array (Natural range <>) of InputAutomationConfigurationModuleChangeListener_Access;
+   type InputAutomationConfigurationModuleChangeListener_Access_Array_Access is access all InputAutomationConfigurationModuleChangeListener_Access_Array;
+   type InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array is array (Natural range <>) of InputAutomationConfigurationModuleChangeListener_Access_Array_Access;
+   type InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access is access all InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array;
+   type InputAutomationConfigurationModuleChangeListener_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : InputAutomationConfigurationModuleChangeListener_Access_Array_Access;
+   end record;
+   function Java_Box (Value : InputAutomationConfigurationModuleChangeListener_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new InputAutomationConfigurationModuleChangeListener_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_InputAutomationConfigurationModuleChangeListener_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return InputAutomationConfigurationModuleChangeListener_Access_Array_Access is (if Value /= null and then Value.all in InputAutomationConfigurationModuleChangeListener_Access_Array_Object'Class then InputAutomationConfigurationModuleChangeListener_Access_Array_Object'Class (Value.all).Value else null);
+   type InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access;
+   end record;
+   function Java_Box (Value : InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access is (if Value /= null and then Value.all in InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Object'Class then InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Object'Class (Value.all).Value else null);
+end bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References;
+
+with bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Strings.Maps.Constants;
+with Ada.Characters.Handling;
+with Ada.Exceptions;
+with Ada.Numerics.Long_Elementary_Functions;
+with Ada.Tags;
+with Ada.Text_IO;
+with AllBinary_Java; use AllBinary_Java;
+limited with org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package;
+with org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package_References;
+
+package bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package is
+
+   package InputAutomationConfigurationModuleChangeEvent_Package renames Standard.org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package;
+   package Reference_Types is
+   subtype InputAutomationConfigurationModuleChangeEvent_Access is org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package_References.InputAutomationConfigurationModuleChangeEvent_Access;
+   use type InputAutomationConfigurationModuleChangeEvent_Access;
+   subtype InputAutomationConfigurationModuleChangeEvent_Access_Array is org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package_References.InputAutomationConfigurationModuleChangeEvent_Access_Array;
+   use type InputAutomationConfigurationModuleChangeEvent_Access_Array;
+   subtype InputAutomationConfigurationModuleChangeEvent_Access_Array_Access is org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package_References.InputAutomationConfigurationModuleChangeEvent_Access_Array_Access;
+   use type InputAutomationConfigurationModuleChangeEvent_Access_Array_Access;
+   subtype InputAutomationConfigurationModuleChangeEvent_Access_Array_Access_Array is org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package_References.InputAutomationConfigurationModuleChangeEvent_Access_Array_Access_Array;
+   use type InputAutomationConfigurationModuleChangeEvent_Access_Array_Access_Array;
+   subtype InputAutomationConfigurationModuleChangeEvent_Access_Array_Access_Array_Access is org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent_Package_References.InputAutomationConfigurationModuleChangeEvent_Access_Array_Access_Array_Access;
+   use type InputAutomationConfigurationModuleChangeEvent_Access_Array_Access_Array_Access;
+   end Reference_Types;
+   use Reference_Types;
+
+
+   type InputAutomationConfigurationModuleChangeListener is interface;
+   subtype InputAutomationConfigurationModuleChangeListener_Access is bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.InputAutomationConfigurationModuleChangeListener_Access;
+   function "=" (Left, Right : InputAutomationConfigurationModuleChangeListener_Access) return Boolean renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References."=";
+   subtype InputAutomationConfigurationModuleChangeListener_Access_Array is bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.InputAutomationConfigurationModuleChangeListener_Access_Array;
+   function "=" (Left, Right : InputAutomationConfigurationModuleChangeListener_Access_Array) return Boolean renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References."=";
+   subtype InputAutomationConfigurationModuleChangeListener_Access_Array_Access is bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.InputAutomationConfigurationModuleChangeListener_Access_Array_Access;
+   function "=" (Left, Right : InputAutomationConfigurationModuleChangeListener_Access_Array_Access) return Boolean renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References."=";
+   function Java_Box (Value : InputAutomationConfigurationModuleChangeListener_Access_Array_Access) return Java_Object_Access renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.Java_Box;
+   function Java_Unbox_InputAutomationConfigurationModuleChangeListener_Access_Array (Value : access Java_Object'Class) return InputAutomationConfigurationModuleChangeListener_Access_Array_Access renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.Java_Unbox_InputAutomationConfigurationModuleChangeListener_Access_Array;
+   subtype InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array is bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array;
+   function "=" (Left, Right : InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array) return Boolean renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References."=";
+   subtype InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access is bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access) return Boolean renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References."=";
+   function Java_Box (Value : InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access) return Java_Object_Access renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.Java_Box;
+   function Java_Unbox_InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array (Value : access Java_Object'Class) return InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array_Access renames bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package_References.Java_Unbox_InputAutomationConfigurationModuleChangeListener_Access_Array_Access_Array;
+   function Java_Object_Access_From_InputAutomationConfigurationModuleChangeListener (Value : InputAutomationConfigurationModuleChangeListener_Access) return Java_Object_Access is (if Value = null then null else Java_Object_Access' (Java_Object'Class (Value.all)'Unchecked_Access));
+   procedure onAdd (This : in out InputAutomationConfigurationModuleChangeListener; inputAutomationConfigurationChangeEvent_Param : access InputAutomationConfigurationModuleChangeEvent_Package.InputAutomationConfigurationModuleChangeEvent'Class) is abstract;
+   procedure onRemove (This : in out InputAutomationConfigurationModuleChangeListener; inputAutomationConfigurationChangeEvent_Param : access InputAutomationConfigurationModuleChangeEvent_Package.InputAutomationConfigurationModuleChangeEvent'Class) is abstract;
+
+end bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener_Package;
+
+

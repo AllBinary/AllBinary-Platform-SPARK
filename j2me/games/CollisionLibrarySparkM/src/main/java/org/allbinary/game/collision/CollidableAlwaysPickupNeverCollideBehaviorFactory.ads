@@ -1,0 +1,104 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+with AllBinary_Java;
+limited with org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package;
+package org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References is
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access is access all org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package.CollidableAlwaysPickupNeverCollideBehaviorFactory'Class;
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array is array (Natural range <>) of CollidableAlwaysPickupNeverCollideBehaviorFactory_Access;
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access is access all CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array;
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array is array (Natural range <>) of CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access;
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access is access all CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array;
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access;
+   end record;
+   function Java_Box (Value : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access is (if Value /= null and then Value.all in CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Object'Class then CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Object'Class (Value.all).Value else null);
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access;
+   end record;
+   function Java_Box (Value : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access is (if Value /= null and then Value.all in CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Object'Class then CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Object'Class (Value.all).Value else null);
+end org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References;
+
+with org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Strings.Maps.Constants;
+with Ada.Characters.Handling;
+with Ada.Exceptions;
+with Ada.Numerics.Long_Elementary_Functions;
+with Ada.Tags;
+with Ada.Text_IO;
+with AllBinary_Java; use AllBinary_Java;
+with org.allbinary.game.collision.CollidableBaseBehaviorFactory_Package; use org.allbinary.game.collision.CollidableBaseBehaviorFactory_Package;
+limited with org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package;
+with org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package_References;
+limited with org.allbinary.game.collision.CollidableBaseBehavior_Package;
+with org.allbinary.game.collision.CollidableBaseBehavior_Package_References;
+
+package org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package is
+
+   package Reference_Types is
+   subtype CollidableAlwaysPickupNeverCollideBehavior_Access is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package_References.CollidableAlwaysPickupNeverCollideBehavior_Access;
+   use type CollidableAlwaysPickupNeverCollideBehavior_Access;
+   subtype CollidableAlwaysPickupNeverCollideBehavior_Access_Array is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package_References.CollidableAlwaysPickupNeverCollideBehavior_Access_Array;
+   use type CollidableAlwaysPickupNeverCollideBehavior_Access_Array;
+   subtype CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package_References.CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access;
+   use type CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access;
+   subtype CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access_Array is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package_References.CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access_Array;
+   use type CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access_Array;
+   subtype CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access_Array_Access is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior_Package_References.CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access_Array_Access;
+   use type CollidableAlwaysPickupNeverCollideBehavior_Access_Array_Access_Array_Access;
+   subtype CollidableBaseBehavior_Access is org.allbinary.game.collision.CollidableBaseBehavior_Package_References.CollidableBaseBehavior_Access;
+   use type CollidableBaseBehavior_Access;
+   subtype CollidableBaseBehavior_Access_Array is org.allbinary.game.collision.CollidableBaseBehavior_Package_References.CollidableBaseBehavior_Access_Array;
+   use type CollidableBaseBehavior_Access_Array;
+   subtype CollidableBaseBehavior_Access_Array_Access is org.allbinary.game.collision.CollidableBaseBehavior_Package_References.CollidableBaseBehavior_Access_Array_Access;
+   use type CollidableBaseBehavior_Access_Array_Access;
+   subtype CollidableBaseBehavior_Access_Array_Access_Array is org.allbinary.game.collision.CollidableBaseBehavior_Package_References.CollidableBaseBehavior_Access_Array_Access_Array;
+   use type CollidableBaseBehavior_Access_Array_Access_Array;
+   subtype CollidableBaseBehavior_Access_Array_Access_Array_Access is org.allbinary.game.collision.CollidableBaseBehavior_Package_References.CollidableBaseBehavior_Access_Array_Access_Array_Access;
+   use type CollidableBaseBehavior_Access_Array_Access_Array_Access;
+   end Reference_Types;
+   use Reference_Types;
+
+
+   subtype CollidableAlwaysPickupNeverCollideBehaviorFactory_Access is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.CollidableAlwaysPickupNeverCollideBehaviorFactory_Access;
+   function "=" (Left, Right : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access) return Boolean renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References."=";
+   subtype CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array;
+   function "=" (Left, Right : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array) return Boolean renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References."=";
+   subtype CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access;
+   function "=" (Left, Right : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access) return Boolean renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References."=";
+   function Java_Box (Value : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access) return Java_Object_Access renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.Java_Box;
+   function Java_Unbox_CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array (Value : access Java_Object'Class) return CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.Java_Unbox_CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array;
+   subtype CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array;
+   function "=" (Left, Right : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array) return Boolean renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References."=";
+   subtype CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access is org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References."=";
+   function Java_Box (Value : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access) return Java_Object_Access renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.Java_Box;
+   function Java_Unbox_CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array (Value : access Java_Object'Class) return CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array_Access renames org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package_References.Java_Unbox_CollidableAlwaysPickupNeverCollideBehaviorFactory_Access_Array_Access_Array;
+
+   type CollidableAlwaysPickupNeverCollideBehaviorFactory is new CollidableBaseBehaviorFactory with record
+      instance : CollidableAlwaysPickupNeverCollideBehavior_Access;
+   end record;
+   instanceC : CollidableAlwaysPickupNeverCollideBehaviorFactory_Access;
+
+   procedure Initialize (This : in out CollidableAlwaysPickupNeverCollideBehaviorFactory'Class);
+   function Create return CollidableAlwaysPickupNeverCollideBehaviorFactory_Access;
+   function getInstance return CollidableAlwaysPickupNeverCollideBehaviorFactory_Access;
+   function createBehavior (This : in out CollidableAlwaysPickupNeverCollideBehaviorFactory) return CollidableBaseBehavior_Access;
+
+end org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory_Package;
+
+

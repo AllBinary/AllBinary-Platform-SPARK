@@ -1,0 +1,558 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+
+with javax.microedition.lcdui.Canvas_Package; use javax.microedition.lcdui.Canvas_Package;
+with org.allbinary.ai.ArtificialIntelligenceInterface_Package; use org.allbinary.ai.ArtificialIntelligenceInterface_Package;
+with org.allbinary.ai.ArtificialIntelligenceInterface_Package_References;
+with org.allbinary.direction.Direction_Package; use org.allbinary.direction.Direction_Package;
+with org.allbinary.direction.Direction_Package_References;
+with org.allbinary.direction.DirectionFactory_Package; use org.allbinary.direction.DirectionFactory_Package;
+with org.allbinary.direction.DirectionFactory_Package_References;
+with org.allbinary.direction.DirectionalCompositeInterface_Package; use org.allbinary.direction.DirectionalCompositeInterface_Package;
+with org.allbinary.direction.DirectionalInterface_Package; use org.allbinary.direction.DirectionalInterface_Package;
+with org.allbinary.direction.DirectionalInterface_Package_References;
+with org.allbinary.game.ai.BasicAI_Package; use org.allbinary.game.ai.BasicAI_Package;
+with org.allbinary.game.combat.destroy.event.DestroyedEvent_Package; use org.allbinary.game.combat.destroy.event.DestroyedEvent_Package;
+with org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References;
+with org.allbinary.game.combat.destroy.event.DestroyedEventHandler_Package; use org.allbinary.game.combat.destroy.event.DestroyedEventHandler_Package;
+with org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface_Package; use org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface_Package;
+with org.allbinary.game.identification.Group_Package; use org.allbinary.game.identification.Group_Package;
+with org.allbinary.game.input.GameInput_Package; use org.allbinary.game.input.GameInput_Package;
+with org.allbinary.game.input.GameInput_Package_References;
+with org.allbinary.game.physics.velocity.BasicVelocityProperties_Package; use org.allbinary.game.physics.velocity.BasicVelocityProperties_Package;
+with org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References;
+with org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface_Package; use org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface_Package;
+with org.allbinary.game.tracking.TrackingEvent_Package; use org.allbinary.game.tracking.TrackingEvent_Package;
+with org.allbinary.game.tracking.TrackingEvent_Package_References;
+with org.allbinary.game.tracking.TrackingEventHandler_Package; use org.allbinary.game.tracking.TrackingEventHandler_Package;
+with org.allbinary.game.tracking.TrackingEventListenerInterface_Package; use org.allbinary.game.tracking.TrackingEventListenerInterface_Package;
+with org.allbinary.layer.AllBinaryLayer_Package; use org.allbinary.layer.AllBinaryLayer_Package;
+with org.allbinary.layer.AllBinaryLayer_Package_References;
+with org.allbinary.layer.AllBinaryLayerManager_Package; use org.allbinary.layer.AllBinaryLayerManager_Package;
+with org.allbinary.layer.AllBinaryLayerManager_Package_References;
+with org.allbinary.logic.communication.log.ForcedLogUtil_Package; use org.allbinary.logic.communication.log.ForcedLogUtil_Package;
+with org.allbinary.logic.math.MathUtil_Package; use org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.logic.math.MathUtil_Package_References;
+with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package; use org.allbinary.logic.util.event.AllBinaryEventObject_Package;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package_References;
+with org.allbinary.logic.util.event.EventStrings_Package; use org.allbinary.logic.util.event.EventStrings_Package;
+with org.allbinary.logic.util.visitor.Visitor_Package; use org.allbinary.logic.util.visitor.Visitor_Package;
+with org.allbinary.logic.util.visitor.Visitor_Package_References;
+with org.allbinary.time.GameTickTimeDelayHelper_Package; use org.allbinary.time.GameTickTimeDelayHelper_Package;
+with org.allbinary.time.GameTickTimeDelayHelper_Package_References;
+with org.allbinary.time.GameTickTimeDelayHelperFactory_Package; use org.allbinary.time.GameTickTimeDelayHelperFactory_Package;
+with org.allbinary.time.TimeDelayHelper_Package; use org.allbinary.time.TimeDelayHelper_Package;
+with org.allbinary.time.TimeDelayHelper_Package_References;
+with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
+with org.allbinary.util.BasicArrayList_Package_References;
+with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
+with org.allbinary.util.ArrayUtil_Package;
+with org.allbinary.util.BasicArrayListS_Package;
+
+package body org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI_Package is
+
+   package Canvas_Package renames Standard.javax.microedition.lcdui.Canvas_Package;
+   package DirectionalCompositeInterface_Package renames Standard.org.allbinary.direction.DirectionalCompositeInterface_Package;
+   package DestroyedEventHandler_Package renames Standard.org.allbinary.game.combat.destroy.event.DestroyedEventHandler_Package;
+   package Group_Package renames Standard.org.allbinary.game.identification.Group_Package;
+   package VelocityInterfaceCompositeInterface_Package renames Standard.org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface_Package;
+   package TrackingEventHandler_Package renames Standard.org.allbinary.game.tracking.TrackingEventHandler_Package;
+   package ForcedLogUtil_Package renames Standard.org.allbinary.logic.communication.log.ForcedLogUtil_Package;
+   package StringMaker_Package renames Standard.org.allbinary.logic.string_Id.StringMaker_Package;
+   package StringUtil_Package renames Standard.org.allbinary.logic.string_Id.StringUtil_Package;
+   package EventStrings_Package renames Standard.org.allbinary.logic.util.event.EventStrings_Package;
+   package GameTickTimeDelayHelperFactory_Package renames Standard.org.allbinary.time.GameTickTimeDelayHelperFactory_Package;
+   package BasicArrayListD_Package renames Standard.org.allbinary.util.BasicArrayListD_Package;
+   subtype ArtificialIntelligenceInterface_Access is org.allbinary.ai.ArtificialIntelligenceInterface_Package_References.ArtificialIntelligenceInterface_Access;
+   function "=" (Left, Right : ArtificialIntelligenceInterface_Access) return Boolean renames org.allbinary.ai.ArtificialIntelligenceInterface_Package_References."=";
+   subtype ArtificialIntelligenceInterface_Access_Array is org.allbinary.ai.ArtificialIntelligenceInterface_Package_References.ArtificialIntelligenceInterface_Access_Array;
+   function "=" (Left, Right : ArtificialIntelligenceInterface_Access_Array) return Boolean renames org.allbinary.ai.ArtificialIntelligenceInterface_Package_References."=";
+   subtype ArtificialIntelligenceInterface_Access_Array_Access is org.allbinary.ai.ArtificialIntelligenceInterface_Package_References.ArtificialIntelligenceInterface_Access_Array_Access;
+   function "=" (Left, Right : ArtificialIntelligenceInterface_Access_Array_Access) return Boolean renames org.allbinary.ai.ArtificialIntelligenceInterface_Package_References."=";
+   subtype ArtificialIntelligenceInterface_Access_Array_Access_Array is org.allbinary.ai.ArtificialIntelligenceInterface_Package_References.ArtificialIntelligenceInterface_Access_Array_Access_Array;
+   function "=" (Left, Right : ArtificialIntelligenceInterface_Access_Array_Access_Array) return Boolean renames org.allbinary.ai.ArtificialIntelligenceInterface_Package_References."=";
+   subtype ArtificialIntelligenceInterface_Access_Array_Access_Array_Access is org.allbinary.ai.ArtificialIntelligenceInterface_Package_References.ArtificialIntelligenceInterface_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : ArtificialIntelligenceInterface_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.ai.ArtificialIntelligenceInterface_Package_References."=";
+   subtype Direction_Access is org.allbinary.direction.Direction_Package_References.Direction_Access;
+   function "=" (Left, Right : Direction_Access) return Boolean renames org.allbinary.direction.Direction_Package_References."=";
+   subtype Direction_Access_Array is org.allbinary.direction.Direction_Package_References.Direction_Access_Array;
+   function "=" (Left, Right : Direction_Access_Array) return Boolean renames org.allbinary.direction.Direction_Package_References."=";
+   subtype Direction_Access_Array_Access is org.allbinary.direction.Direction_Package_References.Direction_Access_Array_Access;
+   function "=" (Left, Right : Direction_Access_Array_Access) return Boolean renames org.allbinary.direction.Direction_Package_References."=";
+   subtype Direction_Access_Array_Access_Array is org.allbinary.direction.Direction_Package_References.Direction_Access_Array_Access_Array;
+   function "=" (Left, Right : Direction_Access_Array_Access_Array) return Boolean renames org.allbinary.direction.Direction_Package_References."=";
+   subtype Direction_Access_Array_Access_Array_Access is org.allbinary.direction.Direction_Package_References.Direction_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Direction_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.direction.Direction_Package_References."=";
+   subtype DirectionFactory_Access is org.allbinary.direction.DirectionFactory_Package_References.DirectionFactory_Access;
+   function "=" (Left, Right : DirectionFactory_Access) return Boolean renames org.allbinary.direction.DirectionFactory_Package_References."=";
+   subtype DirectionFactory_Access_Array is org.allbinary.direction.DirectionFactory_Package_References.DirectionFactory_Access_Array;
+   function "=" (Left, Right : DirectionFactory_Access_Array) return Boolean renames org.allbinary.direction.DirectionFactory_Package_References."=";
+   subtype DirectionFactory_Access_Array_Access is org.allbinary.direction.DirectionFactory_Package_References.DirectionFactory_Access_Array_Access;
+   function "=" (Left, Right : DirectionFactory_Access_Array_Access) return Boolean renames org.allbinary.direction.DirectionFactory_Package_References."=";
+   subtype DirectionFactory_Access_Array_Access_Array is org.allbinary.direction.DirectionFactory_Package_References.DirectionFactory_Access_Array_Access_Array;
+   function "=" (Left, Right : DirectionFactory_Access_Array_Access_Array) return Boolean renames org.allbinary.direction.DirectionFactory_Package_References."=";
+   subtype DirectionFactory_Access_Array_Access_Array_Access is org.allbinary.direction.DirectionFactory_Package_References.DirectionFactory_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : DirectionFactory_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.direction.DirectionFactory_Package_References."=";
+   subtype DirectionalInterface_Access is org.allbinary.direction.DirectionalInterface_Package_References.DirectionalInterface_Access;
+   function "=" (Left, Right : DirectionalInterface_Access) return Boolean renames org.allbinary.direction.DirectionalInterface_Package_References."=";
+   subtype DirectionalInterface_Access_Array is org.allbinary.direction.DirectionalInterface_Package_References.DirectionalInterface_Access_Array;
+   function "=" (Left, Right : DirectionalInterface_Access_Array) return Boolean renames org.allbinary.direction.DirectionalInterface_Package_References."=";
+   subtype DirectionalInterface_Access_Array_Access is org.allbinary.direction.DirectionalInterface_Package_References.DirectionalInterface_Access_Array_Access;
+   function "=" (Left, Right : DirectionalInterface_Access_Array_Access) return Boolean renames org.allbinary.direction.DirectionalInterface_Package_References."=";
+   subtype DirectionalInterface_Access_Array_Access_Array is org.allbinary.direction.DirectionalInterface_Package_References.DirectionalInterface_Access_Array_Access_Array;
+   function "=" (Left, Right : DirectionalInterface_Access_Array_Access_Array) return Boolean renames org.allbinary.direction.DirectionalInterface_Package_References."=";
+   subtype DirectionalInterface_Access_Array_Access_Array_Access is org.allbinary.direction.DirectionalInterface_Package_References.DirectionalInterface_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : DirectionalInterface_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.direction.DirectionalInterface_Package_References."=";
+   subtype DestroyedEvent_Access is org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References.DestroyedEvent_Access;
+   function "=" (Left, Right : DestroyedEvent_Access) return Boolean renames org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References."=";
+   subtype DestroyedEvent_Access_Array is org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References.DestroyedEvent_Access_Array;
+   function "=" (Left, Right : DestroyedEvent_Access_Array) return Boolean renames org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References."=";
+   subtype DestroyedEvent_Access_Array_Access is org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References.DestroyedEvent_Access_Array_Access;
+   function "=" (Left, Right : DestroyedEvent_Access_Array_Access) return Boolean renames org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References."=";
+   subtype DestroyedEvent_Access_Array_Access_Array is org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References.DestroyedEvent_Access_Array_Access_Array;
+   function "=" (Left, Right : DestroyedEvent_Access_Array_Access_Array) return Boolean renames org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References."=";
+   subtype DestroyedEvent_Access_Array_Access_Array_Access is org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References.DestroyedEvent_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : DestroyedEvent_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.combat.destroy.event.DestroyedEvent_Package_References."=";
+   subtype GameInput_Access is org.allbinary.game.input.GameInput_Package_References.GameInput_Access;
+   function "=" (Left, Right : GameInput_Access) return Boolean renames org.allbinary.game.input.GameInput_Package_References."=";
+   subtype GameInput_Access_Array is org.allbinary.game.input.GameInput_Package_References.GameInput_Access_Array;
+   function "=" (Left, Right : GameInput_Access_Array) return Boolean renames org.allbinary.game.input.GameInput_Package_References."=";
+   subtype GameInput_Access_Array_Access is org.allbinary.game.input.GameInput_Package_References.GameInput_Access_Array_Access;
+   function "=" (Left, Right : GameInput_Access_Array_Access) return Boolean renames org.allbinary.game.input.GameInput_Package_References."=";
+   subtype GameInput_Access_Array_Access_Array is org.allbinary.game.input.GameInput_Package_References.GameInput_Access_Array_Access_Array;
+   function "=" (Left, Right : GameInput_Access_Array_Access_Array) return Boolean renames org.allbinary.game.input.GameInput_Package_References."=";
+   subtype GameInput_Access_Array_Access_Array_Access is org.allbinary.game.input.GameInput_Package_References.GameInput_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : GameInput_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.input.GameInput_Package_References."=";
+   subtype BasicVelocityProperties_Access is org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References.BasicVelocityProperties_Access;
+   function "=" (Left, Right : BasicVelocityProperties_Access) return Boolean renames org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References."=";
+   subtype BasicVelocityProperties_Access_Array is org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References.BasicVelocityProperties_Access_Array;
+   function "=" (Left, Right : BasicVelocityProperties_Access_Array) return Boolean renames org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References."=";
+   subtype BasicVelocityProperties_Access_Array_Access is org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References.BasicVelocityProperties_Access_Array_Access;
+   function "=" (Left, Right : BasicVelocityProperties_Access_Array_Access) return Boolean renames org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References."=";
+   subtype BasicVelocityProperties_Access_Array_Access_Array is org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References.BasicVelocityProperties_Access_Array_Access_Array;
+   function "=" (Left, Right : BasicVelocityProperties_Access_Array_Access_Array) return Boolean renames org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References."=";
+   subtype BasicVelocityProperties_Access_Array_Access_Array_Access is org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References.BasicVelocityProperties_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : BasicVelocityProperties_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.physics.velocity.BasicVelocityProperties_Package_References."=";
+   subtype TrackingEvent_Access is org.allbinary.game.tracking.TrackingEvent_Package_References.TrackingEvent_Access;
+   function "=" (Left, Right : TrackingEvent_Access) return Boolean renames org.allbinary.game.tracking.TrackingEvent_Package_References."=";
+   subtype TrackingEvent_Access_Array is org.allbinary.game.tracking.TrackingEvent_Package_References.TrackingEvent_Access_Array;
+   function "=" (Left, Right : TrackingEvent_Access_Array) return Boolean renames org.allbinary.game.tracking.TrackingEvent_Package_References."=";
+   subtype TrackingEvent_Access_Array_Access is org.allbinary.game.tracking.TrackingEvent_Package_References.TrackingEvent_Access_Array_Access;
+   function "=" (Left, Right : TrackingEvent_Access_Array_Access) return Boolean renames org.allbinary.game.tracking.TrackingEvent_Package_References."=";
+   subtype TrackingEvent_Access_Array_Access_Array is org.allbinary.game.tracking.TrackingEvent_Package_References.TrackingEvent_Access_Array_Access_Array;
+   function "=" (Left, Right : TrackingEvent_Access_Array_Access_Array) return Boolean renames org.allbinary.game.tracking.TrackingEvent_Package_References."=";
+   subtype TrackingEvent_Access_Array_Access_Array_Access is org.allbinary.game.tracking.TrackingEvent_Package_References.TrackingEvent_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : TrackingEvent_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.game.tracking.TrackingEvent_Package_References."=";
+   subtype AllBinaryLayer_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access;
+   function "=" (Left, Right : AllBinaryLayer_Access) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array_Access) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array_Access_Array is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array_Access_Array) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayer_Access_Array_Access_Array_Access is org.allbinary.layer.AllBinaryLayer_Package_References.AllBinaryLayer_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryLayer_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.layer.AllBinaryLayer_Package_References."=";
+   subtype AllBinaryLayerManager_Access is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access;
+   function "=" (Left, Right : AllBinaryLayerManager_Access) return Boolean renames org.allbinary.layer.AllBinaryLayerManager_Package_References."=";
+   subtype AllBinaryLayerManager_Access_Array is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array;
+   function "=" (Left, Right : AllBinaryLayerManager_Access_Array) return Boolean renames org.allbinary.layer.AllBinaryLayerManager_Package_References."=";
+   subtype AllBinaryLayerManager_Access_Array_Access is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryLayerManager_Access_Array_Access) return Boolean renames org.allbinary.layer.AllBinaryLayerManager_Package_References."=";
+   subtype AllBinaryLayerManager_Access_Array_Access_Array is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array_Access_Array;
+   function "=" (Left, Right : AllBinaryLayerManager_Access_Array_Access_Array) return Boolean renames org.allbinary.layer.AllBinaryLayerManager_Package_References."=";
+   subtype AllBinaryLayerManager_Access_Array_Access_Array_Access is org.allbinary.layer.AllBinaryLayerManager_Package_References.AllBinaryLayerManager_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryLayerManager_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.layer.AllBinaryLayerManager_Package_References."=";
+   subtype MathUtil_Access is org.allbinary.logic.math.MathUtil_Package_References.MathUtil_Access;
+   function "=" (Left, Right : MathUtil_Access) return Boolean renames org.allbinary.logic.math.MathUtil_Package_References."=";
+   subtype MathUtil_Access_Array is org.allbinary.logic.math.MathUtil_Package_References.MathUtil_Access_Array;
+   function "=" (Left, Right : MathUtil_Access_Array) return Boolean renames org.allbinary.logic.math.MathUtil_Package_References."=";
+   subtype MathUtil_Access_Array_Access is org.allbinary.logic.math.MathUtil_Package_References.MathUtil_Access_Array_Access;
+   function "=" (Left, Right : MathUtil_Access_Array_Access) return Boolean renames org.allbinary.logic.math.MathUtil_Package_References."=";
+   subtype MathUtil_Access_Array_Access_Array is org.allbinary.logic.math.MathUtil_Package_References.MathUtil_Access_Array_Access_Array;
+   function "=" (Left, Right : MathUtil_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.math.MathUtil_Package_References."=";
+   subtype MathUtil_Access_Array_Access_Array_Access is org.allbinary.logic.math.MathUtil_Package_References.MathUtil_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : MathUtil_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.math.MathUtil_Package_References."=";
+   subtype AllBinaryEventObject_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access;
+   function "=" (Left, Right : AllBinaryEventObject_Access) return Boolean renames org.allbinary.logic.util.event.AllBinaryEventObject_Package_References."=";
+   subtype AllBinaryEventObject_Access_Array is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array;
+   function "=" (Left, Right : AllBinaryEventObject_Access_Array) return Boolean renames org.allbinary.logic.util.event.AllBinaryEventObject_Package_References."=";
+   subtype AllBinaryEventObject_Access_Array_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryEventObject_Access_Array_Access) return Boolean renames org.allbinary.logic.util.event.AllBinaryEventObject_Package_References."=";
+   subtype AllBinaryEventObject_Access_Array_Access_Array is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access_Array;
+   function "=" (Left, Right : AllBinaryEventObject_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.util.event.AllBinaryEventObject_Package_References."=";
+   subtype AllBinaryEventObject_Access_Array_Access_Array_Access is org.allbinary.logic.util.event.AllBinaryEventObject_Package_References.AllBinaryEventObject_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : AllBinaryEventObject_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.util.event.AllBinaryEventObject_Package_References."=";
+   subtype Visitor_Access is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access;
+   function "=" (Left, Right : Visitor_Access) return Boolean renames org.allbinary.logic.util.visitor.Visitor_Package_References."=";
+   subtype Visitor_Access_Array is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access_Array;
+   function "=" (Left, Right : Visitor_Access_Array) return Boolean renames org.allbinary.logic.util.visitor.Visitor_Package_References."=";
+   subtype Visitor_Access_Array_Access is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access_Array_Access;
+   function "=" (Left, Right : Visitor_Access_Array_Access) return Boolean renames org.allbinary.logic.util.visitor.Visitor_Package_References."=";
+   subtype Visitor_Access_Array_Access_Array is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access_Array_Access_Array;
+   function "=" (Left, Right : Visitor_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.util.visitor.Visitor_Package_References."=";
+   subtype Visitor_Access_Array_Access_Array_Access is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Visitor_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.util.visitor.Visitor_Package_References."=";
+   subtype GameTickTimeDelayHelper_Access is org.allbinary.time.GameTickTimeDelayHelper_Package_References.GameTickTimeDelayHelper_Access;
+   function "=" (Left, Right : GameTickTimeDelayHelper_Access) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
+   subtype GameTickTimeDelayHelper_Access_Array is org.allbinary.time.GameTickTimeDelayHelper_Package_References.GameTickTimeDelayHelper_Access_Array;
+   function "=" (Left, Right : GameTickTimeDelayHelper_Access_Array) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
+   subtype GameTickTimeDelayHelper_Access_Array_Access is org.allbinary.time.GameTickTimeDelayHelper_Package_References.GameTickTimeDelayHelper_Access_Array_Access;
+   function "=" (Left, Right : GameTickTimeDelayHelper_Access_Array_Access) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
+   subtype GameTickTimeDelayHelper_Access_Array_Access_Array is org.allbinary.time.GameTickTimeDelayHelper_Package_References.GameTickTimeDelayHelper_Access_Array_Access_Array;
+   function "=" (Left, Right : GameTickTimeDelayHelper_Access_Array_Access_Array) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
+   subtype GameTickTimeDelayHelper_Access_Array_Access_Array_Access is org.allbinary.time.GameTickTimeDelayHelper_Package_References.GameTickTimeDelayHelper_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : GameTickTimeDelayHelper_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
+   subtype TimeDelayHelper_Access is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access;
+   function "=" (Left, Right : TimeDelayHelper_Access) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
+   subtype TimeDelayHelper_Access_Array is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array;
+   function "=" (Left, Right : TimeDelayHelper_Access_Array) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
+   subtype TimeDelayHelper_Access_Array_Access is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array_Access;
+   function "=" (Left, Right : TimeDelayHelper_Access_Array_Access) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
+   subtype TimeDelayHelper_Access_Array_Access_Array is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array_Access_Array;
+   function "=" (Left, Right : TimeDelayHelper_Access_Array_Access_Array) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
+   subtype TimeDelayHelper_Access_Array_Access_Array_Access is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : TimeDelayHelper_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
+   subtype BasicArrayList_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access;
+   function "=" (Left, Right : BasicArrayList_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
+   subtype BasicArrayList_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array;
+   function "=" (Left, Right : BasicArrayList_Access_Array) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
+   subtype BasicArrayList_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access;
+   function "=" (Left, Right : BasicArrayList_Access_Array_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
+   subtype BasicArrayList_Access_Array_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array;
+   function "=" (Left, Right : BasicArrayList_Access_Array_Access_Array) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
+   subtype BasicArrayList_Access_Array_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : BasicArrayList_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
+   procedure Initialize_Fields (This : in out DiveAndDirectionalTrackingAI'Class) is
+   begin
+      null;
+      This.mathUtil := MathUtil_Package.getInstance;
+      This.directionFactory := DirectionFactory_Package.getInstance;
+      This.gameTickTimeDelayHelper := GameTickTimeDelayHelperFactory_Package.getInstance;
+      This.timeDelayHelper := TimeDelayHelper_Package.Create (500);
+      This.list := BasicArrayList_Access (BasicArrayListD_Package.Create);
+      
+      
+      This.directionToKeyMap := new Integer_Array'(Canvas_Package.LEFT, Canvas_Package.DOWN, Canvas_Package.UP, Canvas_Package.RIGHT);
+      This.initialDropped := False;
+      This.diveP := False;
+      This.directionOfTarget := Direction_Package.getInstance (0);
+      This.MIN_DISTANCE := 40;
+      This.lastTrackingLayerInterface := AllBinaryLayer_Access (AllBinaryLayer_Package.NULL_ALLBINARY_LAYER);
+      
+      
+      This.lastDirection := Direction_Access (DirectionFactory_Package.getInstance.NO_DIRECTION);
+   end Initialize_Fields;
+
+
+   procedure Initialize (This : in out DiveAndDirectionalTrackingAI'Class; ownerLayerInterface_Param : access AllBinaryLayer_Package.AllBinaryLayer'Class; artificialIntelligenceInterface_Param : access ArtificialIntelligenceInterface_Package.ArtificialIntelligenceInterface'Class; gameInput_Param : access GameInput_Package.GameInput'Class; visitor_Param : access Visitor_Package.Visitor'Class) is
+      ownerLayerInterface : constant AllBinaryLayer_Access := AllBinaryLayer_Access (ownerLayerInterface_Param);
+      artificialIntelligenceInterface : constant ArtificialIntelligenceInterface_Access := ArtificialIntelligenceInterface_Access (artificialIntelligenceInterface_Param);
+      gameInput : constant GameInput_Access := GameInput_Access (gameInput_Param);
+      visitor : constant Visitor_Access := Visitor_Access (visitor_Param);
+      directionalCompositeInterface : DirectionalCompositeInterface_Access;
+      velocityInterfaceCompositeInterface : VelocityInterfaceCompositeInterface_Access;
+   begin
+        BasicAI_Package.Initialize (This, ownerLayerInterface, gameInput);
+        Initialize_Fields (This);
+        This.aiVistor := visitor;
+        This.artificialIntelligenceInterface := artificialIntelligenceInterface;
+        directionalCompositeInterface := DirectionalCompositeInterface_Access (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface);
+        This.directionalInterface := DirectionalInterface_Access (directionalCompositeInterface.getDirectionalInterface);
+        velocityInterfaceCompositeInterface := VelocityInterfaceCompositeInterface_Access (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface);
+        This.velocityInterface := velocityInterfaceCompositeInterface.getVelocityProperties;
+        DestroyedEventHandler_Package.getInstance.addListenerInterface (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+        DiveAndDirectionalTrackingAI'Class (This).init;
+   end Initialize;
+
+   function Create (ownerLayerInterface_Param : access AllBinaryLayer_Package.AllBinaryLayer'Class; artificialIntelligenceInterface_Param : access ArtificialIntelligenceInterface_Package.ArtificialIntelligenceInterface'Class; gameInput_Param : access GameInput_Package.GameInput'Class; visitor_Param : access Visitor_Package.Visitor'Class) return DiveAndDirectionalTrackingAI_Access is
+      This : constant DiveAndDirectionalTrackingAI_Access := new DiveAndDirectionalTrackingAI;
+   begin
+      DiveAndDirectionalTrackingAI_Package.Initialize (This.all, ownerLayerInterface_Param, artificialIntelligenceInterface_Param, gameInput_Param, visitor_Param);
+      return This;
+   end Create;
+
+   --  throws Exception
+   procedure processAI (This : in out DiveAndDirectionalTrackingAI; allBinaryLayerManager_Param : access AllBinaryLayerManager_Package.AllBinaryLayerManager'Class) is
+      allBinaryLayerManager : constant AllBinaryLayerManager_Access := AllBinaryLayerManager_Access (allBinaryLayerManager_Param);
+   begin
+        if DiveAndDirectionalTrackingAI'Class (This).isBeyondTarget then
+            DiveAndDirectionalTrackingAI'Class (This).init;
+            This.velocityInterface.zero;
+        end if;
+        if not (This.diveP) then
+            DiveAndDirectionalTrackingAI'Class (This).target (allBinaryLayerManager);
+        else
+            DiveAndDirectionalTrackingAI'Class (This).dive;
+            DiveAndDirectionalTrackingAI'Class (This).attack;
+        end if;
+        This.list.clear;
+   end processAI;
+
+   procedure init (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        This.diveP := False;
+        This.directionOfTarget := Direction_Access (DirectionFactory_Package.getInstance.NOT_BORDERED_WITH);
+        TrackingEventHandler_Package.getInstance.addListenerInterface (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end init;
+
+   --  throws Exception
+   procedure target (This : in out DiveAndDirectionalTrackingAI; allBinaryLayerManager_Param : access AllBinaryLayerManager_Package.AllBinaryLayerManager'Class) is
+      allBinaryLayerManager : constant AllBinaryLayerManager_Access := AllBinaryLayerManager_Access (allBinaryLayerManager_Param);
+      lastTrackingEvent : TrackingEvent_Access;
+      layerInterface : AllBinaryLayer_Access;
+      ownerLayerInterface : AllBinaryLayer_Access;
+      groupArray : Group_Access_Array_Access;
+      ownerGroupArray : Group_Access_Array_Access;
+      x : Integer;
+      y : Integer;
+      yDistance : Integer;
+      xDistance : Integer;
+      directionFactory : DirectionFactory_Access;
+   begin
+        if (This.list.size) = (0) then
+            return;
+        end if;
+        lastTrackingEvent := TrackingEvent_Access (This.list.removeAt (0));
+        This.lastTrackingLayerInterface := lastTrackingEvent.getLayerInterface;
+        layerInterface := This.lastTrackingLayerInterface;
+        ownerLayerInterface := DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface;
+        groupArray := layerInterface.getGroupInterface;
+        ownerGroupArray := ownerLayerInterface.getGroupInterface;
+        if (groupArray) = (ownerGroupArray) then
+            return;
+        end if;
+        x := This.lastTrackingLayerInterface.getXP;
+        y := This.lastTrackingLayerInterface.getYP;
+        yDistance := ((ownerLayerInterface.getYP) - (y)) - (ownerLayerInterface.getHeight);
+        xDistance := ((ownerLayerInterface.getXP) - (x)) - (ownerLayerInterface.getWidth);
+        directionFactory := DirectionFactory_Package.getInstance;
+        if (This.mathUtil.abs_Id (yDistance)) > (This.mathUtil.abs_Id (xDistance)) then
+            if (yDistance) > (This.MIN_DISTANCE) then
+                This.directionOfTarget := Direction_Access (directionFactory.UP);
+            elsif (yDistance) < (-(This.MIN_DISTANCE)) then
+                This.directionOfTarget := Direction_Access (directionFactory.DOWN);
+            end if;
+        else
+            if (xDistance) > (This.MIN_DISTANCE) then
+                This.directionOfTarget := Direction_Access (directionFactory.LEFT);
+            elsif (xDistance) < (-(This.MIN_DISTANCE)) then
+                This.directionOfTarget := Direction_Access (directionFactory.RIGHT);
+            end if;
+        end if;
+        if (not (This.initialDropped)) and then ((Java_Object_Access (This.directionOfTarget)) /= (Java_Object_Access (directionFactory.NOT_BORDERED_WITH))) then
+            DiveAndDirectionalTrackingAI'Class (This).drop;
+        end if;
+        if This.initialDropped then
+            if ((Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (directionFactory.UP))) or else ((Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (directionFactory.DOWN))) then
+                DiveAndDirectionalTrackingAI'Class (This).verticalTargeting (x);
+            elsif ((Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (directionFactory.LEFT))) or else ((Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (directionFactory.RIGHT))) then
+                DiveAndDirectionalTrackingAI'Class (This).horizontalTargeting (y);
+            else
+                This.artificialIntelligenceInterface.processAI (allBinaryLayerManager);
+            end if;
+        end if;
+   end target;
+
+   --  throws Exception
+   procedure verticalTargeting (This : in out DiveAndDirectionalTrackingAI; x : Integer) is
+      ownerLayerInterface : AllBinaryLayer_Access;
+   begin
+        ownerLayerInterface := DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface;
+        if (ownerLayerInterface.getXP) < (x) then
+            DiveAndDirectionalTrackingAI'Class (This).moveRight;
+        end if;
+        if (ownerLayerInterface.getXP) > (x) then
+            DiveAndDirectionalTrackingAI'Class (This).moveLeft;
+        end if;
+        if ((ownerLayerInterface.getXP) > ((x) - (3))) and then ((ownerLayerInterface.getXP) < ((x) + (3))) then
+            DiveAndDirectionalTrackingAI'Class (This).setDive;
+        end if;
+   end verticalTargeting;
+
+   --  throws Exception
+   procedure horizontalTargeting (This : in out DiveAndDirectionalTrackingAI; y : Integer) is
+      ownerLayerInterface : AllBinaryLayer_Access;
+   begin
+        ownerLayerInterface := DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface;
+        if (ownerLayerInterface.getYP) < (y) then
+            DiveAndDirectionalTrackingAI'Class (This).moveDown;
+        end if;
+        if (ownerLayerInterface.getYP) > (y) then
+            DiveAndDirectionalTrackingAI'Class (This).moveUp;
+        end if;
+        if ((ownerLayerInterface.getYP) > ((y) - (3))) and then ((ownerLayerInterface.getYP) < ((y) + (3))) then
+            DiveAndDirectionalTrackingAI'Class (This).setDive;
+        end if;
+   end horizontalTargeting;
+
+   procedure setDive (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        This.diveP := True;
+        This.velocityInterface.zero;
+        TrackingEventHandler_Package.getInstance.removeListener (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end setDive;
+
+   --  throws Exception
+   procedure moveRight (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        DiveAndDirectionalTrackingAI'Class (This).setLastDirection (This.directionFactory.RIGHT);
+        This.directionalInterface.setFrameByDirection (This.lastDirection);
+        This.aiVistor.visit (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end moveRight;
+
+   --  throws Exception
+   procedure moveLeft (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        DiveAndDirectionalTrackingAI'Class (This).setLastDirection (This.directionFactory.LEFT);
+        This.directionalInterface.setFrameByDirection (This.lastDirection);
+        This.aiVistor.visit (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end moveLeft;
+
+   --  throws Exception
+   procedure moveDown (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        DiveAndDirectionalTrackingAI'Class (This).setLastDirection (This.directionFactory.DOWN);
+        This.directionalInterface.setFrameByDirection (This.lastDirection);
+        This.aiVistor.visit (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end moveDown;
+
+   --  throws Exception
+   procedure moveUp (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        DiveAndDirectionalTrackingAI'Class (This).setLastDirection (This.directionFactory.UP);
+        This.directionalInterface.setFrameByDirection (This.lastDirection);
+        This.aiVistor.visit (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end moveUp;
+
+   --  throws Exception
+   procedure dive (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        This.directionalInterface.setFrameByDirection (This.directionOfTarget);
+        This.aiVistor.visit (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end dive;
+
+   --  throws Exception
+   procedure attack (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        BasicAI_Package.BasicAI (This).processKeyAI (Canvas_Package.KEY_NUM1);
+   end attack;
+
+   --  throws Exception
+   procedure drop (This : in out DiveAndDirectionalTrackingAI) is
+   begin
+        if This.timeDelayHelper.isTime (This.gameTickTimeDelayHelper.startTime) then
+            This.initialDropped := True;
+            This.aiVistor.visit (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+        end if;
+   end drop;
+
+   function isBeyondTarget (This : in out DiveAndDirectionalTrackingAI) return Boolean is
+   begin
+        if (Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (This.directionFactory.DOWN)) then
+            if (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface.getYP) > ((This.lastTrackingLayerInterface.getYP) + (This.MIN_DISTANCE)) then
+                return True;
+            else
+                return False;
+            end if;
+        elsif (Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (This.directionFactory.UP)) then
+            if (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface.getYP) < ((This.lastTrackingLayerInterface.getYP) + (This.MIN_DISTANCE)) then
+                return True;
+            else
+                return False;
+            end if;
+        elsif (Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (This.directionFactory.RIGHT)) then
+            if (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface.getXP) > ((This.lastTrackingLayerInterface.getXP) + (This.MIN_DISTANCE)) then
+                return True;
+            else
+                return False;
+            end if;
+        elsif (Java_Object_Access (This.directionOfTarget)) = (Java_Object_Access (This.directionFactory.LEFT)) then
+            if (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface.getXP) < ((This.lastTrackingLayerInterface.getXP) + (This.MIN_DISTANCE)) then
+                return True;
+            else
+                return False;
+            end if;
+        else
+            return False;
+        end if;
+   end isBeyondTarget;
+
+   procedure onEvent (This : in out DiveAndDirectionalTrackingAI; eventObject_Param : access AllBinaryEventObject_Package.AllBinaryEventObject'Class) is
+      eventObject : constant AllBinaryEventObject_Access := AllBinaryEventObject_Access (eventObject_Param);
+   begin
+        ForcedLogUtil_Package.log (EventStrings_Package.getInstance.PERFORMANCE_MESSAGE, DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+   end onEvent;
+
+   procedure onMovement (This : in out DiveAndDirectionalTrackingAI; trackingEvent_Param : access TrackingEvent_Package.TrackingEvent'Class) is
+      trackingEvent : constant TrackingEvent_Access := TrackingEvent_Access (trackingEvent_Param);
+   begin
+        This.list.add (Java_Object_Access (trackingEvent));
+   end onMovement;
+
+   procedure onDestroyed (This : in out DiveAndDirectionalTrackingAI; destroyedEvent_Param : access DestroyedEvent_Package.DestroyedEvent'Class) is
+      destroyedEvent : constant DestroyedEvent_Access := DestroyedEvent_Access (destroyedEvent_Param);
+   begin
+        if (DiveAndDirectionalTrackingAI'Class (This).getOwnerLayerInterface) = (destroyedEvent.getLayerInterface) then
+            TrackingEventHandler_Package.getInstance.removeListener (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+            DestroyedEventHandler_Package.getInstance.removeListener (DiveAndDirectionalTrackingAI_Access'(This'Unchecked_Access));
+        end if;
+   end onDestroyed;
+
+   procedure setLastDirection (This : in out DiveAndDirectionalTrackingAI; lastDirection_Param : access Direction_Package.Direction'Class) is
+      lastDirection : constant Direction_Access := Direction_Access (lastDirection_Param);
+      value : Integer;
+   begin
+        This.lastDirection := lastDirection;
+        value := DiveAndDirectionalTrackingAI'Class (This).getLastDirection.getValue;
+        if (value) < (4) then
+            BasicAI_Package.BasicAI (This).setLastKey (This.directionToKeyMap (value));
+        end if;
+   end setLastDirection;
+
+   procedure setLastKey (This : in out DiveAndDirectionalTrackingAI; lastKey : Integer) is
+   begin
+        BasicAI_Package.BasicAI (This).setLastKey (lastKey);
+        if (DiveAndDirectionalTrackingAI'Class (This).getLastKey) = (Canvas_Package.LEFT) then
+            This.lastDirection := Direction_Access (DirectionFactory_Package.getInstance.LEFT);
+        elsif (DiveAndDirectionalTrackingAI'Class (This).getLastKey) = (Canvas_Package.DOWN) then
+            This.lastDirection := Direction_Access (DirectionFactory_Package.getInstance.DOWN);
+        elsif (DiveAndDirectionalTrackingAI'Class (This).getLastKey) = (Canvas_Package.UP) then
+            This.lastDirection := Direction_Access (DirectionFactory_Package.getInstance.UP);
+        elsif (DiveAndDirectionalTrackingAI'Class (This).getLastKey) = (Canvas_Package.RIGHT) then
+            This.lastDirection := Direction_Access (DirectionFactory_Package.getInstance.RIGHT);
+        end if;
+   end setLastKey;
+
+   function getLastDirection (This : in out DiveAndDirectionalTrackingAI) return Direction_Access is
+   begin
+        return This.lastDirection;
+   end getLastDirection;
+
+   function toString (This : in out DiveAndDirectionalTrackingAI) return Unbounded_String is
+      stringBuffer : StringMaker_Access;
+   begin
+        stringBuffer := StringMaker_Package.Create;
+        stringBuffer.append (BasicAI_Package.BasicAI (This).toString);
+        stringBuffer.append (To_Unbounded_String (" LastDirection: "));
+        stringBuffer.append (StringUtil_Package.getInstance.toString (DiveAndDirectionalTrackingAI'Class (This).getLastDirection));
+        return stringBuffer.toString;
+   end toString;
+
+end org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI_Package;
+
+

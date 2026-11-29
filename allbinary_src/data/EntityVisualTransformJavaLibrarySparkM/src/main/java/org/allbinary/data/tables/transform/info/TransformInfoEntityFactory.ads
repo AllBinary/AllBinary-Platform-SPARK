@@ -1,0 +1,127 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+with AllBinary_Java;
+limited with org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package;
+package org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References is
+   type TransformInfoEntityFactory_Access is access all org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package.TransformInfoEntityFactory'Class;
+   type TransformInfoEntityFactory_Access_Array is array (Natural range <>) of TransformInfoEntityFactory_Access;
+   type TransformInfoEntityFactory_Access_Array_Access is access all TransformInfoEntityFactory_Access_Array;
+   type TransformInfoEntityFactory_Access_Array_Access_Array is array (Natural range <>) of TransformInfoEntityFactory_Access_Array_Access;
+   type TransformInfoEntityFactory_Access_Array_Access_Array_Access is access all TransformInfoEntityFactory_Access_Array_Access_Array;
+   type TransformInfoEntityFactory_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : TransformInfoEntityFactory_Access_Array_Access;
+   end record;
+   function Java_Box (Value : TransformInfoEntityFactory_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new TransformInfoEntityFactory_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_TransformInfoEntityFactory_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return TransformInfoEntityFactory_Access_Array_Access is (if Value /= null and then Value.all in TransformInfoEntityFactory_Access_Array_Object'Class then TransformInfoEntityFactory_Access_Array_Object'Class (Value.all).Value else null);
+   type TransformInfoEntityFactory_Access_Array_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : TransformInfoEntityFactory_Access_Array_Access_Array_Access;
+   end record;
+   function Java_Box (Value : TransformInfoEntityFactory_Access_Array_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new TransformInfoEntityFactory_Access_Array_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_TransformInfoEntityFactory_Access_Array_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return TransformInfoEntityFactory_Access_Array_Access_Array_Access is (if Value /= null and then Value.all in TransformInfoEntityFactory_Access_Array_Access_Array_Object'Class then TransformInfoEntityFactory_Access_Array_Access_Array_Object'Class (Value.all).Value else null);
+end org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References;
+
+with org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Strings.Maps.Constants;
+with Ada.Characters.Handling;
+with Ada.Exceptions;
+with Ada.Numerics.Long_Elementary_Functions;
+with Ada.Tags;
+with Ada.Text_IO;
+with AllBinary_Java; use AllBinary_Java;
+limited with org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package;
+with org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package_References;
+limited with org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package;
+with org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package_References;
+limited with org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package;
+with org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package_References;
+limited with org.allbinary.data.tables.transform.info.TransformInfoEntity_Package;
+with org.allbinary.data.tables.transform.info.TransformInfoEntity_Package_References;
+
+package org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package is
+
+   package TransformInfoFactoryInterface_Package renames Standard.org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package;
+   package TransformInfoObjectConfigAndManipulatorFactoryBase_Package renames Standard.org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package;
+   package TransformInfoObjectConfigGeneratorFactoryInterface_Package renames Standard.org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package;
+   package Reference_Types is
+   subtype TransformInfoFactoryInterface_Access is org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package_References.TransformInfoFactoryInterface_Access;
+   use type TransformInfoFactoryInterface_Access;
+   subtype TransformInfoFactoryInterface_Access_Array is org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package_References.TransformInfoFactoryInterface_Access_Array;
+   use type TransformInfoFactoryInterface_Access_Array;
+   subtype TransformInfoFactoryInterface_Access_Array_Access is org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package_References.TransformInfoFactoryInterface_Access_Array_Access;
+   use type TransformInfoFactoryInterface_Access_Array_Access;
+   subtype TransformInfoFactoryInterface_Access_Array_Access_Array is org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package_References.TransformInfoFactoryInterface_Access_Array_Access_Array;
+   use type TransformInfoFactoryInterface_Access_Array_Access_Array;
+   subtype TransformInfoFactoryInterface_Access_Array_Access_Array_Access is org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface_Package_References.TransformInfoFactoryInterface_Access_Array_Access_Array_Access;
+   use type TransformInfoFactoryInterface_Access_Array_Access_Array_Access;
+   subtype TransformInfoObjectConfigAndManipulatorFactoryBase_Access is org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package_References.TransformInfoObjectConfigAndManipulatorFactoryBase_Access;
+   use type TransformInfoObjectConfigAndManipulatorFactoryBase_Access;
+   subtype TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array is org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package_References.TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array;
+   use type TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array;
+   subtype TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access is org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package_References.TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access;
+   use type TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access;
+   subtype TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access_Array is org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package_References.TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access_Array;
+   use type TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access_Array;
+   subtype TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access_Array_Access is org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase_Package_References.TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access_Array_Access;
+   use type TransformInfoObjectConfigAndManipulatorFactoryBase_Access_Array_Access_Array_Access;
+   subtype TransformInfoObjectConfigGeneratorFactoryInterface_Access is org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package_References.TransformInfoObjectConfigGeneratorFactoryInterface_Access;
+   use type TransformInfoObjectConfigGeneratorFactoryInterface_Access;
+   subtype TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array is org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package_References.TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array;
+   use type TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array;
+   subtype TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access is org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package_References.TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access;
+   use type TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access;
+   subtype TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access_Array is org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package_References.TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access_Array;
+   use type TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access_Array;
+   subtype TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access_Array_Access is org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface_Package_References.TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access_Array_Access;
+   use type TransformInfoObjectConfigGeneratorFactoryInterface_Access_Array_Access_Array_Access;
+   subtype TransformInfoEntity_Access is org.allbinary.data.tables.transform.info.TransformInfoEntity_Package_References.TransformInfoEntity_Access;
+   use type TransformInfoEntity_Access;
+   subtype TransformInfoEntity_Access_Array is org.allbinary.data.tables.transform.info.TransformInfoEntity_Package_References.TransformInfoEntity_Access_Array;
+   use type TransformInfoEntity_Access_Array;
+   subtype TransformInfoEntity_Access_Array_Access is org.allbinary.data.tables.transform.info.TransformInfoEntity_Package_References.TransformInfoEntity_Access_Array_Access;
+   use type TransformInfoEntity_Access_Array_Access;
+   subtype TransformInfoEntity_Access_Array_Access_Array is org.allbinary.data.tables.transform.info.TransformInfoEntity_Package_References.TransformInfoEntity_Access_Array_Access_Array;
+   use type TransformInfoEntity_Access_Array_Access_Array;
+   subtype TransformInfoEntity_Access_Array_Access_Array_Access is org.allbinary.data.tables.transform.info.TransformInfoEntity_Package_References.TransformInfoEntity_Access_Array_Access_Array_Access;
+   use type TransformInfoEntity_Access_Array_Access_Array_Access;
+   end Reference_Types;
+   use Reference_Types;
+
+
+   subtype TransformInfoEntityFactory_Access is org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.TransformInfoEntityFactory_Access;
+   function "=" (Left, Right : TransformInfoEntityFactory_Access) return Boolean renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References."=";
+   subtype TransformInfoEntityFactory_Access_Array is org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.TransformInfoEntityFactory_Access_Array;
+   function "=" (Left, Right : TransformInfoEntityFactory_Access_Array) return Boolean renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References."=";
+   subtype TransformInfoEntityFactory_Access_Array_Access is org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.TransformInfoEntityFactory_Access_Array_Access;
+   function "=" (Left, Right : TransformInfoEntityFactory_Access_Array_Access) return Boolean renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References."=";
+   function Java_Box (Value : TransformInfoEntityFactory_Access_Array_Access) return Java_Object_Access renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.Java_Box;
+   function Java_Unbox_TransformInfoEntityFactory_Access_Array (Value : access Java_Object'Class) return TransformInfoEntityFactory_Access_Array_Access renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.Java_Unbox_TransformInfoEntityFactory_Access_Array;
+   subtype TransformInfoEntityFactory_Access_Array_Access_Array is org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.TransformInfoEntityFactory_Access_Array_Access_Array;
+   function "=" (Left, Right : TransformInfoEntityFactory_Access_Array_Access_Array) return Boolean renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References."=";
+   subtype TransformInfoEntityFactory_Access_Array_Access_Array_Access is org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.TransformInfoEntityFactory_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : TransformInfoEntityFactory_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References."=";
+   function Java_Box (Value : TransformInfoEntityFactory_Access_Array_Access_Array_Access) return Java_Object_Access renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.Java_Box;
+   function Java_Unbox_TransformInfoEntityFactory_Access_Array_Access_Array (Value : access Java_Object'Class) return TransformInfoEntityFactory_Access_Array_Access_Array_Access renames org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package_References.Java_Unbox_TransformInfoEntityFactory_Access_Array_Access_Array;
+
+   type TransformInfoEntityFactory is new Java_Object with null record;
+
+   procedure Initialize (This : in out TransformInfoEntityFactory'Class);
+   function Create return TransformInfoEntityFactory_Access;
+   function getInstance (transformInfoObjectConfigGeneratorFactoryInterface_Param : access TransformInfoObjectConfigGeneratorFactoryInterface_Package.TransformInfoObjectConfigGeneratorFactoryInterface'Class; transformInfoObjectConfigAndManipulatorFactoryInterface_Param : access TransformInfoObjectConfigAndManipulatorFactoryBase_Package.TransformInfoObjectConfigAndManipulatorFactoryBase'Class; transformInfoFactoryInterface_Param : access TransformInfoFactoryInterface_Package.TransformInfoFactoryInterface'Class) return TransformInfoEntity_Access;
+   procedure getInstance (transformInfoObjectConfigGeneratorFactoryInterface_Param : access TransformInfoObjectConfigGeneratorFactoryInterface_Package.TransformInfoObjectConfigGeneratorFactoryInterface'Class; transformInfoObjectConfigAndManipulatorFactoryInterface_Param : access TransformInfoObjectConfigAndManipulatorFactoryBase_Package.TransformInfoObjectConfigAndManipulatorFactoryBase'Class; transformInfoFactoryInterface_Param : access TransformInfoFactoryInterface_Package.TransformInfoFactoryInterface'Class);
+
+end org.allbinary.data.tables.transform.info.TransformInfoEntityFactory_Package;
+
+

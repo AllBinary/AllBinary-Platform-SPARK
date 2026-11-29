@@ -1,0 +1,160 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+
+with javax.microedition.lcdui.Command_Package; use javax.microedition.lcdui.Command_Package;
+with javax.microedition.lcdui.Command_Package_References;
+with android.content.Intent_Package; use android.content.Intent_Package;
+with android.content.Intent_Package_References;
+with android.net.Uri_Package; use android.net.Uri_Package;
+with org.allbinary.data.resource.ResourceUtil_Package; use org.allbinary.data.resource.ResourceUtil_Package;
+with org.allbinary.logic.StdUtil_Package; use org.allbinary.logic.StdUtil_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.logic.communication.log.LogUtil_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package_References;
+with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
+with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
+with org.allbinary.util.ABHashtable_Package_References;
+with org.allbinary.util.ABStack_Package;
+with org.allbinary.util.ABVector_Package;
+with org.allbinary.string_Id.CommonSeps_Package;
+with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.logic.communication.log.Log_Package;
+with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.NullUtil_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.time.TimeStampUtil_Package;
+
+package body org.allbinary.content.CommandUriAction_Package is
+
+   package Uri_Package renames Standard.android.net.Uri_Package;
+   package ResourceUtil_Package renames Standard.org.allbinary.data.resource.ResourceUtil_Package;
+   package StdUtil_Package renames Standard.org.allbinary.logic.StdUtil_Package;
+   package CommonStrings_Package renames Standard.org.allbinary.string_Id.CommonStrings_Package;
+   subtype Command_Access is javax.microedition.lcdui.Command_Package_References.Command_Access;
+   function "=" (Left, Right : Command_Access) return Boolean renames javax.microedition.lcdui.Command_Package_References."=";
+   subtype Command_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array;
+   function "=" (Left, Right : Command_Access_Array) return Boolean renames javax.microedition.lcdui.Command_Package_References."=";
+   subtype Command_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access;
+   function "=" (Left, Right : Command_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Command_Package_References."=";
+   subtype Command_Access_Array_Access_Array is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array;
+   function "=" (Left, Right : Command_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Command_Package_References."=";
+   subtype Command_Access_Array_Access_Array_Access is javax.microedition.lcdui.Command_Package_References.Command_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Command_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Command_Package_References."=";
+   subtype Intent_Access is android.content.Intent_Package_References.Intent_Access;
+   function "=" (Left, Right : Intent_Access) return Boolean renames android.content.Intent_Package_References."=";
+   subtype Intent_Access_Array is android.content.Intent_Package_References.Intent_Access_Array;
+   function "=" (Left, Right : Intent_Access_Array) return Boolean renames android.content.Intent_Package_References."=";
+   subtype Intent_Access_Array_Access is android.content.Intent_Package_References.Intent_Access_Array_Access;
+   function "=" (Left, Right : Intent_Access_Array_Access) return Boolean renames android.content.Intent_Package_References."=";
+   subtype Intent_Access_Array_Access_Array is android.content.Intent_Package_References.Intent_Access_Array_Access_Array;
+   function "=" (Left, Right : Intent_Access_Array_Access_Array) return Boolean renames android.content.Intent_Package_References."=";
+   subtype Intent_Access_Array_Access_Array_Access is android.content.Intent_Package_References.Intent_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Intent_Access_Array_Access_Array_Access) return Boolean renames android.content.Intent_Package_References."=";
+   subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
+   function "=" (Left, Right : LogUtil_Access) return Boolean renames org.allbinary.logic.communication.log.LogUtil_Package_References."=";
+   subtype LogUtil_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array;
+   function "=" (Left, Right : LogUtil_Access_Array) return Boolean renames org.allbinary.logic.communication.log.LogUtil_Package_References."=";
+   subtype LogUtil_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access;
+   function "=" (Left, Right : LogUtil_Access_Array_Access) return Boolean renames org.allbinary.logic.communication.log.LogUtil_Package_References."=";
+   subtype LogUtil_Access_Array_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array;
+   function "=" (Left, Right : LogUtil_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.communication.log.LogUtil_Package_References."=";
+   subtype LogUtil_Access_Array_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : LogUtil_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.communication.log.LogUtil_Package_References."=";
+   subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
+   function "=" (Left, Right : ABHashtable_Access) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
+   subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
+   function "=" (Left, Right : ABHashtable_Access_Array) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
+   subtype ABHashtable_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access;
+   function "=" (Left, Right : ABHashtable_Access_Array_Access) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
+   subtype ABHashtable_Access_Array_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array;
+   function "=" (Left, Right : ABHashtable_Access_Array_Access_Array) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
+   subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : ABHashtable_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
+   procedure Initialize_Fields (This : in out CommandUriAction'Class) is
+   begin
+      null;
+      This.logUtil := LogUtil_Package.getInstance;
+      This.hashtable := StdUtil_Package.getInstance.createHashtable;
+   end Initialize_Fields;
+
+   procedure Initialize (This : in out CommandUriAction'Class) is
+   begin
+      Initialize_Fields (This);
+   end Initialize;
+
+   function Create return CommandUriAction_Access is
+      This : constant CommandUriAction_Access := new CommandUriAction;
+   begin
+      CommandUriAction_Package.Initialize (This.all);
+      return This;
+   end Create;
+
+
+   function getInstance return CommandUriAction_Access is
+   begin
+        return CommandUriAction_Package.instance;
+   end getInstance;
+
+   procedure add (This : in out CommandUriAction; command_Param : access Command_Package.Command'Class; url : Unbounded_String) is
+      command : constant Command_Access := Command_Access (command_Param);
+   begin
+        This.hashtable.put (command, Java_Box (url));
+   end add;
+
+   procedure process (This : in out CommandUriAction; command_Param : access Command_Package.Command'Class) is
+      command : constant Command_Access := Command_Access (command_Param);
+      intent : Intent_Access;
+      commonStrings : CommonStrings_Access;
+   begin
+        begin
+            intent := CommandUriAction'Class (This).getIntent (command);
+            ResourceUtil_Package.getInstance.getContext.startActivity (intent);
+        exception
+            when Java_Occurrence : others =>
+                declare
+                    e : Java_Throwable := Java_To_Throwable (Java_Occurrence);
+                begin
+            commonStrings := CommonStrings_Package.getInstance;
+            This.logUtil.put (commonStrings.EXCEPTION_Id, CommandUriAction_Access'(This'Unchecked_Access), commonStrings.PROCESS, e);
+                end;
+        end;
+   end process;
+
+   function getIntent (This : in out CommandUriAction; command_Param : access Command_Package.Command'Class) return Intent_Access is
+      command : constant Command_Access := Command_Access (command_Param);
+      url : Unbounded_String;
+      uri : Uri_Access;
+      intent : Intent_Access;
+   begin
+        url := Java_Unbox (This.hashtable.get (command));
+        uri := Uri_Package.parse (url);
+        intent := Intent_Package.Create (Intent_Package.ACTION_VIEW, uri);
+        return intent;
+   end getIntent;
+
+   procedure getIntent (This : in out CommandUriAction; command_Param : access Command_Package.Command'Class) is
+      Java_Result : constant Intent_Access := CommandUriAction'Class (This).getIntent (command_Param => command_Param);
+      pragma Unreferenced (Java_Result);
+   begin
+      null;
+   end getIntent;
+
+begin
+   null;
+   instance := CommandUriAction_Package.Create;
+
+end org.allbinary.content.CommandUriAction_Package;
+
+

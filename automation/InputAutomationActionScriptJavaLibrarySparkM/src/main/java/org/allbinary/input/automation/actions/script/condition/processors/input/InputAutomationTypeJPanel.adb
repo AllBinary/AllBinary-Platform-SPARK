@@ -1,0 +1,66 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+
+
+package body org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeJPanel_Package is
+
+   procedure Initialize_Fields (This : in out InputAutomationTypeJPanel'Class) is
+   begin
+      null;
+      This.inputAutomationTypeJComboBox := null;
+      This.jLabel1 := null;
+   end Initialize_Fields;
+
+
+   procedure Initialize (This : in out InputAutomationTypeJPanel'Class) is
+   begin
+      Initialize_Fields (This);
+        InputAutomationTypeJPanel'Class (This).initComponents;
+   end Initialize;
+
+   function Create return InputAutomationTypeJPanel_Access is
+      This : constant InputAutomationTypeJPanel_Access := new InputAutomationTypeJPanel;
+   begin
+      InputAutomationTypeJPanel_Package.Initialize (This.all);
+      return This;
+   end Create;
+
+   function getInputAutomationTypeJComboBox (This : in out InputAutomationTypeJPanel) return JComboBox_Access is
+   begin
+        return This.inputAutomationTypeJComboBox;
+   end getInputAutomationTypeJComboBox;
+
+   procedure setInputAutomationTypeJComboBox (This : in out InputAutomationTypeJPanel; inputAutomationTypeJComboBox_Param : access JComboBox_Package.JComboBox'Class) is
+      inputAutomationTypeJComboBox : constant JComboBox_Access := JComboBox_Access (inputAutomationTypeJComboBox_Param);
+   begin
+        This.inputAutomationTypeJComboBox := inputAutomationTypeJComboBox;
+   end setInputAutomationTypeJComboBox;
+
+   procedure initComponents (This : in out InputAutomationTypeJPanel) is
+      layout : GroupLayout_Access;
+   begin
+        This.inputAutomationTypeJComboBox := JComboBox_Package.Create;
+        This.jLabel1 := JLabel_Package.Create;
+        This.inputAutomationTypeJComboBox.setModel (DefaultComboBoxModel_Package.Create (new Unbounded_String_Array'(To_Unbounded_String ("DirectX"), To_Unbounded_String ("DirectX 8"), To_Unbounded_String ("Low Level"), To_Unbounded_String ("Java Robot"))));
+        This.jLabel1.setText (To_Unbounded_String ("Input Type:"));
+        layout := GroupLayout_Package.Create (InputAutomationTypeJPanel_Access'(This'Unchecked_Access));
+        InputAutomationTypeJPanel'Class (This).setLayout (layout);
+        layout.setHorizontalGroup (layout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addGroup (layout.createSequentialGroup.addComponent (This.jLabel1).addPreferredGap (LayoutStyle_Package.ComponentPlacement.RELATED).addComponent (This.inputAutomationTypeJComboBox, 0, 98, Short_Integer'Last)));
+        layout.setVerticalGroup (layout.createParallelGroup (GroupLayout_Package.Alignment.LEADING).addGroup (layout.createParallelGroup (GroupLayout_Package.Alignment.BASELINE).addComponent (This.jLabel1).addComponent (This.inputAutomationTypeJComboBox, GroupLayout_Package.PREFERRED_SIZE, GroupLayout_Package.DEFAULT_SIZE, GroupLayout_Package.PREFERRED_SIZE)));
+   end initComponents;
+
+end org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeJPanel_Package;
+
+

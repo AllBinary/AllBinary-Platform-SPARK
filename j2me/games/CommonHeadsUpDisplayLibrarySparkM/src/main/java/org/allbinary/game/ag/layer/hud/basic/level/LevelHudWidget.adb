@@ -1,0 +1,168 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+
+with javax.microedition.lcdui.Font_Package; use javax.microedition.lcdui.Font_Package;
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
+with javax.microedition.lcdui.Graphics_Package_References;
+with org.allbinary.game.graphics.hud.BasicHud_Package; use org.allbinary.game.graphics.hud.BasicHud_Package;
+with org.allbinary.graphics.color.BasicColorFactory_Package; use org.allbinary.graphics.color.BasicColorFactory_Package;
+with org.allbinary.graphics.paint.PaintableInterface_Package; use org.allbinary.graphics.paint.PaintableInterface_Package;
+with org.allbinary.logic.NullUtil_Package; use org.allbinary.logic.NullUtil_Package;
+with org.allbinary.logic.math.PrimitiveLongUtil_Package; use org.allbinary.logic.math.PrimitiveLongUtil_Package;
+with org.allbinary.logic.math.PrimitiveLongUtil_Package_References;
+with org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.string_Id.CommonSeps_Package;
+with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.logic.communication.log.Log_Package;
+with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package;
+with org.allbinary.logic.math.PrimitiveLongSingleton_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.time.TimeStampUtil_Package;
+
+package body org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget_Package is
+
+   package Font_Package renames Standard.javax.microedition.lcdui.Font_Package;
+   package BasicColorFactory_Package renames Standard.org.allbinary.graphics.color.BasicColorFactory_Package;
+   package NullUtil_Package renames Standard.org.allbinary.logic.NullUtil_Package;
+   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
+   function "=" (Left, Right : Graphics_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
+   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
+   function "=" (Left, Right : Graphics_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
+   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
+   function "=" (Left, Right : Graphics_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
+   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
+   function "=" (Left, Right : Graphics_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
+   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : Graphics_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
+   subtype PrimitiveLongUtil_Access is org.allbinary.logic.math.PrimitiveLongUtil_Package_References.PrimitiveLongUtil_Access;
+   function "=" (Left, Right : PrimitiveLongUtil_Access) return Boolean renames org.allbinary.logic.math.PrimitiveLongUtil_Package_References."=";
+   subtype PrimitiveLongUtil_Access_Array is org.allbinary.logic.math.PrimitiveLongUtil_Package_References.PrimitiveLongUtil_Access_Array;
+   function "=" (Left, Right : PrimitiveLongUtil_Access_Array) return Boolean renames org.allbinary.logic.math.PrimitiveLongUtil_Package_References."=";
+   subtype PrimitiveLongUtil_Access_Array_Access is org.allbinary.logic.math.PrimitiveLongUtil_Package_References.PrimitiveLongUtil_Access_Array_Access;
+   function "=" (Left, Right : PrimitiveLongUtil_Access_Array_Access) return Boolean renames org.allbinary.logic.math.PrimitiveLongUtil_Package_References."=";
+   subtype PrimitiveLongUtil_Access_Array_Access_Array is org.allbinary.logic.math.PrimitiveLongUtil_Package_References.PrimitiveLongUtil_Access_Array_Access_Array;
+   function "=" (Left, Right : PrimitiveLongUtil_Access_Array_Access_Array) return Boolean renames org.allbinary.logic.math.PrimitiveLongUtil_Package_References."=";
+   subtype PrimitiveLongUtil_Access_Array_Access_Array_Access is org.allbinary.logic.math.PrimitiveLongUtil_Package_References.PrimitiveLongUtil_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : PrimitiveLongUtil_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.logic.math.PrimitiveLongUtil_Package_References."=";
+   procedure Initialize_Fields (This : in out LevelHudWidget'Class) is
+   begin
+      null;
+      
+      
+      
+      This.levelNumberCharArray := NullUtil_Package.getInstance.NULL_CHAR_ARRAY;
+      This.levelNumberTotalDigits := 0;
+      This.offset := 0;
+      
+   end Initialize_Fields;
+
+
+   --  throws Exception
+   function createHud (maxlevel : Integer; location : Integer; direction : Integer) return LevelHudWidget_Access is
+   begin
+        return LevelHudWidget_Package.Create (maxlevel, location, direction);
+   end createHud;
+
+   procedure Initialize (This : in out LevelHudWidget'Class; maxlevel : Integer; location : Integer; direction : Integer) is
+      LEVEL : Unbounded_String;
+   begin
+        BasicHud_Package.Initialize (This, location, direction, 2, BasicColorFactory_Package.getInstance.GREY);
+        Initialize_Fields (This);
+        This.primitiveLongUtil := PrimitiveLongUtil_Package.createPowerOfTen (1000);
+        LEVEL := To_Unbounded_String ("Lv ");
+        This.levelString := Java_To_Char_Array (LEVEL);
+        This.maxlevel := maxlevel;
+        This.level := maxlevel;
+        LevelHudWidget'Class (This).update;
+        This.updateMaxHeight := 14;
+   end Initialize;
+
+   function Create (maxlevel : Integer; location : Integer; direction : Integer) return LevelHudWidget_Access is
+      This : constant LevelHudWidget_Access := new LevelHudWidget;
+   begin
+      LevelHudWidget_Package.Initialize (This.all, maxlevel, location, direction);
+      return This;
+   end Create;
+
+   procedure updateMeasurement (This : in out LevelHudWidget; graphics_Param : access Graphics_Package.Graphics'Class) is
+      graphics : constant Graphics_Access := Graphics_Access (graphics_Param);
+      font : Font_Access;
+   begin
+        font := graphics.getFont;
+        This.updateMaxWidth := (font.getSize) * (4);
+        This.offset := (font.charsWidth (This.levelString, 0, This.levelString'Length)) + (font.getSize);
+        BasicHud_Package.BasicHud (This).updateMeasurement (graphics);
+   end updateMeasurement;
+
+   procedure update (This : in out LevelHudWidget) is
+   begin
+        This.levelNumberCharArray := This.primitiveLongUtil.getCharArray (This.level);
+        This.levelNumberTotalDigits := This.primitiveLongUtil.getCurrentTotalDigits;
+   end update;
+
+   procedure setLevel (This : in out LevelHudWidget; level : Integer) is
+   begin
+        This.level := level;
+        LevelHudWidget'Class (This).update;
+   end setLevel;
+
+   procedure nextLevel (This : in out LevelHudWidget) is
+   begin
+        This.level := This.level + 1;
+        LevelHudWidget'Class (This).update;
+   end nextLevel;
+
+   procedure previousLevel (This : in out LevelHudWidget) is
+   begin
+        This.level := This.level - 1;
+        if (This.level) < (0) then
+            This.level := 0;
+        end if;
+        LevelHudWidget'Class (This).update;
+   end previousLevel;
+
+   function isComplete (This : in out LevelHudWidget) return Boolean is
+   begin
+        if (This.level) <= (This.maxlevel) then
+            return False;
+        else
+            return True;
+        end if;
+   end isComplete;
+
+   procedure paint (This : in out LevelHudWidget; graphics_Param : access Graphics_Package.Graphics'Class) is
+      graphics : constant Graphics_Access := Graphics_Access (graphics_Param);
+   begin
+        BasicHud_Package.BasicHud (This).paintDX (graphics, This.levelString, 0, This.levelString'Length, This.levelNumberCharArray, 0, This.levelNumberTotalDigits, This.offset);
+   end paint;
+
+   procedure paintThreed (This : in out LevelHudWidget; graphics_Param : access Graphics_Package.Graphics'Class) is
+      graphics : constant Graphics_Access := Graphics_Access (graphics_Param);
+   begin
+        null;
+   end paintThreed;
+
+   procedure createHud (maxlevel : Integer; location : Integer; direction : Integer) is
+      Java_Result : constant LevelHudWidget_Access := createHud (maxlevel => maxlevel, location => location, direction => direction);
+      pragma Unreferenced (Java_Result);
+   begin
+      null;
+   end createHud;
+
+end org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget_Package;
+
+

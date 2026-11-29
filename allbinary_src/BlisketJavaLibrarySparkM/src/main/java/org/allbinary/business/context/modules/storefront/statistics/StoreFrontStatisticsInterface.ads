@@ -1,0 +1,127 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+with AllBinary_Java;
+limited with org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package;
+package org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References is
+   type StoreFrontStatisticsInterface_Access is access all org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package.StoreFrontStatisticsInterface'Class;
+   type StoreFrontStatisticsInterface_Access_Array is array (Natural range <>) of StoreFrontStatisticsInterface_Access;
+   type StoreFrontStatisticsInterface_Access_Array_Access is access all StoreFrontStatisticsInterface_Access_Array;
+   type StoreFrontStatisticsInterface_Access_Array_Access_Array is array (Natural range <>) of StoreFrontStatisticsInterface_Access_Array_Access;
+   type StoreFrontStatisticsInterface_Access_Array_Access_Array_Access is access all StoreFrontStatisticsInterface_Access_Array_Access_Array;
+   type StoreFrontStatisticsInterface_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : StoreFrontStatisticsInterface_Access_Array_Access;
+   end record;
+   function Java_Box (Value : StoreFrontStatisticsInterface_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new StoreFrontStatisticsInterface_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_StoreFrontStatisticsInterface_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return StoreFrontStatisticsInterface_Access_Array_Access is (if Value /= null and then Value.all in StoreFrontStatisticsInterface_Access_Array_Object'Class then StoreFrontStatisticsInterface_Access_Array_Object'Class (Value.all).Value else null);
+   type StoreFrontStatisticsInterface_Access_Array_Access_Array_Object is new AllBinary_Java.Java_Object with record
+      Value : StoreFrontStatisticsInterface_Access_Array_Access_Array_Access;
+   end record;
+   function Java_Box (Value : StoreFrontStatisticsInterface_Access_Array_Access_Array_Access) return AllBinary_Java.Java_Object_Access is (if Value = null then null else new StoreFrontStatisticsInterface_Access_Array_Access_Array_Object'(AllBinary_Java.Java_Object with Value => Value));
+   function Java_Unbox_StoreFrontStatisticsInterface_Access_Array_Access_Array (Value : access AllBinary_Java.Java_Object'Class) return StoreFrontStatisticsInterface_Access_Array_Access_Array_Access is (if Value /= null and then Value.all in StoreFrontStatisticsInterface_Access_Array_Access_Array_Object'Class then StoreFrontStatisticsInterface_Access_Array_Access_Array_Object'Class (Value.all).Value else null);
+end org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References;
+
+with org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Strings.Maps.Constants;
+with Ada.Characters.Handling;
+with Ada.Exceptions;
+with Ada.Numerics.Long_Elementary_Functions;
+with Ada.Tags;
+with Ada.Text_IO;
+with AllBinary_Java; use AllBinary_Java;
+limited with org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package;
+with org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package_References;
+limited with org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package;
+with org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package_References;
+limited with org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package;
+with org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package_References;
+limited with org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package;
+with org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package_References;
+
+package org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package is
+
+   package StoreFrontAdvertisementsStatisticsInterface_Package renames Standard.org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package;
+   package StoreFrontInventoryStatisticsInterface_Package renames Standard.org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package;
+   package StoreFrontOrdersHistoryStatisticsInterface_Package renames Standard.org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package;
+   package StoreFrontUsersStatisticsInterface_Package renames Standard.org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package;
+   package Reference_Types is
+   subtype StoreFrontAdvertisementsStatisticsInterface_Access is org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package_References.StoreFrontAdvertisementsStatisticsInterface_Access;
+   use type StoreFrontAdvertisementsStatisticsInterface_Access;
+   subtype StoreFrontAdvertisementsStatisticsInterface_Access_Array is org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package_References.StoreFrontAdvertisementsStatisticsInterface_Access_Array;
+   use type StoreFrontAdvertisementsStatisticsInterface_Access_Array;
+   subtype StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package_References.StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access;
+   use type StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access;
+   subtype StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access_Array is org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package_References.StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access_Array;
+   use type StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access_Array;
+   subtype StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface_Package_References.StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access_Array_Access;
+   use type StoreFrontAdvertisementsStatisticsInterface_Access_Array_Access_Array_Access;
+   subtype StoreFrontInventoryStatisticsInterface_Access is org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package_References.StoreFrontInventoryStatisticsInterface_Access;
+   use type StoreFrontInventoryStatisticsInterface_Access;
+   subtype StoreFrontInventoryStatisticsInterface_Access_Array is org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package_References.StoreFrontInventoryStatisticsInterface_Access_Array;
+   use type StoreFrontInventoryStatisticsInterface_Access_Array;
+   subtype StoreFrontInventoryStatisticsInterface_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package_References.StoreFrontInventoryStatisticsInterface_Access_Array_Access;
+   use type StoreFrontInventoryStatisticsInterface_Access_Array_Access;
+   subtype StoreFrontInventoryStatisticsInterface_Access_Array_Access_Array is org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package_References.StoreFrontInventoryStatisticsInterface_Access_Array_Access_Array;
+   use type StoreFrontInventoryStatisticsInterface_Access_Array_Access_Array;
+   subtype StoreFrontInventoryStatisticsInterface_Access_Array_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface_Package_References.StoreFrontInventoryStatisticsInterface_Access_Array_Access_Array_Access;
+   use type StoreFrontInventoryStatisticsInterface_Access_Array_Access_Array_Access;
+   subtype StoreFrontOrdersHistoryStatisticsInterface_Access is org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package_References.StoreFrontOrdersHistoryStatisticsInterface_Access;
+   use type StoreFrontOrdersHistoryStatisticsInterface_Access;
+   subtype StoreFrontOrdersHistoryStatisticsInterface_Access_Array is org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package_References.StoreFrontOrdersHistoryStatisticsInterface_Access_Array;
+   use type StoreFrontOrdersHistoryStatisticsInterface_Access_Array;
+   subtype StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package_References.StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access;
+   use type StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access;
+   subtype StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access_Array is org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package_References.StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access_Array;
+   use type StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access_Array;
+   subtype StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface_Package_References.StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access_Array_Access;
+   use type StoreFrontOrdersHistoryStatisticsInterface_Access_Array_Access_Array_Access;
+   subtype StoreFrontUsersStatisticsInterface_Access is org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package_References.StoreFrontUsersStatisticsInterface_Access;
+   use type StoreFrontUsersStatisticsInterface_Access;
+   subtype StoreFrontUsersStatisticsInterface_Access_Array is org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package_References.StoreFrontUsersStatisticsInterface_Access_Array;
+   use type StoreFrontUsersStatisticsInterface_Access_Array;
+   subtype StoreFrontUsersStatisticsInterface_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package_References.StoreFrontUsersStatisticsInterface_Access_Array_Access;
+   use type StoreFrontUsersStatisticsInterface_Access_Array_Access;
+   subtype StoreFrontUsersStatisticsInterface_Access_Array_Access_Array is org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package_References.StoreFrontUsersStatisticsInterface_Access_Array_Access_Array;
+   use type StoreFrontUsersStatisticsInterface_Access_Array_Access_Array;
+   subtype StoreFrontUsersStatisticsInterface_Access_Array_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface_Package_References.StoreFrontUsersStatisticsInterface_Access_Array_Access_Array_Access;
+   use type StoreFrontUsersStatisticsInterface_Access_Array_Access_Array_Access;
+   end Reference_Types;
+   use Reference_Types;
+
+
+   type StoreFrontStatisticsInterface is interface;
+   subtype StoreFrontStatisticsInterface_Access is org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.StoreFrontStatisticsInterface_Access;
+   function "=" (Left, Right : StoreFrontStatisticsInterface_Access) return Boolean renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References."=";
+   subtype StoreFrontStatisticsInterface_Access_Array is org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.StoreFrontStatisticsInterface_Access_Array;
+   function "=" (Left, Right : StoreFrontStatisticsInterface_Access_Array) return Boolean renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References."=";
+   subtype StoreFrontStatisticsInterface_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.StoreFrontStatisticsInterface_Access_Array_Access;
+   function "=" (Left, Right : StoreFrontStatisticsInterface_Access_Array_Access) return Boolean renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References."=";
+   function Java_Box (Value : StoreFrontStatisticsInterface_Access_Array_Access) return Java_Object_Access renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.Java_Box;
+   function Java_Unbox_StoreFrontStatisticsInterface_Access_Array (Value : access Java_Object'Class) return StoreFrontStatisticsInterface_Access_Array_Access renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.Java_Unbox_StoreFrontStatisticsInterface_Access_Array;
+   subtype StoreFrontStatisticsInterface_Access_Array_Access_Array is org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.StoreFrontStatisticsInterface_Access_Array_Access_Array;
+   function "=" (Left, Right : StoreFrontStatisticsInterface_Access_Array_Access_Array) return Boolean renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References."=";
+   subtype StoreFrontStatisticsInterface_Access_Array_Access_Array_Access is org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.StoreFrontStatisticsInterface_Access_Array_Access_Array_Access;
+   function "=" (Left, Right : StoreFrontStatisticsInterface_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References."=";
+   function Java_Box (Value : StoreFrontStatisticsInterface_Access_Array_Access_Array_Access) return Java_Object_Access renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.Java_Box;
+   function Java_Unbox_StoreFrontStatisticsInterface_Access_Array_Access_Array (Value : access Java_Object'Class) return StoreFrontStatisticsInterface_Access_Array_Access_Array_Access renames org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package_References.Java_Unbox_StoreFrontStatisticsInterface_Access_Array_Access_Array;
+   function Java_Object_Access_From_StoreFrontStatisticsInterface (Value : StoreFrontStatisticsInterface_Access) return Java_Object_Access is (if Value = null then null else Java_Object_Access' (Java_Object'Class (Value.all)'Unchecked_Access));
+   function getAdvertisements (This : in out StoreFrontStatisticsInterface) return StoreFrontAdvertisementsStatisticsInterface_Access is abstract;
+   function getUsers (This : in out StoreFrontStatisticsInterface) return StoreFrontUsersStatisticsInterface_Access is abstract;
+   function getInventory (This : in out StoreFrontStatisticsInterface) return StoreFrontInventoryStatisticsInterface_Access is abstract;
+   function getOrders (This : in out StoreFrontStatisticsInterface) return StoreFrontOrdersHistoryStatisticsInterface_Access is abstract;
+
+end org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface_Package;
+
+

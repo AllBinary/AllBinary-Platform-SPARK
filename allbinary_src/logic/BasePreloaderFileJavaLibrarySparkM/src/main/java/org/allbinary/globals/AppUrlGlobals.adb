@@ -1,0 +1,94 @@
+--
+-- AllBinary Open License Version 1
+-- Copyright (c) 2011 AllBinary
+-- 
+-- By agreeing to this license you and any business entity you represent are
+-- legally bound to the AllBinary Open License Version 1 legal agreement.
+-- 
+-- You may obtain the AllBinary Open License Version 1 legal agreement from
+-- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- 
+-- Created By: Travis Berthelot
+--  
+--  Generated Code Do Not Modify
+
+package org.allbinary.globals.AppUrlGlobals_SPARK with SPARK_Mode => On is
+   procedure isTestingMode_SPARK (Java_Result : out Boolean);
+end org.allbinary.globals.AppUrlGlobals_SPARK;
+
+with AllBinary_Java; use AllBinary_Java;
+package body org.allbinary.globals.AppUrlGlobals_SPARK with SPARK_Mode => On is
+
+   procedure isTestingMode_SPARK (Java_Result : out Boolean) is
+   begin
+        Java_Result := False;
+        return;
+   end isTestingMode_SPARK;
+
+end org.allbinary.globals.AppUrlGlobals_SPARK;
+
+with org.allbinary.globals.AppUrlGlobals_SPARK;
+
+with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
+
+package body org.allbinary.globals.AppUrlGlobals_Package is
+
+   package StringUtil_Package renames Standard.org.allbinary.logic.string_Id.StringUtil_Package;
+   procedure Initialize_Fields (This : in out AppUrlGlobals'Class) is
+   begin
+      null;
+      This.path := StringUtil_Package.getInstance.EMPTY_STRING;
+   end Initialize_Fields;
+
+   procedure Initialize (This : in out AppUrlGlobals'Class) is
+   begin
+      UrlGlobalsInterface_Package.Initialize (This);
+      Initialize_Fields (This);
+   end Initialize;
+
+   function Create return AppUrlGlobals_Access is
+      This : constant AppUrlGlobals_Access := new AppUrlGlobals;
+   begin
+      AppUrlGlobals_Package.Initialize (This.all);
+      return This;
+   end Create;
+
+
+   function isTestingMode (This : in out AppUrlGlobals) return Boolean is
+      Java_Result : Boolean;
+   begin
+        Standard.org.allbinary.globals.AppUrlGlobals_SPARK.isTestingMode_SPARK (Java_Result);
+        return Java_Result;
+   end isTestingMode;
+
+   function getWebappPath (This : in out AppUrlGlobals) return Unbounded_String is
+   begin
+        return This.path;
+   end getWebappPath;
+
+   procedure setWebappPath (This : in out AppUrlGlobals; path : Unbounded_String) is
+   begin
+        This.path := path;
+        if not (((Java_Ends_With (This.path, To_Unbounded_String ("\"))) or else (Java_Ends_With (This.path, To_Unbounded_String ("/"))))) then
+            This.path := This.path & To_Unbounded_String ("\");
+        end if;
+   end setWebappPath;
+
+   function getTestHtmlPath (This : in out AppUrlGlobals) return Unbounded_String is
+   begin
+        return StringUtil_Package.getInstance.EMPTY_STRING;
+   end getTestHtmlPath;
+
+   --  throws Exception
+   function getMainPath (This : in out AppUrlGlobals) return Unbounded_String is
+   begin
+        return This.path;
+   end getMainPath;
+
+begin
+   null;
+   NULL_APP_URL_GLOBALS := AppUrlGlobals_Package.Create;
+
+end org.allbinary.globals.AppUrlGlobals_Package;
+
+
