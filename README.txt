@@ -1,4 +1,4 @@
-AllBinary Platform for SPARK
+AllBinary Platform for SPADE Ada Kernel (SPARK)
 
 This is the AllBinary Platform working tree for the SPARK target.
 The main AllBinary Platform repository contains the Java sources and
