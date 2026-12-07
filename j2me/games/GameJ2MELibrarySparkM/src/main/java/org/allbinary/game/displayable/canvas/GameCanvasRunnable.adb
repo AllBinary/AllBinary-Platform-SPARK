@@ -61,7 +61,6 @@ with org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler_Pack
 with javax.microedition.lcdui.Canvas_Package;
 with org.allbinary.graphics.displayable.CanvasStrings_Package;
 with org.microemu.device.ui.CanvasUI_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with javax.microedition.lcdui.ChoiceGroup_Package;
 with javax.microedition.lcdui.ChoiceItem_Package;
 with org.allbinary.game.paint.ColorFillBasePaintable_Package;
@@ -178,10 +177,8 @@ with org.microemu.device.ui.PaintEvent_Package;
 with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.form.PaintableForm_Package;
 with org.allbinary.graphics.paint.PaintableInterface_Package;
-with javax.microedition.media.Player_Package;
 with org.allbinary.game.input.PlayerGameInput_Package;
 with org.allbinary.game.input.PlayerGameInputCompositeInterface_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.PlayerQueue_Package;
 with org.allbinary.game.PlayerType_Package;
 with org.microemu.device.ui.PointerEvent_Package;

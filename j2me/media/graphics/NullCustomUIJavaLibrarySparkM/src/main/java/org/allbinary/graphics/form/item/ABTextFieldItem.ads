@@ -30,8 +30,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with javax.microedition.lcdui.Canvas_Package; use javax.microedition.lcdui.Canvas_Package;
-limited with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Font_Package_References;
+with javax.microedition.lcdui.Font_Package; use javax.microedition.lcdui.Font_Package;
 with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 limited with org.allbinary.logic.util.visitor.Visitor_Package;
 with org.allbinary.logic.util.visitor.Visitor_Package_References;
@@ -44,16 +43,6 @@ package org.allbinary.graphics.form.item.ABTextFieldItem_Package is
    package BasicColor_Package renames Standard.org.allbinary.graphics.color.BasicColor_Package;
    package Visitor_Package renames Standard.org.allbinary.logic.util.visitor.Visitor_Package;
    package Reference_Types is
-   subtype Font_Access is javax.microedition.lcdui.Font_Package_References.Font_Access;
-   use type Font_Access;
-   subtype Font_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
-   use type Font_Access_Array;
-   subtype Font_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
-   use type Font_Access_Array_Access;
-   subtype Font_Access_Array_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
-   use type Font_Access_Array_Access_Array;
-   subtype Font_Access_Array_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
-   use type Font_Access_Array_Access_Array_Access;
    subtype Visitor_Access is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access;
    use type Visitor_Access;
    subtype Visitor_Access_Array is org.allbinary.logic.util.visitor.Visitor_Package_References.Visitor_Access_Array;

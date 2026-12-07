@@ -42,12 +42,10 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
-limited with org.allbinary.game.score.displayable.HighScoresCanvas_Package;
-with org.allbinary.game.score.displayable.HighScoresCanvas_Package_References;
+with org.allbinary.game.score.displayable.HighScoresCanvas_Package; use org.allbinary.game.score.displayable.HighScoresCanvas_Package;
 limited with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package;
 with org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References;
-limited with org.allbinary.graphics.font.MyFontProcessor_Package;
-with org.allbinary.graphics.font.MyFontProcessor_Package_References;
+with org.allbinary.graphics.font.MyFontProcessor_Package; use org.allbinary.graphics.font.MyFontProcessor_Package;
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package; use org.allbinary.graphics.font.UpdateMyFontInterface_Package;
 with org.allbinary.game.score.HighScoresCanvasInputProcessor_Package; use org.allbinary.game.score.HighScoresCanvasInputProcessor_Package;
 
@@ -59,16 +57,6 @@ package org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor_Packa
    package MyFontProcessor_Package renames Standard.org.allbinary.graphics.font.MyFontProcessor_Package;
    package UpdateMyFontInterface_Package renames Standard.org.allbinary.graphics.font.UpdateMyFontInterface_Package;
    package Reference_Types is
-   subtype HighScoresCanvas_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access;
-   use type HighScoresCanvas_Access;
-   subtype HighScoresCanvas_Access_Array is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array;
-   use type HighScoresCanvas_Access_Array;
-   subtype HighScoresCanvas_Access_Array_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array_Access;
-   use type HighScoresCanvas_Access_Array_Access;
-   subtype HighScoresCanvas_Access_Array_Access_Array is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array_Access_Array;
-   use type HighScoresCanvas_Access_Array_Access_Array;
-   subtype HighScoresCanvas_Access_Array_Access_Array_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array_Access_Array_Access;
-   use type HighScoresCanvas_Access_Array_Access_Array_Access;
    subtype DisplayInfoSingleton_Access is org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References.DisplayInfoSingleton_Access;
    use type DisplayInfoSingleton_Access;
    subtype DisplayInfoSingleton_Access_Array is org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References.DisplayInfoSingleton_Access_Array;
@@ -79,16 +67,6 @@ package org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor_Packa
    use type DisplayInfoSingleton_Access_Array_Access_Array;
    subtype DisplayInfoSingleton_Access_Array_Access_Array_Access is org.allbinary.graphics.displayable.DisplayInfoSingleton_Package_References.DisplayInfoSingleton_Access_Array_Access_Array_Access;
    use type DisplayInfoSingleton_Access_Array_Access_Array_Access;
-   subtype MyFontProcessor_Access is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access;
-   use type MyFontProcessor_Access;
-   subtype MyFontProcessor_Access_Array is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access_Array;
-   use type MyFontProcessor_Access_Array;
-   subtype MyFontProcessor_Access_Array_Access is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access_Array_Access;
-   use type MyFontProcessor_Access_Array_Access;
-   subtype MyFontProcessor_Access_Array_Access_Array is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access_Array_Access_Array;
-   use type MyFontProcessor_Access_Array_Access_Array;
-   subtype MyFontProcessor_Access_Array_Access_Array_Access is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access_Array_Access_Array_Access;
-   use type MyFontProcessor_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

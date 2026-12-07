@@ -19,8 +19,8 @@ package body org.allbinary.logic.java.bool.BooleanFactory_Package is
    procedure Initialize_Fields (This : in out BooleanFactory'Class) is
    begin
       null;
-      This.TRUE := True;
-      This.FALSE := False;
+      This.TRUE := Standard.True;
+      This.FALSE := Standard.False;
       This.TRUE_STRING := To_Unbounded_String (Java_Image (This.TRUE));
       This.FALSE_STRING := To_Unbounded_String (Java_Image (This.FALSE));
       This.YES := To_Unbounded_String ("yes");

@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.CommandListener_Package;
-with javax.microedition.lcdui.CommandListener_Package_References;
+with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 limited with javax.microedition.lcdui.Item_Package;
 with javax.microedition.lcdui.Item_Package_References;
@@ -50,8 +49,7 @@ limited with org.allbinary.game.state.GameState_Package;
 with org.allbinary.game.state.GameState_Package_References;
 limited with org.allbinary.game.state.GameStateFactory_Package;
 with org.allbinary.game.state.GameStateFactory_Package_References;
-limited with org.allbinary.util.ABHashtable_Package;
-with org.allbinary.util.ABHashtable_Package_References;
+with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface_Package; use org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface_Package;
 with java.lang.Thread_Package; use java.lang.Thread_Package;
 
@@ -65,16 +63,6 @@ package org.allbinary.game.displayable.canvas.NullGameCanvasRunnable_Package is
    package ABHashtable_Package renames Standard.org.allbinary.util.ABHashtable_Package;
    package Thread_Package renames Standard.java.lang.Thread_Package;
    package Reference_Types is
-   subtype CommandListener_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access;
-   use type CommandListener_Access;
-   subtype CommandListener_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array;
-   use type CommandListener_Access_Array;
-   subtype CommandListener_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access;
-   use type CommandListener_Access_Array_Access;
-   subtype CommandListener_Access_Array_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array;
-   use type CommandListener_Access_Array_Access_Array;
-   subtype CommandListener_Access_Array_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array_Access;
-   use type CommandListener_Access_Array_Access_Array_Access;
    subtype Item_Access is javax.microedition.lcdui.Item_Package_References.Item_Access;
    use type Item_Access;
    subtype Item_Access_Array is javax.microedition.lcdui.Item_Package_References.Item_Access_Array;
@@ -105,16 +93,6 @@ package org.allbinary.game.displayable.canvas.NullGameCanvasRunnable_Package is
    use type GameStateFactory_Access_Array_Access_Array;
    subtype GameStateFactory_Access_Array_Access_Array_Access is org.allbinary.game.state.GameStateFactory_Package_References.GameStateFactory_Access_Array_Access_Array_Access;
    use type GameStateFactory_Access_Array_Access_Array_Access;
-   subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
-   use type ABHashtable_Access;
-   subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
-   use type ABHashtable_Access_Array;
-   subtype ABHashtable_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access;
-   subtype ABHashtable_Access_Array_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array;
-   use type ABHashtable_Access_Array_Access_Array;
-   subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
-   use type ABHashtable_Access_Array_Access_Array_Access;
    end Reference_Types;
    use Reference_Types;
 

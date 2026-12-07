@@ -76,7 +76,6 @@ with org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler_Pack
 with org.allbinary.game.configuration.persistance.BasicPersitance_Package;
 with org.allbinary.graphics.displayable.CanvasStrings_Package;
 with org.microemu.device.ui.CanvasUI_Package;
-with org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with javax.microedition.lcdui.ChoiceGroup_Package;
 with javax.microedition.lcdui.ChoiceItem_Package;
 with org.allbinary.game.paint.ColorFillBasePaintable_Package;
@@ -205,10 +204,8 @@ with org.allbinary.graphics.paint.PaintableInterface_Package;
 with org.allbinary.game.configuration.persistance.PersistanceStrings_Package;
 with org.allbinary.game.input.mapping.PersistentInputMapping_Package;
 with org.allbinary.persistance.PlatformRecordIdUtil_Package;
-with javax.microedition.media.Player_Package;
 with org.allbinary.game.input.PlayerGameInput_Package;
 with org.allbinary.game.input.PlayerGameInputCompositeInterface_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.allbinary.media.audio.PlayerQueue_Package;
 with org.allbinary.game.PlayerType_Package;
 with org.microemu.device.ui.PointerEvent_Package;

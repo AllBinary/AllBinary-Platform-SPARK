@@ -42,24 +42,13 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.graphics.form.ItemPaintableFactory_Package; use org.allbinary.graphics.form.ItemPaintableFactory_Package;
-limited with org.allbinary.graphics.form.ItemPaintable_Package;
-with org.allbinary.graphics.form.ItemPaintable_Package_References;
+with org.allbinary.graphics.form.ItemPaintable_Package; use org.allbinary.graphics.form.ItemPaintable_Package;
 limited with org.allbinary.graphics.form.PaintableForm_Package;
 with org.allbinary.graphics.form.PaintableForm_Package_References;
 
 package org.allbinary.graphics.form.LockableFormPaintableFactory_Package is
 
    package Reference_Types is
-   subtype ItemPaintable_Access is org.allbinary.graphics.form.ItemPaintable_Package_References.ItemPaintable_Access;
-   use type ItemPaintable_Access;
-   subtype ItemPaintable_Access_Array is org.allbinary.graphics.form.ItemPaintable_Package_References.ItemPaintable_Access_Array;
-   use type ItemPaintable_Access_Array;
-   subtype ItemPaintable_Access_Array_Access is org.allbinary.graphics.form.ItemPaintable_Package_References.ItemPaintable_Access_Array_Access;
-   use type ItemPaintable_Access_Array_Access;
-   subtype ItemPaintable_Access_Array_Access_Array is org.allbinary.graphics.form.ItemPaintable_Package_References.ItemPaintable_Access_Array_Access_Array;
-   use type ItemPaintable_Access_Array_Access_Array;
-   subtype ItemPaintable_Access_Array_Access_Array_Access is org.allbinary.graphics.form.ItemPaintable_Package_References.ItemPaintable_Access_Array_Access_Array_Access;
-   use type ItemPaintable_Access_Array_Access_Array_Access;
    subtype PaintableForm_Access is org.allbinary.graphics.form.PaintableForm_Package_References.PaintableForm_Access;
    use type PaintableForm_Access;
    subtype PaintableForm_Access_Array is org.allbinary.graphics.form.PaintableForm_Package_References.PaintableForm_Access_Array;

@@ -14,6 +14,7 @@
 
 
 with org.allbinary.graphics.paint.Paintable_Package; use org.allbinary.graphics.paint.Paintable_Package;
+with org.allbinary.graphics.color.BasicColor_Package;
 
 package body org.allbinary.game.combat.damage.DamageFloaters_Package is
 

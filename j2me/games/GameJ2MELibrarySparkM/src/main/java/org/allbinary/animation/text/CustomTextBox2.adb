@@ -15,7 +15,6 @@
 
 with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
 with javax.microedition.lcdui.Font_Package; use javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Font_Package_References;
 with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 with org.allbinary.graphics.form.item.CustomTextBox_Package; use org.allbinary.graphics.form.item.CustomTextBox_Package;
 with org.allbinary.graphics.form.ABCustomForm_Package;
@@ -60,7 +59,6 @@ with org.allbinary.game.input.event.DownGameKeyEventHandler_Package;
 with org.allbinary.game.input.event.DownGameKeyEventHandlerBase_Package;
 with javax.microedition.lcdui.Event_Package;
 with org.microemu.device.ui.EventDispatcher_Package;
-with org.allbinary.logic.util.event.EventListenerInterface_Package;
 with org.allbinary.logic.util.event.EventStrings_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
 with org.microemu.device.FontManager_Package;
@@ -111,9 +109,7 @@ with org.allbinary.logic.NullUtil_Package;
 with org.microemu.device.ui.PaintEvent_Package;
 with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.form.PaintableForm_Package;
-with javax.microedition.media.Player_Package;
 with org.allbinary.game.input.PlayerGameInput_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.microemu.device.ui.PointerEvent_Package;
 with org.allbinary.canvas.Processor_Package;
 with org.allbinary.game.input.event.RawKeyEventListener_Package;
@@ -141,16 +137,6 @@ with org.allbinary.logic.util.visitor.Visitor_Package;
 
 package body org.allbinary.animation.text.CustomTextBox2_Package is
 
-   subtype Font_Access is javax.microedition.lcdui.Font_Package_References.Font_Access;
-   function "=" (Left, Right : Font_Access) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
-   function "=" (Left, Right : Font_Access_Array) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
-   function "=" (Left, Right : Font_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
-   function "=" (Left, Right : Font_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
-   subtype Font_Access_Array_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Font_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Font_Package_References."=";
    procedure Initialize_Fields (This : in out CustomTextBox2'Class) is
    begin
       null;

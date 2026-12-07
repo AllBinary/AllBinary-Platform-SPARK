@@ -75,8 +75,6 @@ with org.microemu.device.MutableImage_Package;
 with org.allbinary.graphics.displayable.MyCanvas_Package;
 with org.allbinary.logic.NullUtil_Package;
 with org.microemu.device.ui.PaintEvent_Package;
-with javax.microedition.media.Player_Package;
-with javax.microedition.media.PlayerListener_Package;
 with org.microemu.device.ui.PointerEvent_Package;
 with org.allbinary.thread.PriorityRunnable_Package;
 with org.allbinary.canvas.Processor_Package;

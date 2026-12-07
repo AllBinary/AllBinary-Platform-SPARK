@@ -42,8 +42,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
-limited with javax.microedition.lcdui.Font_Package;
-with javax.microedition.lcdui.Font_Package_References;
+with javax.microedition.lcdui.Font_Package; use javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 with org.allbinary.game.displayable.canvas.GameCommandCanvas_Package; use org.allbinary.game.displayable.canvas.GameCommandCanvas_Package;
 limited with org.allbinary.game.input.InputFactory_Package;
@@ -63,16 +62,6 @@ package org.allbinary.graphics.form.item.CustomTextBox_Package is
    package RawKeyEventListener_Package renames Standard.org.allbinary.game.input.event.RawKeyEventListener_Package;
    package BasicColor_Package renames Standard.org.allbinary.graphics.color.BasicColor_Package;
    package Reference_Types is
-   subtype Font_Access is javax.microedition.lcdui.Font_Package_References.Font_Access;
-   use type Font_Access;
-   subtype Font_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array;
-   use type Font_Access_Array;
-   subtype Font_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access;
-   use type Font_Access_Array_Access;
-   subtype Font_Access_Array_Access_Array is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array;
-   use type Font_Access_Array_Access_Array;
-   subtype Font_Access_Array_Access_Array_Access is javax.microedition.lcdui.Font_Package_References.Font_Access_Array_Access_Array_Access;
-   use type Font_Access_Array_Access_Array_Access;
    subtype InputFactory_Access is org.allbinary.game.input.InputFactory_Package_References.InputFactory_Access;
    use type InputFactory_Access;
    subtype InputFactory_Access_Array is org.allbinary.game.input.InputFactory_Package_References.InputFactory_Access_Array;

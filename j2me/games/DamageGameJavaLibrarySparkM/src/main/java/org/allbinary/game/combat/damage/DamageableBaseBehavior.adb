@@ -29,6 +29,7 @@ end org.allbinary.game.combat.damage.DamageableBaseBehavior_SPARK;
 
 with org.allbinary.game.combat.damage.DamageableBaseBehavior_SPARK;
 
+with org.allbinary.layer.NamedInterface_Package;
 
 package body org.allbinary.game.combat.damage.DamageableBaseBehavior_Package is
 

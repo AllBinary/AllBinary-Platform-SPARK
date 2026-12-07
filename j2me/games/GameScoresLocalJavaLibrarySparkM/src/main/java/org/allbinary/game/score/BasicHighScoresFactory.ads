@@ -30,8 +30,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.game.GameInfo_Package; use org.allbinary.game.GameInfo_Package;
-limited with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package_References;
+with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.logic.communication.log.LogUtil_Package;
 limited with org.allbinary.logic.system.SoftwareInformation_Package;
 with org.allbinary.logic.system.SoftwareInformation_Package_References;
 limited with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
@@ -51,16 +50,6 @@ package org.allbinary.game.score.BasicHighScoresFactory_Package is
    package SoftwareInformation_Package renames Standard.org.allbinary.logic.system.SoftwareInformation_Package;
    package AbeClientInformationInterface_Package renames Standard.org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
    package Reference_Types is
-   subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
-   use type LogUtil_Access;
-   subtype LogUtil_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array;
-   use type LogUtil_Access_Array;
-   subtype LogUtil_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access;
-   use type LogUtil_Access_Array_Access;
-   subtype LogUtil_Access_Array_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array;
-   use type LogUtil_Access_Array_Access_Array;
-   subtype LogUtil_Access_Array_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array_Access;
-   use type LogUtil_Access_Array_Access_Array_Access;
    subtype SoftwareInformation_Access is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access;
    use type SoftwareInformation_Access;
    subtype SoftwareInformation_Access_Array is org.allbinary.logic.system.SoftwareInformation_Package_References.SoftwareInformation_Access_Array;

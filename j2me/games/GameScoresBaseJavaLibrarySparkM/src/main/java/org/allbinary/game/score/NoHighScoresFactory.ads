@@ -42,8 +42,7 @@ with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
 with org.allbinary.game.GameInfo_Package; use org.allbinary.game.GameInfo_Package;
-limited with org.allbinary.logic.communication.log.LogUtil_Package;
-with org.allbinary.logic.communication.log.LogUtil_Package_References;
+with org.allbinary.logic.communication.log.LogUtil_Package; use org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.game.score.HighScoresBase_Package; use org.allbinary.game.score.HighScoresBase_Package;
 limited with org.allbinary.game.score.HighScores_Package;
 with org.allbinary.game.score.HighScores_Package_References;
@@ -57,16 +56,6 @@ package org.allbinary.game.score.NoHighScoresFactory_Package is
    package GameInfo_Package renames Standard.org.allbinary.game.GameInfo_Package;
    package LogUtil_Package renames Standard.org.allbinary.logic.communication.log.LogUtil_Package;
    package Reference_Types is
-   subtype LogUtil_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access;
-   use type LogUtil_Access;
-   subtype LogUtil_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array;
-   use type LogUtil_Access_Array;
-   subtype LogUtil_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access;
-   use type LogUtil_Access_Array_Access;
-   subtype LogUtil_Access_Array_Access_Array is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array;
-   use type LogUtil_Access_Array_Access_Array;
-   subtype LogUtil_Access_Array_Access_Array_Access is org.allbinary.logic.communication.log.LogUtil_Package_References.LogUtil_Access_Array_Access_Array_Access;
-   use type LogUtil_Access_Array_Access_Array_Access;
    subtype HighScores_Access is org.allbinary.game.score.HighScores_Package_References.HighScores_Access;
    use type HighScores_Access;
    subtype HighScores_Access_Array is org.allbinary.game.score.HighScores_Package_References.HighScores_Access_Array;
