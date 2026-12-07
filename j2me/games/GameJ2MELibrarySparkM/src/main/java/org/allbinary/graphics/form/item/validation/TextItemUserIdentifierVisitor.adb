@@ -20,10 +20,18 @@ with org.allbinary.logic.java.bool.BooleanFactory_Package; use org.allbinary.log
 with org.allbinary.logic.string_Id.StringValidationUtil_Package; use org.allbinary.logic.string_Id.StringValidationUtil_Package;
 with org.allbinary.logic.util.visitor.Visitor_Package; use org.allbinary.logic.util.visitor.Visitor_Package;
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
+with org.allbinary.util.ArrayUtil_Package;
+with org.allbinary.util.BasicArrayList_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
+with org.allbinary.logic.util.event.EventListenerInterface_Package;
+with org.allbinary.logic.util.event.EventStrings_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.game.layer.hud.event.GameNotificationEventHandler_Package;
 with org.allbinary.logic.communication.log.Log_Package;
 with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package;
@@ -78,9 +86,9 @@ package body org.allbinary.graphics.form.item.validation.TextItemUserIdentifierV
             charValue := Element (value, (0) + 1);
             stringValidationUtil := StringValidationUtil_Package.getInstance;
             if stringValidationUtil.isNumber (value) then
-                return BooleanFactory_Package.getInstance.TRUE;
+                return Java_Box (BooleanFactory_Package.getInstance.TRUE);
             elsif TextItemUserIdentifierVisitor'Class (This).isLetter (charValue) then
-                return BooleanFactory_Package.getInstance.TRUE;
+                return Java_Box (BooleanFactory_Package.getInstance.TRUE);
             else
                 begin
                     TextNotificationUtil_Package.getInstance.fireError (To_Unbounded_String ("Only Letters & Numbers Allowed"));
@@ -93,10 +101,10 @@ package body org.allbinary.graphics.form.item.validation.TextItemUserIdentifierV
                     This.logUtil.put (commonStrings.EXCEPTION_Id, TextItemUserIdentifierVisitor_Access'(This'Unchecked_Access), commonStrings.VISIT, e);
                         end;
                 end;
-                return BooleanFactory_Package.getInstance.FALSE;
+                return Java_Box (BooleanFactory_Package.getInstance.FALSE);
             end if;
         else
-            return BooleanFactory_Package.getInstance.FALSE;
+            return Java_Box (BooleanFactory_Package.getInstance.FALSE);
         end if;
    end visit;
 

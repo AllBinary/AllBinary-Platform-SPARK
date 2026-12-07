@@ -21,6 +21,7 @@ with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
+with org.allbinary.debug.DebugInterface_Package;
 with org.allbinary.logic.math.MathUtil_Package;
 
 package body org.allbinary.business.init.LicenseInitInfo_Package is
@@ -103,7 +104,7 @@ package body org.allbinary.business.init.LicenseInitInfo_Package is
    procedure setServerList (This : in out LicenseInitInfo; servers_Param : access BasicArrayList_Package.BasicArrayList'Class) is
       servers : constant BasicArrayList_Access := BasicArrayList_Access (servers_Param);
    begin
-        if (DebugFactory_Package.getInstance) = (NoDebug_Package.getInstance) then
+        if (Java_Object_Access (DebugFactory_Package.getInstance)) = (Java_Object_Access (NoDebug_Package.getInstance)) then
             This.serverVector := servers;
         end if;
    end setServerList;

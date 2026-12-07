@@ -25,21 +25,74 @@ with org.allbinary.layer.AllBinaryLayer_Package_References;
 with org.allbinary.layer.LayerManager_Package; use org.allbinary.layer.LayerManager_Package;
 with org.allbinary.layer.LayerManager_Package_References;
 with org.allbinary.logic.ABSystemWrapper_Package;
+with javax.microedition.lcdui.Alert_Package;
+with javax.microedition.lcdui.AlertType_Package;
+with org.microemu.device.ui.AlertUI_Package;
 with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
 with org.allbinary.layer.AllBinaryLayer_Package;
 with org.allbinary.util.ArrayUtil_Package;
+with javax.microedition.lcdui.BaseDisplay_Package;
 with org.allbinary.util.BasicArrayList_Package;
+with javax.microedition.lcdui.Canvas_Package;
+with org.microemu.device.ui.CanvasUI_Package;
+with javax.microedition.lcdui.ChoiceGroup_Package;
+with javax.microedition.lcdui.ChoiceItem_Package;
+with javax.microedition.lcdui.Command_Package;
+with javax.microedition.lcdui.CommandListener_Package;
+with org.microemu.device.ui.CommandUI_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
+with org.microemu.device.Device_Package;
+with org.microemu.device.DeviceDisplay_Package;
+with javax.microedition.lcdui.Display_Package;
+with javax.microedition.lcdui.DisplayAccessor_Package;
+with javax.microedition.lcdui.Displayable_Package;
+with org.microemu.device.ui.DisplayableUI_Package;
+with javax.microedition.lcdui.Event_Package;
+with org.microemu.device.ui.EventDispatcher_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with javax.microedition.lcdui.Font_Package;
+with org.microemu.device.FontManager_Package;
+with javax.microedition.lcdui.Form_Package;
+with org.microemu.device.ui.FormUI_Package;
+with org.allbinary.graphics.GPoint_Package;
+with javax.microedition.lcdui.Gauge_Package;
+with javax.microedition.lcdui.Graphics_Package;
+with org.allbinary.game.identification.Group_Package;
+with org.allbinary.game.identification.GroupInterfaceCompositeInterface_Package;
+with javax.microedition.lcdui.Image_Package;
+with javax.microedition.lcdui.ImageStringItem_Package;
+with org.microemu.device.InputMethod_Package;
+with org.microemu.device.InputMethodEvent_Package;
+with org.microemu.device.InputMethodListener_Package;
+with javax.microedition.lcdui.Item_Package;
+with javax.microedition.lcdui.ItemCommandListener_Package;
+with javax.microedition.lcdui.ItemStateListener_Package;
 with org.allbinary.layer.Layer_Package;
 with org.allbinary.layer.LayerInterface_Package;
 with org.allbinary.layer.LayerManager_Package;
+with javax.microedition.lcdui.List_Package;
+with org.microemu.device.ui.ListUI_Package;
 with org.allbinary.logic.communication.log.Log_Package;
 with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with javax.microedition.midlet.MIDlet_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.microemu.device.MutableImage_Package;
 with org.allbinary.layer.NamedInterface_Package;
 with org.allbinary.logic.NullUtil_Package;
+with org.microemu.device.ui.PaintEvent_Package;
+with org.allbinary.graphics.paint.PaintableInterface_Package;
+with org.microemu.device.ui.PointerEvent_Package;
+with org.allbinary.layer.PositionInterface_Package;
+with org.allbinary.graphics.Rectangle_Package;
+with javax.microedition.lcdui.Screen_Package;
+with javax.microedition.lcdui.StringComponent_Package;
+with org.allbinary.thread.SynchObject_Package;
+with javax.microedition.lcdui.TextBox_Package;
+with org.microemu.device.ui.TextBoxUI_Package;
+with javax.microedition.lcdui.TextField_Package;
+with javax.microedition.lcdui.Ticker_Package;
 with org.allbinary.time.TimeStampUtil_Package;
+with org.microemu.device.ui.UIFactory_Package;
 with org.allbinary.view.ViewPositionBase_Package;
 with org.allbinary.view.event.ViewPositionEvent_Package;
 with org.allbinary.layer.AllBinaryLayer_Package_References;
@@ -128,14 +181,14 @@ package body org.allbinary.layer.LayerManagerLogging_Package is
       layerInterface : constant AllBinaryLayer_Access := AllBinaryLayer_Access (layerInterface_Param);
    begin
         This.stringBuilder.delete (0, This.stringBuilder.length);
-        This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.APPEND_U).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.APPEND_Field);
+        This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.APPEND_U).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.APPEND_Field);
    end append;
 
    procedure appendAt (This : in out LayerManagerLogging; layerInterface_Param : access AllBinaryLayer_Package.AllBinaryLayer'Class; index : Integer) is
       layerInterface : constant AllBinaryLayer_Access := AllBinaryLayer_Access (layerInterface_Param);
    begin
         This.stringBuilder.delete (0, This.stringBuilder.length);
-        This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.APPEND_U).append (layerInterface.getName).append (This.U_AT_U).appendint (index).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.APPEND_Field);
+        This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.APPEND_U).append (layerInterface.getName).append (This.U_AT_U).appendint (index).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.APPEND_Field);
    end appendAt;
 
    procedure remove (This : in out LayerManagerLogging; layerInterface_Param : access AllBinaryLayer_Package.AllBinaryLayer'Class) is
@@ -143,10 +196,10 @@ package body org.allbinary.layer.LayerManagerLogging_Package is
    begin
         if org.allbinary.layer.AllBinaryLayer_Package_References."=" (layerInterface, null) then
             This.stringBuilder.delete (0, This.stringBuilder.length);
-            This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.ATTEMPT_REMOVE_U).append (StringUtil_Package.getInstance.toString (layerInterface)).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
+            This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.ATTEMPT_REMOVE_U).append (StringUtil_Package.getInstance.toString (layerInterface)).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
         else
             This.stringBuilder.delete (0, This.stringBuilder.length);
-            This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.ATTEMPT_REMOVE_U).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
+            This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.ATTEMPT_REMOVE_U).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
         end if;
    end remove;
 
@@ -156,15 +209,15 @@ package body org.allbinary.layer.LayerManagerLogging_Package is
    begin
         if org.allbinary.layer.AllBinaryLayer_Package_References."=" (layerInterface, null) then
             This.stringBuilder.delete (0, This.stringBuilder.length);
-            This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.REMOVE_U).append (StringUtil_Package.getInstance.toString (layerInterface)).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
+            This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.REMOVE_U).append (StringUtil_Package.getInstance.toString (layerInterface)).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
         elsif result then
             if LayerManagerLogging_Package.removeFailed then
                 This.stringBuilder.delete (0, This.stringBuilder.length);
-                This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.REMOVE_U).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
+                This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.REMOVE_U).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
             end if;
         else
             This.stringBuilder.delete (0, This.stringBuilder.length);
-            This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.DID_NOT_REMOVE).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
+            This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.DID_NOT_REMOVE).append (layerInterface.getName).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.REMOVE_Field);
             LayerManagerLogging_Package.removeFailed := True;
         end if;
    end removeResult;
@@ -192,7 +245,7 @@ package body org.allbinary.layer.LayerManagerLogging_Package is
    procedure clear (This : in out LayerManagerLogging) is
    begin
         This.stringBuilder.delete (0, This.stringBuilder.length);
-        This.logUtil.putF (This.stringBuilder.appendint (Integer (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access)))).append (This.CLEAR_Field).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.CLEAR_Field);
+        This.logUtil.putF (This.stringBuilder.appendint (TsUtil_Package.getInstance.hashCode (LayerManagerLogging_Access'(This'Unchecked_Access))).append (This.CLEAR_Field).toString, LayerManagerLogging_Access'(This'Unchecked_Access), This.CLEAR_Field);
    end clear;
 
 begin

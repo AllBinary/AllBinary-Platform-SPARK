@@ -204,11 +204,11 @@ package body org.allbinary.thread.ThreadPool_Package is
                         exit;
                     end if;
                 end loop;
-                if org.allbinary.thread.PriorityRunnable_Package_References."=" (lowerPriorityRunnable, This.threadObjectUtil.NULL_PRIORITY_RUNNABLE) then
-                    This.taskQueue.add (Java_Object_Access (task_Id));
+                if (Java_Object_Access (lowerPriorityRunnable)) = (Java_Object_Access (This.threadObjectUtil.NULL_PRIORITY_RUNNABLE)) then
+                    This.taskQueue.add (PriorityRunnable_Package.Java_Object_Access_From_PriorityRunnable (task_Id));
                 else
-                    index := This.taskQueue.indexOf (Java_Object_Access (lowerPriorityRunnable));
-                    This.taskQueue.addAt (index, Java_Object_Access (task_Id));
+                    index := This.taskQueue.indexOf (PriorityRunnable_Package.Java_Object_Access_From_PriorityRunnable (lowerPriorityRunnable));
+                    This.taskQueue.addAt (index, PriorityRunnable_Package.Java_Object_Access_From_PriorityRunnable (task_Id));
                 end if;
                 ThreadPool'Class (This).notify;
             end if;

@@ -29,17 +29,13 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
-limited with org.allbinary.graphics.Rectangle_Package;
-with org.allbinary.graphics.Rectangle_Package_References;
-limited with org.allbinary.graphics.color.BasicColor_Package;
-with org.allbinary.graphics.color.BasicColor_Package_References;
+with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
+with org.allbinary.graphics.Rectangle_Package; use org.allbinary.graphics.Rectangle_Package;
+with org.allbinary.graphics.color.BasicColor_Package; use org.allbinary.graphics.color.BasicColor_Package;
 limited with org.allbinary.graphics.font.MyFontProcessor_Package;
 with org.allbinary.graphics.font.MyFontProcessor_Package_References;
 with org.allbinary.graphics.font.UpdateMyFontInterface_Package; use org.allbinary.graphics.font.UpdateMyFontInterface_Package;
-limited with org.allbinary.graphics.form.item.ABCustomItem_Package;
-with org.allbinary.graphics.form.item.ABCustomItem_Package_References;
+with org.allbinary.graphics.form.item.ABCustomItem_Package; use org.allbinary.graphics.form.item.ABCustomItem_Package;
 limited with org.allbinary.graphics.paint.Paintable_Package;
 with org.allbinary.graphics.paint.Paintable_Package_References;
 with org.allbinary.graphics.form.ScrollSelectionForm_Package; use org.allbinary.graphics.form.ScrollSelectionForm_Package;
@@ -49,6 +45,7 @@ limited with org.allbinary.graphics.form.FormType_Package;
 with org.allbinary.graphics.form.FormType_Package_References;
 limited with org.allbinary.graphics.form.ItemIndexPaintable_Package;
 with org.allbinary.graphics.form.ItemIndexPaintable_Package_References;
+with org.allbinary.graphics.form.PaintableForm_Package; use org.allbinary.graphics.form.PaintableForm_Package;
 
 package org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm_Package is
 
@@ -60,36 +57,6 @@ package org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm_Packag
    package ABCustomItem_Package renames Standard.org.allbinary.graphics.form.item.ABCustomItem_Package;
    package Paintable_Package renames Standard.org.allbinary.graphics.paint.Paintable_Package;
    package Reference_Types is
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   use type Graphics_Access;
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   use type Graphics_Access_Array;
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   use type Graphics_Access_Array_Access;
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   use type Graphics_Access_Array_Access_Array;
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   use type Graphics_Access_Array_Access_Array_Access;
-   subtype Rectangle_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access;
-   use type Rectangle_Access;
-   subtype Rectangle_Access_Array is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array;
-   use type Rectangle_Access_Array;
-   subtype Rectangle_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access;
-   use type Rectangle_Access_Array_Access;
-   subtype Rectangle_Access_Array_Access_Array is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array;
-   use type Rectangle_Access_Array_Access_Array;
-   subtype Rectangle_Access_Array_Access_Array_Access is org.allbinary.graphics.Rectangle_Package_References.Rectangle_Access_Array_Access_Array_Access;
-   use type Rectangle_Access_Array_Access_Array_Access;
-   subtype BasicColor_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access;
-   use type BasicColor_Access;
-   subtype BasicColor_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array;
-   use type BasicColor_Access_Array;
-   subtype BasicColor_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access;
-   use type BasicColor_Access_Array_Access;
-   subtype BasicColor_Access_Array_Access_Array is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array;
-   use type BasicColor_Access_Array_Access_Array;
-   subtype BasicColor_Access_Array_Access_Array_Access is org.allbinary.graphics.color.BasicColor_Package_References.BasicColor_Access_Array_Access_Array_Access;
-   use type BasicColor_Access_Array_Access_Array_Access;
    subtype MyFontProcessor_Access is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access;
    use type MyFontProcessor_Access;
    subtype MyFontProcessor_Access_Array is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access_Array;
@@ -100,16 +67,6 @@ package org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm_Packag
    use type MyFontProcessor_Access_Array_Access_Array;
    subtype MyFontProcessor_Access_Array_Access_Array_Access is org.allbinary.graphics.font.MyFontProcessor_Package_References.MyFontProcessor_Access_Array_Access_Array_Access;
    use type MyFontProcessor_Access_Array_Access_Array_Access;
-   subtype ABCustomItem_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access;
-   use type ABCustomItem_Access;
-   subtype ABCustomItem_Access_Array is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array;
-   use type ABCustomItem_Access_Array;
-   subtype ABCustomItem_Access_Array_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access;
-   use type ABCustomItem_Access_Array_Access;
-   subtype ABCustomItem_Access_Array_Access_Array is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access_Array;
-   use type ABCustomItem_Access_Array_Access_Array;
-   subtype ABCustomItem_Access_Array_Access_Array_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access_Array_Access;
-   use type ABCustomItem_Access_Array_Access_Array_Access;
    subtype Paintable_Access is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access;
    use type Paintable_Access;
    subtype Paintable_Access_Array is org.allbinary.graphics.paint.Paintable_Package_References.Paintable_Access_Array;
@@ -191,6 +148,8 @@ package org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm_Packag
    procedure paintVertical (This : in out MultipleScrollSelectionHorizontalForm; graphics_Param : access Graphics_Package.Graphics'Class; index : Integer; item_Param : access ABCustomItem_Package.ABCustomItem'Class; dx : Integer; dy : Integer);
    function getStartIndex (This : in out MultipleScrollSelectionHorizontalForm) return Integer;
    procedure paint (This : in out MultipleScrollSelectionHorizontalForm; graphics_Param : access Graphics_Package.Graphics'Class);
+   function getNullScrollSelectionFormHorizontal return ScrollSelectionForm_Access renames ScrollSelectionForm_Package.getNullScrollSelectionFormHorizontal;
+   function getNullPaintableForm return PaintableForm_Access renames ScrollSelectionForm_Package.getNullPaintableForm;
 
 end org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm_Package;
 

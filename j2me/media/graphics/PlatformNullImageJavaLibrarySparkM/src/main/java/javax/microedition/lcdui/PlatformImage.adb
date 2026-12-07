@@ -19,6 +19,10 @@ with javax.microedition.lcdui.Image_Package; use javax.microedition.lcdui.Image_
 with javax.microedition.lcdui.Image_Package_References;
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Graphics_Package_References;
+with javax.microedition.lcdui.Font_Package;
+with javax.microedition.lcdui.Graphics_Package;
+with javax.microedition.lcdui.Image_Package;
+with javax.microedition.lcdui.NullImage_Package;
 
 package body javax.microedition.lcdui.PlatformImage_Package is
 
@@ -64,7 +68,7 @@ package body javax.microedition.lcdui.PlatformImage_Package is
    function getImage (This : in out PlatformImage; graphicsSurface2_Param : access Java_Object'Class) return Java_Object_Access is
       graphicsSurface2 : constant Java_Object_Access := Java_Object_Access (graphicsSurface2_Param);
    begin
-        return NullImage_Package.NULL_IMAGE;
+        return Java_Object_Access (NullImage_Package.NULL_IMAGE);
    end getImage;
 
    function getSurfaceWidth (This : in out PlatformImage; graphicsSurface2_Param : access Java_Object'Class; width : Integer) return Integer is

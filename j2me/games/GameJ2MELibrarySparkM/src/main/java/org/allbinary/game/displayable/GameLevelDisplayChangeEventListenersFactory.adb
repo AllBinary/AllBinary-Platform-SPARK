@@ -25,6 +25,7 @@ with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.string_Id.CommonStrings_Package;
+with org.allbinary.graphics.displayable.event.DisplayChangeEvent_Package;
 with org.allbinary.logic.util.event.EventListenerInterface_Package;
 with org.allbinary.logic.util.event.EventStrings_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
@@ -89,7 +90,7 @@ package body org.allbinary.game.displayable.GameLevelDisplayChangeEventListeners
    procedure add (This : in out GameLevelDisplayChangeEventListenersFactory; displayChangeEventListener_Param : access DisplayChangeEventListener_Package.DisplayChangeEventListener'Class) is
       displayChangeEventListener : constant DisplayChangeEventListener_Access := DisplayChangeEventListener_Access (displayChangeEventListener_Param);
    begin
-        This.list.add (Java_Object_Access (displayChangeEventListener));
+        This.list.add (DisplayChangeEventListener_Package.Java_Object_Access_From_DisplayChangeEventListener (displayChangeEventListener));
         DisplayChangeEventHandler_Package.getInstance.addListenerInterface (displayChangeEventListener);
    end add;
 
@@ -98,7 +99,7 @@ package body org.allbinary.game.displayable.GameLevelDisplayChangeEventListeners
       displayChangeEventListener : DisplayChangeEventListener_Access;
       index : Integer;
    begin
-        displayChangeEventHandler := DisplayChangeEventHandler_Package.getInstance;
+        displayChangeEventHandler := BasicEventHandler_Access (DisplayChangeEventHandler_Package.getInstance);
         displayChangeEventListener := null;
         index := This.list.size;
         while (Java_Pre_Decrement (index)) >= (0) loop

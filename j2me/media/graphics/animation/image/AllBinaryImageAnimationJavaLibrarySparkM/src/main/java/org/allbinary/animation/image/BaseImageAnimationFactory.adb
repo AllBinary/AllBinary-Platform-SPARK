@@ -26,12 +26,17 @@ with org.allbinary.image.AnimationFactoryImageScaleUtil_Package_References;
 with org.allbinary.logic.communication.log.ForcedLogUtil_Package; use org.allbinary.logic.communication.log.ForcedLogUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package; use org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.media.ScaleProperties_Package; use org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.media.ScaleProperties_Package_References;
 with org.allbinary.string_Id.CommonLabels_Package; use org.allbinary.string_Id.CommonLabels_Package;
 with org.allbinary.string_Id.CommonSeps_Package; use org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package; use org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package;
 with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References;
+with org.allbinary.animation.AnimationBehavior_Package;
 with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package;
+with org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.graphics.color.BasicColorSetUtil_Package;
+with javax.microedition.lcdui.Font_Package;
+with javax.microedition.lcdui.Graphics_Package;
+with org.allbinary.media.image.ImageJ2MEScaleUtil_Package;
 
 package body org.allbinary.animation.image.BaseImageAnimationFactory_Package is
 
@@ -79,16 +84,6 @@ package body org.allbinary.animation.image.BaseImageAnimationFactory_Package is
    function "=" (Left, Right : AnimationFactoryImageScaleUtil_Access_Array_Access_Array) return Boolean renames org.allbinary.image.AnimationFactoryImageScaleUtil_Package_References."=";
    subtype AnimationFactoryImageScaleUtil_Access_Array_Access_Array_Access is org.allbinary.image.AnimationFactoryImageScaleUtil_Package_References.AnimationFactoryImageScaleUtil_Access_Array_Access_Array_Access;
    function "=" (Left, Right : AnimationFactoryImageScaleUtil_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.image.AnimationFactoryImageScaleUtil_Package_References."=";
-   subtype ScaleProperties_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access;
-   function "=" (Left, Right : ScaleProperties_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array;
-   function "=" (Left, Right : ScaleProperties_Access_Array) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access_Array) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
-   subtype ScaleProperties_Access_Array_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : ScaleProperties_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.media.ScaleProperties_Package_References."=";
    subtype AnimationFactoryInitializationVisitor_Access is org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References.AnimationFactoryInitializationVisitor_Access;
    function "=" (Left, Right : AnimationFactoryInitializationVisitor_Access) return Boolean renames org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References."=";
    subtype AnimationFactoryInitializationVisitor_Access_Array is org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References.AnimationFactoryInitializationVisitor_Access_Array;
@@ -162,8 +157,8 @@ package body org.allbinary.animation.image.BaseImageAnimationFactory_Package is
    begin
         This.scaleProperties := scaleProperties;
         if This.scaleProperties.shouldScale then
-            This.scaleProperties.scaleWidth := Integer (((This.animationFactoryInitializationVisitor.width) * (This.scaleProperties.scaleX)));
-            This.scaleProperties.scaleHeight := Integer (((This.animationFactoryInitializationVisitor.height) * (This.scaleProperties.scaleY)));
+            This.scaleProperties.scaleWidth := Integer (((Float (This.animationFactoryInitializationVisitor.width)) * (This.scaleProperties.scaleX)));
+            This.scaleProperties.scaleHeight := Integer (((Float (This.animationFactoryInitializationVisitor.height)) * (This.scaleProperties.scaleY)));
         else
             null;
         end if;
@@ -189,7 +184,7 @@ package body org.allbinary.animation.image.BaseImageAnimationFactory_Package is
         stringBuffer := StringMaker_Package.Create;
         stringBuffer.append (Java_Object (This).toString);
         stringBuffer.append (commonLabels.HEIGHT_LABEL);
-        stringBuffer.appendint (Integer (This.image.getHeight));
+        stringBuffer.appendint (This.image.getHeight);
         stringBuffer.append (commonSeps.SPACE);
         stringBuffer.append (This.animationFactoryInitializationVisitor.toString);
         return stringBuffer.toString;

@@ -40,7 +40,7 @@
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.allbinary</groupId>
             <artifactId>LoggingJ2MEAllSpark</artifactId>
             <version>${project.version}</version>
             <optional>true</optional>
@@ -60,19 +60,19 @@
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.allbinary</groupId>
             <artifactId>GameInputPCJavaLibrarySpark</artifactId>
             <version>${project.version}</version>
             <optional>true</optional>
         </dependency>
 
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.allbinary</groupId>
             <artifactId>EventJ2MELibrarySpark</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
+            <groupId>org.allbinary</groupId>
             <artifactId>J2MEColorJavaLibrarySpark</artifactId>
             <version>${project.version}</version>
         </dependency>

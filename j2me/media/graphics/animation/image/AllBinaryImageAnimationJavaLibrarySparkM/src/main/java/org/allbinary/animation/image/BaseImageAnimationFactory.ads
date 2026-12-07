@@ -50,8 +50,7 @@ with org.allbinary.animation.AnimationBehaviorFactory_Package_References;
 with org.allbinary.animation.AnimationInterfaceFactoryInterface_Package; use org.allbinary.animation.AnimationInterfaceFactoryInterface_Package;
 limited with org.allbinary.image.AnimationFactoryImageScaleUtil_Package;
 with org.allbinary.image.AnimationFactoryImageScaleUtil_Package_References;
-limited with org.allbinary.media.ScaleProperties_Package;
-with org.allbinary.media.ScaleProperties_Package_References;
+with org.allbinary.media.ScaleProperties_Package; use org.allbinary.media.ScaleProperties_Package;
 limited with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package;
 with org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References;
 
@@ -104,16 +103,6 @@ package org.allbinary.animation.image.BaseImageAnimationFactory_Package is
    use type AnimationFactoryImageScaleUtil_Access_Array_Access_Array;
    subtype AnimationFactoryImageScaleUtil_Access_Array_Access_Array_Access is org.allbinary.image.AnimationFactoryImageScaleUtil_Package_References.AnimationFactoryImageScaleUtil_Access_Array_Access_Array_Access;
    use type AnimationFactoryImageScaleUtil_Access_Array_Access_Array_Access;
-   subtype ScaleProperties_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access;
-   use type ScaleProperties_Access;
-   subtype ScaleProperties_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array;
-   use type ScaleProperties_Access_Array;
-   subtype ScaleProperties_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access;
-   use type ScaleProperties_Access_Array_Access;
-   subtype ScaleProperties_Access_Array_Access_Array is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array;
-   use type ScaleProperties_Access_Array_Access_Array;
-   subtype ScaleProperties_Access_Array_Access_Array_Access is org.allbinary.media.ScaleProperties_Package_References.ScaleProperties_Access_Array_Access_Array_Access;
-   use type ScaleProperties_Access_Array_Access_Array_Access;
    subtype AnimationFactoryInitializationVisitor_Access is org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References.AnimationFactoryInitializationVisitor_Access;
    use type AnimationFactoryInitializationVisitor_Access;
    subtype AnimationFactoryInitializationVisitor_Access_Array is org.allbinary.animation.image.AnimationFactoryInitializationVisitor_Package_References.AnimationFactoryInitializationVisitor_Access_Array;

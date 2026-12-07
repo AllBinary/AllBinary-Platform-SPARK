@@ -70,7 +70,7 @@ package org.allbinary.game.configuration.InGameFeatures_Package is
 
    procedure Initialize (This : in out InGameFeatures'Class);
    function Create return InGameFeatures_Access;
-   procedure init (This : in out InGameFeatures);
+   procedure init_Method (This : in out InGameFeatures);
    procedure addToInGameMenu (This : in out InGameFeatures);
    function isAny (This : in out InGameFeatures) return Boolean;
 

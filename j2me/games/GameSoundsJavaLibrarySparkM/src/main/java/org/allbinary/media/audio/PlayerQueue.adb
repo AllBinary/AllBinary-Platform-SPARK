@@ -27,6 +27,8 @@ with org.allbinary.media.audio.NoSound_Package; use org.allbinary.media.audio.No
 with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.media.audio.NoSound_Package;
+with org.allbinary.media.audio.Sound_Package;
 
 package body org.allbinary.media.audio.PlayerQueue_Package is
 
@@ -108,7 +110,7 @@ package body org.allbinary.media.audio.PlayerQueue_Package is
       played : Boolean;
       resource : Unbounded_String;
    begin
-        sound := NoSound_Package.getInstance;
+        sound := Sound_Access (NoSound_Package.getInstance);
         begin
             played := False;
             if (This.list.size) > (0) then

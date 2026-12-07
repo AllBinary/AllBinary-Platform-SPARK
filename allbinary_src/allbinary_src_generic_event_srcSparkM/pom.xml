@@ -42,7 +42,7 @@
         
         <dependency>
             <groupId>org.allbinary</groupId>
-            <artifactId>LoggingAndroidAllSpark</artifactId>
+            <artifactId>LoggingJ2MEAllSpark</artifactId>
 
             <!--
 <artifactId>LoggingJ2MEAllSpark</artifactId>
@@ -65,6 +65,24 @@
     <version>1.0.0-SNAPSHOT</version>
     <!-- AllBinary Platform Version End -->
 
+        </dependency>
+        <!-- SPARK Tier 3 (Gawk pair): LogFormatUtil of LogJ2MEJavaLibrarySpark is used by a dependency (an optional dependency of a dependency is not transitive, and GNAT needs the specs its dependencies with) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2MEJavaLibrarySpark</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- SPARK Tier 3 (Gawk pair): TsUtil of TempBaseJavaLibrarySpark is used by a dependency (an optional dependency of a dependency is not transitive, and GNAT needs the specs its dependencies with) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempBaseJavaLibrarySpark</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
         </dependency>
     </dependencies>
 

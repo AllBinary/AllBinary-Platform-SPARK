@@ -14,6 +14,7 @@
 
 
 with org.allbinary.media.audio.Sound_Package; use org.allbinary.media.audio.Sound_Package;
+with org.allbinary.media.audio.Sound_Package;
 
 package body org.allbinary.media.audio.ErrorSound_Package is
 

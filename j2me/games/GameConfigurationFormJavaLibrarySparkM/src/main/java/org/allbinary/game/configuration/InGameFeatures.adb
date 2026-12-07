@@ -22,9 +22,23 @@ with org.allbinary.init.Init_Package; use org.allbinary.init.Init_Package;
 with org.allbinary.input.gyro.OrientationData_Package; use org.allbinary.input.gyro.OrientationData_Package;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
+with org.allbinary.util.ABHashtable_Package;
 with org.allbinary.util.ArrayUtil_Package;
 with org.allbinary.util.BasicArrayListS_Package;
+with org.allbinary.string_Id.CommonSeps_Package;
+with org.allbinary.string_Id.CommonStrings_Package;
+with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.game.configuration.feature.Feature_Package;
+with org.allbinary.logic.communication.log.Log_Package;
+with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.communication.log.LogUtil_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.logic.NullUtil_Package;
+with org.allbinary.game.configuration.feature.SensorFeature_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.game.configuration.feature.TouchFeature_Package;
 
 package body org.allbinary.game.configuration.InGameFeatures_Package is
 
@@ -55,7 +69,7 @@ package body org.allbinary.game.configuration.InGameFeatures_Package is
    end Create;
 
 
-   procedure init (This : in out InGameFeatures) is
+   procedure init_Method (This : in out InGameFeatures) is
       LABEL : Unbounded_String;
       orientationData : OrientationData_Access;
       exclusiveOrientationSensorVector : BasicArrayList_Access;
@@ -68,10 +82,10 @@ package body org.allbinary.game.configuration.InGameFeatures_Package is
    begin
         LABEL := To_Unbounded_String ("Screen Buttons");
         orientationData := OrientationData_Package.getInstance;
-        exclusiveOrientationSensorVector := BasicArrayList_Access (GameFeatureChoiceGroups_Package.getExclusiveInstance.get.get (Java_Object_Access (orientationData.ORIENTATION_SENSOR_INPUT)));
+        exclusiveOrientationSensorVector := BasicArrayList_Access (GameFeatureChoiceGroups_Package.getExclusiveInstance.get.get (Java_Box (orientationData.ORIENTATION_SENSOR_INPUT)));
         inGameFeatureChoiceGroups := InGameFeatureChoiceGroups_Package.getExclusiveInstance;
         if (exclusiveOrientationSensorVector) /= (null) then
-            inGameExclusiveOrientationSensorVectorCanBeNull := inGameFeatureChoiceGroups.get.get (Java_Object_Access (orientationData.ORIENTATION_SENSOR_INPUT));
+            inGameExclusiveOrientationSensorVectorCanBeNull := inGameFeatureChoiceGroups.get.get (Java_Box (orientationData.ORIENTATION_SENSOR_INPUT));
             if (inGameExclusiveOrientationSensorVectorCanBeNull) = (null) then
                 InGameFeatures'Class (This).addToInGameMenu;
             else
@@ -90,7 +104,7 @@ package body org.allbinary.game.configuration.InGameFeatures_Package is
             exclusiveScreenButtonsVector.add (touchFeatureFactory.HIDE_SCREEN_BUTTONS);
             inGameFeatureChoiceGroups.add (LABEL, exclusiveScreenButtonsVector);
         end if;
-   end init;
+   end init_Method;
 
    procedure addToInGameMenu (This : in out InGameFeatures) is
       orientationData : OrientationData_Access;
@@ -113,7 +127,7 @@ package body org.allbinary.game.configuration.InGameFeatures_Package is
         if ((features.isFeature (touchFeatureFactory.SHOW_SCREEN_BUTTONS)) or else (features.isFeature (touchFeatureFactory.AUTO_HIDE_SHOW_SCREEN_BUTTONS))) or else (features.isFeature (touchFeatureFactory.HIDE_SCREEN_BUTTONS)) then
             return True;
         end if;
-        exclusiveOrientationSensorVector := BasicArrayList_Access (GameFeatureChoiceGroups_Package.getExclusiveInstance.get.get (Java_Object_Access (OrientationData_Package.getInstance.ORIENTATION_SENSOR_INPUT)));
+        exclusiveOrientationSensorVector := BasicArrayList_Access (GameFeatureChoiceGroups_Package.getExclusiveInstance.get.get (Java_Box (OrientationData_Package.getInstance.ORIENTATION_SENSOR_INPUT)));
         if (exclusiveOrientationSensorVector) /= (null) then
             return True;
         end if;

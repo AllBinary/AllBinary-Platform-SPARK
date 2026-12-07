@@ -33,8 +33,16 @@ with org.allbinary.time.TimeDelayHelper_Package; use org.allbinary.time.TimeDela
 with org.allbinary.time.TimeDelayHelper_Package_References;
 with org.allbinary.media.audio.TimeBaseInterface_Package; use org.allbinary.media.audio.TimeBaseInterface_Package;
 with org.allbinary.media.audio.Controllable2_Package; use org.allbinary.media.audio.Controllable2_Package;
+with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.media.audio.Controllable2_Package;
+with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.logic.communication.log.Log_Package;
+with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.NullUtil_Package;
+with org.allbinary.logic.string_Id.StringMaker_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.media.audio.TimeBaseInterface_Package;
+with org.allbinary.time.TimeStampUtil_Package;
 
 package body org.allbinary.media.audio.PlayerComposite_Package is
 
@@ -175,7 +183,7 @@ package body org.allbinary.media.audio.PlayerComposite_Package is
 
    function getTimeBase (This : in out PlayerComposite) return TimeBase_Access is
    begin
-        return TimeBaseInterface_Access (This.player).getTimeBase;
+        return TimeBase_Access (TimeBaseInterface_Access (This.player).getTimeBase);
    end getTimeBase;
 
    --  throws MediaException
@@ -270,7 +278,7 @@ package body org.allbinary.media.audio.PlayerComposite_Package is
 
    function getControl (This : in out PlayerComposite; controlType : Unbounded_String) return Control_Access is
    begin
-        return This.player.getControl (controlType);
+        return Control_Access (This.player.getControl (controlType));
    end getControl;
 
    function getControls (This : in out PlayerComposite) return Control_Access_Array_Access is

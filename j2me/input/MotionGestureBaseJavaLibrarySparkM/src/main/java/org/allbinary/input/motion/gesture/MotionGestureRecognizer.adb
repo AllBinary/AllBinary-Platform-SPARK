@@ -36,14 +36,28 @@ with org.allbinary.logic.util.event.handler.BasicEventHandler_Package_References
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package; use org.allbinary.input.motion.gesture.TouchMotionGestureFactory_Package;
 with org.allbinary.input.motion.gesture.MotionGestureInput_Package; use org.allbinary.input.motion.gesture.MotionGestureInput_Package;
+with org.allbinary.logic.util.event.AllBinaryEventCircularPool_Package;
+with org.allbinary.logic.util.event.AllBinaryEventObject_Package;
+with org.allbinary.logic.util.event.AllBinaryEventObjectFactoryInterface_Package;
+with org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface_Package;
+with org.allbinary.util.ArrayUtil_Package;
+with org.allbinary.logic.util.cache.BaseCircularPool_Package;
+with org.allbinary.util.BasicArrayList_Package;
+with org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.util.CircularIndexUtil_Package;
 with org.allbinary.string_Id.CommonLabels_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputEvent_Package;
 with org.allbinary.game.input.CompleteMotionGestureInputInterface_Package;
+with org.allbinary.logic.util.event.EventListenerInterface_Package;
+with org.allbinary.logic.util.event.EventStrings_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.game.input.Input_Package;
 with org.allbinary.logic.communication.log.Log_Package;
 with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
+with org.allbinary.layer.NamedInterface_Package;
 with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package;
@@ -228,7 +242,7 @@ package body org.allbinary.input.motion.gesture.MotionGestureRecognizer_Package 
         This.line.setP1 (This.previous);
         This.line.setP2 (current);
         minimumMotionGesture := MotionGestureConfigurationFactory_Package.getInstance.getMinimumMotionGesture;
-        if ((This.j2seMath.abs_Id (Float (This.line.getDeltaX))) < (minimumMotionGesture)) and then ((This.j2seMath.abs_Id (Float (This.line.getDeltaY))) < (minimumMotionGesture)) then
+        if ((This.j2seMath.abs_Id (Float (This.line.getDeltaX))) < (Float (minimumMotionGesture))) and then ((This.j2seMath.abs_Id (Float (This.line.getDeltaY))) < (Float (minimumMotionGesture))) then
             This.intermediate := current;
             return;
         end if;

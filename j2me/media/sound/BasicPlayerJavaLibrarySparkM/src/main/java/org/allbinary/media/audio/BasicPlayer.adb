@@ -146,15 +146,15 @@ package body org.allbinary.media.audio.BasicPlayer_Package is
    procedure addPlayerListener (This : in out BasicPlayer; playerListener_Param : access PlayerListener_Package.PlayerListener'Class) is
       playerListener : constant PlayerListener_Access := PlayerListener_Access (playerListener_Param);
    begin
-        if not (This.listenersList.contains (Java_Object_Access (playerListener))) then
-            This.listenersList.add (Java_Object_Access (playerListener));
+        if not (This.listenersList.contains (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener))) then
+            This.listenersList.add (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener));
         end if;
    end addPlayerListener;
 
    procedure removePlayerListener (This : in out BasicPlayer; playerListener_Param : access PlayerListener_Package.PlayerListener'Class) is
       playerListener : constant PlayerListener_Access := PlayerListener_Access (playerListener_Param);
    begin
-        This.listenersList.remove (Java_Object_Access (playerListener));
+        This.listenersList.remove (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener));
    end removePlayerListener;
 
    function getState (This : in out BasicPlayer) return Integer is

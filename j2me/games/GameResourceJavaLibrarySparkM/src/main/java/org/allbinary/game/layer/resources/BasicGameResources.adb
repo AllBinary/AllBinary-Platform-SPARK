@@ -21,11 +21,20 @@ with org.allbinary.logic.string_Id.StringMaker_Package_References;
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.CommonStrings_Package;
 with org.allbinary.game.layer.resources.GameGraphicsResourceUtil_Package; use org.allbinary.game.layer.resources.GameGraphicsResourceUtil_Package;
+with org.allbinary.util.ABHashtable_Package;
+with org.allbinary.logic.system.security.licensing.AbeClientInformationInterface_Package;
+with org.allbinary.util.ArrayUtil_Package;
+with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.game.configuration.feature.Feature_Package;
+with org.allbinary.game.configuration.GameConfiguration_Package;
 with org.allbinary.game.layer.resources.GameGraphicsResourceUtil_Package;
+with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
+with org.allbinary.game.configuration.feature.GraphicsFeature_Package;
 with org.allbinary.logic.communication.log.Log_Package;
 with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.time.TimeStampUtil_Package;
 
@@ -81,7 +90,7 @@ package body org.allbinary.game.layer.resources.BasicGameResources_Package is
       commonStrings : CommonStrings_Access;
    begin
         begin
-            scale := GameConfigurationCentral_Package.getInstance.SCALE.getValue.intValue;
+            scale := Integer (GameConfigurationCentral_Package.getInstance.SCALE.getValue);
             if ((scale) > (1)) and then (((scale) - (1)) < (SIZE'Length)) then
                 BasicGameResources'Class (This).append (ROOT, SIZE ((scale) - (1)));
             else

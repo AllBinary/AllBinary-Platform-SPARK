@@ -41,8 +41,7 @@ with Ada.Numerics.Long_Elementary_Functions;
 with Ada.Tags;
 with Ada.Text_IO;
 with AllBinary_Java; use AllBinary_Java;
-limited with org.allbinary.graphics.form.item.ABCustomItem_Package;
-with org.allbinary.graphics.form.item.ABCustomItem_Package_References;
+with org.allbinary.graphics.form.item.ABCustomItem_Package; use org.allbinary.graphics.form.item.ABCustomItem_Package;
 with org.allbinary.graphics.form.ItemIndexDx_Package; use org.allbinary.graphics.form.ItemIndexDx_Package;
 limited with org.allbinary.graphics.form.ScrollCurrentSelectionForm_Package;
 with org.allbinary.graphics.form.ScrollCurrentSelectionForm_Package_References;
@@ -51,16 +50,6 @@ package org.allbinary.graphics.form.VerticalItemIndexDx_Package is
 
    package ABCustomItem_Package renames Standard.org.allbinary.graphics.form.item.ABCustomItem_Package;
    package Reference_Types is
-   subtype ABCustomItem_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access;
-   use type ABCustomItem_Access;
-   subtype ABCustomItem_Access_Array is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array;
-   use type ABCustomItem_Access_Array;
-   subtype ABCustomItem_Access_Array_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access;
-   use type ABCustomItem_Access_Array_Access;
-   subtype ABCustomItem_Access_Array_Access_Array is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access_Array;
-   use type ABCustomItem_Access_Array_Access_Array;
-   subtype ABCustomItem_Access_Array_Access_Array_Access is org.allbinary.graphics.form.item.ABCustomItem_Package_References.ABCustomItem_Access_Array_Access_Array_Access;
-   use type ABCustomItem_Access_Array_Access_Array_Access;
    subtype ScrollCurrentSelectionForm_Access is org.allbinary.graphics.form.ScrollCurrentSelectionForm_Package_References.ScrollCurrentSelectionForm_Access;
    use type ScrollCurrentSelectionForm_Access;
    subtype ScrollCurrentSelectionForm_Access_Array is org.allbinary.graphics.form.ScrollCurrentSelectionForm_Package_References.ScrollCurrentSelectionForm_Access_Array;
@@ -98,6 +87,7 @@ package org.allbinary.graphics.form.VerticalItemIndexDx_Package is
    function Create (scrollCurrentSelectionForm_Param : access ScrollCurrentSelectionForm_Package.ScrollCurrentSelectionForm'Class) return VerticalItemIndexDx_Access;
    function getDx (This : in out VerticalItemIndexDx; index : Integer; item_Param : access ABCustomItem_Package.ABCustomItem'Class; dx : Integer; dy : Integer) return Integer;
    procedure getDx (This : in out VerticalItemIndexDx; index : Integer; item_Param : access ABCustomItem_Package.ABCustomItem'Class; dx : Integer; dy : Integer);
+   function getInstance return ItemIndexDx_Access renames ItemIndexDx_Package.getInstance;
 
 end org.allbinary.graphics.form.VerticalItemIndexDx_Package;
 

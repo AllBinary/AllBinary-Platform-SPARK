@@ -15,10 +15,8 @@
 
 with javax.microedition.lcdui.ChoiceGroup_Package; use javax.microedition.lcdui.ChoiceGroup_Package;
 with javax.microedition.lcdui.CommandListener_Package; use javax.microedition.lcdui.CommandListener_Package;
-with javax.microedition.lcdui.CommandListener_Package_References;
 with javax.microedition.lcdui.Font_Package; use javax.microedition.lcdui.Font_Package;
 with javax.microedition.lcdui.Graphics_Package; use javax.microedition.lcdui.Graphics_Package;
-with javax.microedition.lcdui.Graphics_Package_References;
 with javax.microedition.lcdui.Item_Package; use javax.microedition.lcdui.Item_Package;
 with javax.microedition.lcdui.Item_Package_References;
 with javax.microedition.lcdui.NullCommandListener_Package; use javax.microedition.lcdui.NullCommandListener_Package;
@@ -179,11 +177,9 @@ with org.allbinary.time.GameTickTimeDelayHelper_Package; use org.allbinary.time.
 with org.allbinary.time.GameTickTimeDelayHelper_Package_References;
 with org.allbinary.time.GameTickTimeDelayHelperFactory_Package; use org.allbinary.time.GameTickTimeDelayHelperFactory_Package;
 with org.allbinary.time.TimeDelayHelper_Package; use org.allbinary.time.TimeDelayHelper_Package;
-with org.allbinary.time.TimeDelayHelper_Package_References;
 with org.allbinary.util.ABHashtable_Package; use org.allbinary.util.ABHashtable_Package;
 with org.allbinary.util.ABHashtable_Package_References;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
-with org.allbinary.util.BasicArrayList_Package_References;
 with org.allbinary.util.BasicArrayListD_Package; use org.allbinary.util.BasicArrayListD_Package;
 with org.allbinary.util.BasicArrayListUtil_Package; use org.allbinary.util.BasicArrayListUtil_Package;
 with org.allbinary.game.displayable.canvas.GameCanvasRunnable_Package; use org.allbinary.game.displayable.canvas.GameCanvasRunnable_Package;
@@ -222,48 +218,210 @@ with org.allbinary.game.displayable.canvas.GameCanvasInputProcessor_Package; use
 with org.allbinary.game.displayable.canvas.FormInputProcessor_Package; use org.allbinary.game.displayable.canvas.FormInputProcessor_Package;
 with java.lang.Thread_Package; use java.lang.Thread_Package;
 with org.allbinary.game.displayable.canvas.SaveHighScoreRunnable_Package; use org.allbinary.game.displayable.canvas.SaveHighScoreRunnable_Package;
+with org.allbinary.graphics.form.ABCustomForm_Package;
+with org.allbinary.graphics.form.item.ABCustomGaugeItem_Package;
+with org.allbinary.util.ABStack_Package;
+with org.allbinary.graphics.form.item.ABStringComponent_Package;
+with org.allbinary.graphics.form.item.ABTextFieldItem_Package;
+with org.allbinary.graphics.form.item.ABTextItem_Package;
+with org.allbinary.util.ABVector_Package;
 with org.allbinary.thread.ARunnable_Package;
+with org.allbinary.business.advertisement.AdConfiguration_Package;
+with org.allbinary.business.advertisement.AdvertisementProcessorInterface_Package;
+with org.allbinary.business.advertisement.Advertisements_Package;
+with javax.microedition.lcdui.Alert_Package;
+with javax.microedition.lcdui.AlertType_Package;
+with org.microemu.device.ui.AlertUI_Package;
+with org.allbinary.layer.AllBinaryLayer_Package;
+with org.allbinary.layer.AllBinaryLayerManager_Package;
+with org.allbinary.midlet.AllBinaryMidlet_Package;
+with org.allbinary.input.AllBinarySensor_Package;
+with org.allbinary.animation.Animation_Package;
 with org.allbinary.util.ArrayUtil_Package;
+with org.allbinary.game.configuration.event.BaseChangedGameFeatureListener_Package;
+with javax.microedition.lcdui.BaseDisplay_Package;
 with org.allbinary.game.displayable.canvas.BaseGameBehavior_Package;
 with org.allbinary.game.displayable.canvas.BaseMenuBehavior_Package;
+with org.allbinary.graphics.displayable.BaseScalable_Package;
 with org.allbinary.util.BasicArrayListS_Package;
+with org.allbinary.graphics.color.BasicColor_Package;
+with org.allbinary.logic.util.event.handler.BasicEventHandler_Package;
+with org.allbinary.game.displayable.canvas.BasicMenuInputProcessor_Package;
+with org.allbinary.game.displayable.canvas.BasicPopupMenuPaintable_Package;
+with javax.microedition.lcdui.Canvas_Package;
+with org.microemu.device.ui.CanvasUI_Package;
+with org.allbinary.logic.java.character_Id.CharacterSet_Package;
 with org.allbinary.game.displayable.canvas.CheatGameInputProcessor_Package;
+with javax.microedition.lcdui.ChoiceItem_Package;
+with javax.microedition.lcdui.Command_Package;
+with org.allbinary.graphics.displayable.screen.CommandForm_Package;
+with org.allbinary.game.displayable.canvas.CommandFormInputProcessor_Package;
+with org.microemu.device.ui.CommandUI_Package;
+with org.allbinary.string_Id.CommonLabels_Package;
+with org.allbinary.media.audio.CompositeSound_Package;
+with org.allbinary.graphics.form.item.CustomCustomItem_Package;
+with org.allbinary.graphics.form.CustomDisplayable_Package;
+with org.allbinary.graphics.form.CustomScreen_Package;
 with org.allbinary.graphics.form.item.CustomTextBox_Package;
+with org.allbinary.debug.DebugInterface_Package;
 with org.allbinary.game.displayable.canvas.DemoGameBehavior_Package;
 with org.allbinary.game.displayable.canvas.DemoPaintableInterface_Package;
+with org.microemu.device.Device_Package;
+with org.microemu.device.DeviceDisplay_Package;
+with org.allbinary.direction.Direction_Package;
+with javax.microedition.lcdui.Display_Package;
+with javax.microedition.lcdui.DisplayAccessor_Package;
+with javax.microedition.lcdui.Displayable_Package;
+with org.allbinary.graphics.displayable.DisplayableInterface_Package;
+with org.microemu.device.ui.DisplayableUI_Package;
+with org.allbinary.game.input.event.DownGameKeyEventHandler_Package;
+with org.allbinary.game.input.event.DownGameKeyEventHandlerBase_Package;
+with org.allbinary.game.input.event.DownKeyEventHandler_Package;
+with org.allbinary.game.input.event.DownKeyEventHandlerBase_Package;
+with org.allbinary.graphics.draw.DrawVerticalStringUtil_Package;
+with org.allbinary.game.displayable.canvas.EndGameInfo_Package;
 with org.allbinary.game.displayable.canvas.EndGamePaintable_Package;
 with org.allbinary.game.displayable.canvas.EndGameProcessor_Package;
+with org.allbinary.util.EnumerationUtil_Package;
+with javax.microedition.lcdui.Event_Package;
+with org.microemu.device.ui.EventDispatcher_Package;
+with org.allbinary.logic.util.event.EventListenerInterface_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.game.configuration.feature.Feature_Package;
+with org.microemu.device.FontManager_Package;
+with javax.microedition.lcdui.Form_Package;
 with org.allbinary.game.displayable.canvas.FormInputProcessor_Package;
+with org.microemu.device.ui.FormUI_Package;
+with org.allbinary.game.displayable.canvas.FormUtil_Package;
+with javax.microedition.khronos.opengles.GL10_Package;
+with org.allbinary.graphics.GPoint_Package;
+with org.allbinary.business.advertisement.GameAdStateBase_Package;
 with org.allbinary.game.displayable.canvas.GameCanvasInputProcessor_Package;
 with org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable_Package;
 with org.allbinary.game.displayable.canvas.GameCanvasRunnable_Package;
+with org.allbinary.game.displayable.canvas.GameCommandCanvas_Package;
+with org.allbinary.game.configuration.GameConfiguration_Package;
+with org.allbinary.game.configuration.feature.GameFeature_Package;
+with org.allbinary.game.configuration.event.GameFeatureEvent_Package;
+with org.allbinary.game.GameInfoData_Package;
 with org.allbinary.game.init.GameInitializationInterface_Package;
 with org.allbinary.game.init.GameInitializationInterfaceFactoryInterface_Package;
+with org.allbinary.game.input.GameInput_Package;
+with org.allbinary.game.input.GameKey_Package;
+with org.allbinary.game.input.event.GameKeyEvent_Package;
+with org.allbinary.game.input.event.GameKeyEventFactory_Package;
+with org.allbinary.game.input.GameKeyEventSourceInterface_Package;
+with org.allbinary.game.input.GameKeyFactory_Package;
 with org.allbinary.game.displayable.canvas.GameLimitedCommandTextItemArrayFactory_Package;
+with org.allbinary.game.GameMode_Package;
 with org.allbinary.game.displayable.canvas.GameProcessor_Package;
+with org.allbinary.game.displayable.canvas.GameRunnable_Package;
+with org.allbinary.game.state.GameStateCompositeInterface_Package;
+with org.allbinary.game.GameType_Package;
+with javax.microedition.lcdui.Gauge_Package;
+with org.allbinary.logic.system.os.GenericOperatingSystem_Package;
+with org.allbinary.game.identification.Group_Package;
 with org.allbinary.game.score.displayable.HighScoreUtil_Package;
+with org.allbinary.game.score.HighScores_Package;
+with org.allbinary.game.score.HighScoresResultsListener_Package;
+with javax.microedition.lcdui.Image_Package;
+with javax.microedition.lcdui.ImageStringItem_Package;
 with org.allbinary.game.displayable.canvas.InGameMenuBehavior_Package;
+with org.allbinary.init.Init_Package;
+with org.allbinary.game.input.Input_Package;
+with org.allbinary.game.input.InputFactory_Package;
+with org.allbinary.game.configuration.feature.InputFeature_Package;
+with org.allbinary.game.input.mapping.InputMapping_Package;
+with org.microemu.device.InputMethod_Package;
+with org.microemu.device.InputMethodEvent_Package;
+with org.microemu.device.InputMethodListener_Package;
+with org.allbinary.game.input.mapping.InputToGameKeyMapping_Package;
+with javax.microedition.lcdui.ItemCommandListener_Package;
+with org.allbinary.graphics.form.ItemIndexDx_Package;
+with org.allbinary.graphics.form.ItemIndexPaintable_Package;
+with org.allbinary.graphics.form.ItemPaintable_Package;
+with org.allbinary.graphics.form.ItemPaintableFactory_Package;
+with javax.microedition.lcdui.ItemStateListener_Package;
+with org.allbinary.layer.Layer_Package;
+with org.allbinary.layer.LayerManager_Package;
+with org.allbinary.layer.event.LayerManagerEvent_Package;
+with org.allbinary.layer.event.LayerManagerEventHandler_Package;
+with org.allbinary.layer.event.LayerManagerEventListener_Package;
+with org.allbinary.layer.LayerManagerLoggingBase_Package;
+with org.allbinary.layer.LayerProcessor_Package;
+with javax.microedition.lcdui.List_Package;
+with org.microemu.device.ui.ListUI_Package;
+with org.allbinary.game.input.LocalPlayerInputIdFactory_Package;
 with org.allbinary.logic.communication.log.Log_Package;
 with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with javax.microedition.midlet.MIDlet_Package;
 with org.allbinary.logic.math.MathUtil_Package;
+with org.allbinary.input.motion.gesture.observer.MotionGestureEvent_Package;
+with org.allbinary.input.motion.gesture.MotionGestureInput_Package;
+with org.microemu.device.MutableImage_Package;
+with org.allbinary.graphics.displayable.MyCanvas_Package;
+with org.allbinary.game.displayable.canvas.MyFormUtil_Package;
 with org.allbinary.game.rand.MyRandomFactory_Package;
+with org.allbinary.game.displayable.canvas.NoMenuInputProcessor_Package;
 with org.allbinary.game.displayable.canvas.NullDemoPaintable_Package;
 with org.allbinary.thread.NullRunnable_Package;
 with org.allbinary.logic.NullUtil_Package;
+with org.allbinary.game.displayable.canvas.NullWaitGameRunnable_Package;
+with org.allbinary.graphics.opengles.OpenGLFeature_Package;
+with org.allbinary.image.opengles.OpenGLImageFactory_Package;
+with org.microemu.device.ui.PaintEvent_Package;
+with org.allbinary.graphics.form.PaintableForm_Package;
+with org.allbinary.platform.graphics.PlatformBitmapBase_Package;
+with org.allbinary.platform.graphics.PlatformBitmapBaseFactory_Package;
+with org.allbinary.game.input.PlatformKeyFactory_Package;
+with org.allbinary.platform.opengles.PlatformTextureBaseFactory_Package;
+with javax.microedition.media.Player_Package;
+with org.allbinary.game.input.PlayerGameInputCompositeInterface_Package;
+with javax.microedition.media.PlayerListener_Package;
+with org.allbinary.game.PlayerType_Package;
+with org.microemu.device.ui.PointerEvent_Package;
 with org.allbinary.game.displayable.canvas.PopupCommandFormInputProcessor_Package;
 with org.allbinary.game.displayable.canvas.PopupMenuInputProcessor_Package;
+with org.allbinary.game.input.event.PressGameKeyEventHandler_Package;
 with org.allbinary.logic.math.PrimitiveLongSingleton_Package;
 with org.allbinary.thread.PriorityRunnable_Package;
+with org.allbinary.graphics.canvas.transition.progress.ProgressEndListener_Package;
+with org.allbinary.game.input.event.RawKeyEventListener_Package;
+with org.allbinary.math.RectangleCollisionUtil_Package;
+with org.allbinary.game.displayable.RepaintBehavior_Package;
 with org.allbinary.thread.RunnableInterface_Package;
 with org.allbinary.game.displayable.canvas.SaveHighScoreRunnable_Package;
+with org.allbinary.graphics.displayable.ScalableListener_Package;
+with javax.microedition.lcdui.Screen_Package;
+with org.allbinary.game.configuration.feature.SensorFeature_Package;
 with org.allbinary.logic.math.SmallIntegerSingletonFactory_Package;
+with org.allbinary.media.audio.Sound_Package;
+with org.allbinary.media.audio.SoundsFactoryInterface_Package;
 with org.allbinary.game.layer.special.SpecialGameInputInterface_Package;
 with org.allbinary.game.displayable.canvas.StartIntermissionProcessor_Package;
+with org.allbinary.logic.StdUtil_Package;
+with javax.microedition.lcdui.StringComponent_Package;
+with org.allbinary.thread.SynchObject_Package;
+with javax.microedition.lcdui.TextBox_Package;
+with org.microemu.device.ui.TextBoxUI_Package;
+with javax.microedition.lcdui.TextField_Package;
 with org.allbinary.thread.ThreadObjectUtil_Package;
 with org.allbinary.thread.ThreadPool_Package;
 with org.allbinary.thread.ThreadPoolStrings_Package;
+with javax.microedition.lcdui.Ticker_Package;
 with org.allbinary.time.TimeStampUtil_Package;
+with org.allbinary.game.configuration.feature.TouchFeature_Package;
+with org.allbinary.input.TouchJ2ME_Package;
+with org.allbinary.input.motion.button.TouchScreenType_Package;
+with org.allbinary.TsUtil_Package;
+with org.microemu.device.ui.UIFactory_Package;
+with org.allbinary.game.input.event.UpGameKeyEventHandler_Package;
+with org.allbinary.game.input.event.UpGameKeyEventHandlerBase_Package;
+with org.allbinary.view.ViewPositionBase_Package;
+with org.allbinary.view.event.ViewPositionEvent_Package;
+with org.allbinary.input.event.VirtualKeyboardEvent_Package;
+with org.allbinary.input.event.VirtualKeyboardEventHandler_Package;
+with org.allbinary.logic.util.visitor.Visitor_Package;
 
 package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package is
 
@@ -342,26 +500,6 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
    package BasicArrayListD_Package renames Standard.org.allbinary.util.BasicArrayListD_Package;
    package BasicArrayListUtil_Package renames Standard.org.allbinary.util.BasicArrayListUtil_Package;
    package Thread_Package renames Standard.java.lang.Thread_Package;
-   subtype CommandListener_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access;
-   function "=" (Left, Right : CommandListener_Access) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array;
-   function "=" (Left, Right : CommandListener_Access_Array) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access;
-   function "=" (Left, Right : CommandListener_Access_Array_Access) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array_Access_Array is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array;
-   function "=" (Left, Right : CommandListener_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype CommandListener_Access_Array_Access_Array_Access is javax.microedition.lcdui.CommandListener_Package_References.CommandListener_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : CommandListener_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.CommandListener_Package_References."=";
-   subtype Graphics_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access;
-   function "=" (Left, Right : Graphics_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array;
-   function "=" (Left, Right : Graphics_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access;
-   function "=" (Left, Right : Graphics_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access_Array is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array;
-   function "=" (Left, Right : Graphics_Access_Array_Access_Array) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
-   subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : Graphics_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.lcdui.Graphics_Package_References."=";
    subtype Item_Access is javax.microedition.lcdui.Item_Package_References.Item_Access;
    function "=" (Left, Right : Item_Access) return Boolean renames javax.microedition.lcdui.Item_Package_References."=";
    subtype Item_Access_Array is javax.microedition.lcdui.Item_Package_References.Item_Access_Array;
@@ -762,16 +900,6 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
    function "=" (Left, Right : GameTickTimeDelayHelper_Access_Array_Access_Array) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
    subtype GameTickTimeDelayHelper_Access_Array_Access_Array_Access is org.allbinary.time.GameTickTimeDelayHelper_Package_References.GameTickTimeDelayHelper_Access_Array_Access_Array_Access;
    function "=" (Left, Right : GameTickTimeDelayHelper_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.time.GameTickTimeDelayHelper_Package_References."=";
-   subtype TimeDelayHelper_Access is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access;
-   function "=" (Left, Right : TimeDelayHelper_Access) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
-   subtype TimeDelayHelper_Access_Array is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array;
-   function "=" (Left, Right : TimeDelayHelper_Access_Array) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
-   subtype TimeDelayHelper_Access_Array_Access is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array_Access;
-   function "=" (Left, Right : TimeDelayHelper_Access_Array_Access) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
-   subtype TimeDelayHelper_Access_Array_Access_Array is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array_Access_Array;
-   function "=" (Left, Right : TimeDelayHelper_Access_Array_Access_Array) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
-   subtype TimeDelayHelper_Access_Array_Access_Array_Access is org.allbinary.time.TimeDelayHelper_Package_References.TimeDelayHelper_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : TimeDelayHelper_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.time.TimeDelayHelper_Package_References."=";
    subtype ABHashtable_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access;
    function "=" (Left, Right : ABHashtable_Access) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
    subtype ABHashtable_Access_Array is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array;
@@ -782,16 +910,6 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
    function "=" (Left, Right : ABHashtable_Access_Array_Access_Array) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
    subtype ABHashtable_Access_Array_Access_Array_Access is org.allbinary.util.ABHashtable_Package_References.ABHashtable_Access_Array_Access_Array_Access;
    function "=" (Left, Right : ABHashtable_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.util.ABHashtable_Package_References."=";
-   subtype BasicArrayList_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access;
-   function "=" (Left, Right : BasicArrayList_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
-   subtype BasicArrayList_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array;
-   function "=" (Left, Right : BasicArrayList_Access_Array) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
-   subtype BasicArrayList_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access;
-   function "=" (Left, Right : BasicArrayList_Access_Array_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
-   subtype BasicArrayList_Access_Array_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array;
-   function "=" (Left, Right : BasicArrayList_Access_Array_Access_Array) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
-   subtype BasicArrayList_Access_Array_Access_Array_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : BasicArrayList_Access_Array_Access_Array_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
    subtype GameCanvasRunnable_Access is org.allbinary.game.displayable.canvas.GameCanvasRunnable_Package_References.GameCanvasRunnable_Access;
    function "=" (Left, Right : GameCanvasRunnable_Access) return Boolean renames org.allbinary.game.displayable.canvas.GameCanvasRunnable_Package_References."=";
    subtype GameCanvasRunnable_Access_Array is org.allbinary.game.displayable.canvas.GameCanvasRunnable_Package_References.GameCanvasRunnable_Access_Array;
@@ -923,7 +1041,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
       This.gameInitializationInterfaceFactoryInterface := BasicBuildGameInitializerFactory_Access (BasicBuildGameInitializerFactory_Package.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY);
       This.touchButtonsPaintable := NullPaintable_Package.getInstance;
       This.touchPaintable := NullPaintable_Package.getInstance;
-      This.cheatProcessor := NoPlayerGameInput_Package.getInstance;
+      This.cheatProcessor := PlayerGameInput_Access (NoPlayerGameInput_Package.getInstance);
       This.gameInputProcessor := Processor_Package.getInstance;
       This.endGameProcessor := Processor_Package.getInstance;
       This.realEndGameProcessor := Processor_Package.getInstance;
@@ -938,9 +1056,9 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
       This.processGameProcessor := Processor_Package.getInstance;
       
       This.startLevel := 0;
-      This.mainMenuInputProcessor := NoMenuInputProcessor_Package.getInstance;
-      This.popupMenuInputProcessor := NoMenuInputProcessor_Package.getInstance;
-      This.menuInputProcessor := NoMenuInputProcessor_Package.getInstance;
+      This.mainMenuInputProcessor := BasicMenuInputProcessor_Access (NoMenuInputProcessor_Package.getInstance);
+      This.popupMenuInputProcessor := BasicMenuInputProcessor_Access (NoMenuInputProcessor_Package.getInstance);
+      This.menuInputProcessor := BasicMenuInputProcessor_Access (NoMenuInputProcessor_Package.getInstance);
       This.menuForm := ScrollSelectionForm_Package.getNullScrollSelectionForm;
       This.formPaintable := NullPaintable_Package.getInstance;
       This.openMenuPaintable := NullPaintable_Package.getInstance;
@@ -979,7 +1097,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
         This.gameInitializationInterfaceFactoryInterface := gameInitializationInterfaceFactoryInterface;
         AllBinaryGameCanvas'Class (This).init (gameLayerManager, buffered);
         This.highScoresFactoryInterface := highScoresFactoryInterface;
-        if ((This.gameLayerManager.getGameInfo.getGameType) = (This.gameTypeFactory.BOT)) or else ((This.gameLayerManager.getGameInfo.getGameType) = (This.gameTypeFactory.NONE)) then
+        if ((Java_Object_Access (This.gameLayerManager.getGameInfo.getGameType)) = (Java_Object_Access (This.gameTypeFactory.BOT))) or else ((Java_Object_Access (This.gameLayerManager.getGameInfo.getGameType)) = (Java_Object_Access (This.gameTypeFactory.NONE))) then
             This.gameBehavior := DemoGameBehavior_Package.getInstance;
             This.menuBehavior := BaseMenuBehavior_Package.getInstance;
         else
@@ -1008,7 +1126,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
    begin
         begin
             font := graphics.getFont;
-            This.logUtil.putF (StringMaker_Package.Create.append (This.commonStrings.START).append (This.canvasStrings.FD_WIDTH).appendint (Integer (MyFontProcessor_Package.defaultCharWidth (font))).append (This.canvasStrings.FD_HEIGHT).appendint (Integer (font.getHeight)).toString, AllBinaryGameCanvas_Access'(This'Unchecked_Access), This.canvasStrings.UPDATE_MEASUREMENT);
+            This.logUtil.putF (StringMaker_Package.Create.append (This.commonStrings.START).append (This.canvasStrings.FD_WIDTH).appendint (MyFontProcessor_Package.defaultCharWidth (font)).append (This.canvasStrings.FD_HEIGHT).appendint (font.getHeight).toString, AllBinaryGameCanvas_Access'(This'Unchecked_Access), This.canvasStrings.UPDATE_MEASUREMENT);
             This.fontHeightP := font.getHeight;
             This.myFormUtil.updateMeasurement (graphics);
             popupMenuRectangle := This.myFormUtil.getPopupMenuRectangle;
@@ -1087,7 +1205,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
         RunnableCanvas_Package.RunnableCanvas (This).processSleep;
         if AllBinaryMediaManager_Package.update then
             if not (This.primaryPlayerQueue.process) then
-                This.secondaryPlayerQueue.process;
+                declare Java_Result renames This.secondaryPlayerQueue.process; pragma Unreferenced (Java_Result); begin null; end;
             end if;
         end if;
         if (This.menuInputProcessor.processInputList) /= (-(1)) then
@@ -1323,7 +1441,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
             This.gameKeyEventHandler.addListener (This.cheatProcessor);
         else
             This.isCheating := False;
-            This.cheatProcessor := NoPlayerGameInput_Package.getInstance;
+            This.cheatProcessor := PlayerGameInput_Access (NoPlayerGameInput_Package.getInstance);
         end if;
         This.realEndGameProcessor := Processor_Access (EndGameProcessor_Package.Create (AllBinaryGameCanvas_Access'(This'Unchecked_Access)));
         AllBinaryGameCanvas'Class (This).setEndGameProcessor (Processor_Package.getInstance);
@@ -1462,7 +1580,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
    begin
         gameCommandsFactory := GameCommandsFactory_Package.getInstance;
         myCommandsFactory := MyCommandsFactory_Package.getInstance;
-        if (DebugFactory_Package.getInstance) /= (NoDebug_Package.getInstance) then
+        if (Java_Object_Access (DebugFactory_Package.getInstance)) /= (Java_Object_Access (NoDebug_Package.getInstance)) then
             AllBinaryGameCanvas'Class (This).addCommand (gameCommandsFactory.START_TRACE);
         end if;
         AllBinaryGameCanvas'Class (This).addCommand (gameCommandsFactory.RESTART_COMMAND);
@@ -1740,7 +1858,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
             end if;
             AllBinaryGameCanvas'Class (This).setInitialized (True);
         end if;
-        if (AllBinaryGameCanvas'Class (This).getCustomCommandListener) = (NullCommandListener_Package.NULL_COMMAND_LISTENER) then
+        if (Java_Object_Access (AllBinaryGameCanvas'Class (This).getCustomCommandListener)) = (Java_Object_Access (NullCommandListener_Package.NULL_COMMAND_LISTENER)) then
             This.logUtil.putF (To_Unbounded_String ("Show Game Paintable in DemoCanvas Thread"), AllBinaryGameCanvas_Access'(This'Unchecked_Access), This.BUILD_GAME);
             This.gameCanvasStartListener.showGamePaintable;
         else
@@ -1786,7 +1904,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
         This.logUtil.putF (This.commonStrings.START, AllBinaryGameCanvas_Access'(This'Unchecked_Access), This.commonStrings.LOAD);
         hashtable := AllBinaryGameCanvas'Class (This).getLoadStateHashtable;
         if ((hashtable) /= (null)) and then ((hashtable.size) > (0)) then
-            levelAsString := Java_Unbox (hashtable.get (Java_Object_Access (GameInfo_Package.LEVEL_NAME)));
+            levelAsString := Java_Unbox (hashtable.get (Java_Box (GameInfo_Package.LEVEL_NAME)));
             level := Integer (Integer'Value (To_String (levelAsString)));
             gameInfo := This.gameLayerManager.getGameInfo;
             gameInfo.setCurrentLevel (level);
@@ -1813,7 +1931,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
    begin
         hashtable := This.stdUtil.createHashtable;
         level := This.gameLayerManager.getGameInfo.getCurrentLevel;
-        hashtable.put (Java_Box (GameInfo_Package.LEVEL_NAME.toString), Java_Box (To_Unbounded_String (Java_Image (level))));
+        hashtable.put (Java_Box (GameInfo_Package.LEVEL_NAME), Java_Box (To_Unbounded_String (Java_Image (level))));
         This.logUtil.putF (StringMaker_Package.Create.append (To_Unbounded_String ("End: ")).append (This.stringUtil.toString (hashtable)).toString, AllBinaryGameCanvas_Access'(This'Unchecked_Access), To_Unbounded_String ("getCurrentStateHashtable"));
         return hashtable;
    end getCurrentStateHashtable;
@@ -1951,11 +2069,11 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
         RunnableCanvas_Package.RunnableCanvas (This).process;
         if AllBinaryMediaManager_Package.update then
             if not (This.primaryPlayerQueue.process) then
-                This.secondaryPlayerQueue.process;
+                declare Java_Result renames This.secondaryPlayerQueue.process; pragma Unreferenced (Java_Result); begin null; end;
             end if;
         end if;
         This.mainStateProcessor.process;
-        This.menuInputProcessor.processInputList;
+        declare Java_Result renames This.menuInputProcessor.processInputList; pragma Unreferenced (Java_Result); begin null; end;
         This.endGameProcessor.process;
         This.baseGameStatistics.nextFrame;
    end processGame;
@@ -1997,12 +2115,12 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
             progressCanvas.addNormalPortion (50, To_Unbounded_String ("Game Thread"));
             AllBinaryGameCanvas'Class (This).setCurrentThread;
             AllBinaryGameCanvas'Class (This).setRunning (True);
-            if (AllBinaryGameCanvas'Class (This).getCustomCommandListener) = (NullCommandListener_Package.NULL_COMMAND_LISTENER) then
+            if (Java_Object_Access (AllBinaryGameCanvas'Class (This).getCustomCommandListener)) = (Java_Object_Access (NullCommandListener_Package.NULL_COMMAND_LISTENER)) then
                 Java_Sleep (This.YIELD_SLEEP);
             end if;
             AllBinaryGameCanvas'Class (This).shouldWait;
             AllBinaryGameCanvas'Class (This).threadInit;
-            if (AllBinaryGameCanvas'Class (This).getCustomCommandListener) = (NullCommandListener_Package.NULL_COMMAND_LISTENER) then
+            if (Java_Object_Access (AllBinaryGameCanvas'Class (This).getCustomCommandListener)) = (Java_Object_Access (NullCommandListener_Package.NULL_COMMAND_LISTENER)) then
                 Java_Sleep (This.YIELD_SLEEP);
             end if;
             AllBinaryGameCanvas'Class (This).open;
@@ -2074,7 +2192,7 @@ package body org.allbinary.game.displayable.canvas.AllBinaryGameCanvas_Package i
                 null;
             else
                 if (features.isDefault (This.openGLFeatureFactory.OPENGL)) or else (SWTUtil_Package.isSWT) then
-                    if (This.gameLayerManager.getGameInfo.getGameType) /= (This.gameTypeFactory.BOT) then
+                    if (Java_Object_Access (This.gameLayerManager.getGameInfo.getGameType)) /= (Java_Object_Access (This.gameTypeFactory.BOT)) then
                         currentDisplayableFactory := CurrentDisplayableFactory_Package.getInstance;
                         currentDisplayableFactory.clearRunnable;
                     end if;

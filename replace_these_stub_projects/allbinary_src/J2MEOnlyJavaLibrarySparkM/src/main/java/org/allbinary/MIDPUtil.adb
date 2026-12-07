@@ -24,6 +24,52 @@ with javax.microedition.media.Manager_Package; use javax.microedition.media.Mana
 with javax.microedition.media.MediaException_Package; use javax.microedition.media.MediaException_Package;
 with javax.microedition.media.Player_Package; use javax.microedition.media.Player_Package;
 with javax.microedition.media.Player_Package_References;
+with javax.microedition.lcdui.Alert_Package;
+with javax.microedition.lcdui.AlertType_Package;
+with org.microemu.device.ui.AlertUI_Package;
+with javax.microedition.lcdui.BaseDisplay_Package;
+with javax.microedition.lcdui.Canvas_Package;
+with org.microemu.device.ui.CanvasUI_Package;
+with javax.microedition.lcdui.ChoiceGroup_Package;
+with javax.microedition.lcdui.ChoiceItem_Package;
+with javax.microedition.lcdui.Command_Package;
+with javax.microedition.lcdui.CommandListener_Package;
+with org.microemu.device.ui.CommandUI_Package;
+with org.microemu.device.Device_Package;
+with org.microemu.device.DeviceDisplay_Package;
+with javax.microedition.lcdui.Display_Package;
+with javax.microedition.lcdui.DisplayAccessor_Package;
+with javax.microedition.lcdui.Displayable_Package;
+with org.microemu.device.ui.DisplayableUI_Package;
+with javax.microedition.lcdui.Event_Package;
+with org.microemu.device.ui.EventDispatcher_Package;
+with javax.microedition.lcdui.Font_Package;
+with org.microemu.device.FontManager_Package;
+with org.microemu.device.ui.FormUI_Package;
+with javax.microedition.lcdui.Gauge_Package;
+with javax.microedition.lcdui.Graphics_Package;
+with javax.microedition.lcdui.ImageStringItem_Package;
+with org.microemu.device.InputMethod_Package;
+with org.microemu.device.InputMethodEvent_Package;
+with org.microemu.device.InputMethodListener_Package;
+with javax.microedition.lcdui.ItemCommandListener_Package;
+with javax.microedition.lcdui.ItemStateListener_Package;
+with javax.microedition.lcdui.List_Package;
+with org.microemu.device.ui.ListUI_Package;
+with javax.microedition.midlet.MIDlet_Package;
+with org.microemu.device.MutableImage_Package;
+with org.microemu.device.ui.PaintEvent_Package;
+with javax.microedition.media.PlayerListener_Package;
+with org.microemu.device.ui.PointerEvent_Package;
+with javax.microedition.lcdui.Screen_Package;
+with javax.microedition.lcdui.StringComponent_Package;
+with org.allbinary.logic.string_Id.StringUtil_Package;
+with org.allbinary.thread.SynchObject_Package;
+with javax.microedition.lcdui.TextBox_Package;
+with org.microemu.device.ui.TextBoxUI_Package;
+with javax.microedition.lcdui.TextField_Package;
+with javax.microedition.lcdui.Ticker_Package;
+with org.microemu.device.ui.UIFactory_Package;
 
 package body org.allbinary.MIDPUtil_Package is
 
@@ -94,33 +140,33 @@ package body org.allbinary.MIDPUtil_Package is
 
    function createImageWH (This : in out MIDPUtil; width : Integer; height : Integer) return Image_Access is
    begin
-        return Image_Package.createImage (width, height);
+        return Image_Package.createImageWH (width, height);
    end createImageWH;
 
    function createImageFromByteArray (This : in out MIDPUtil; imageData : Short_Short_Integer_Array_Access; imageOffset : Integer; imageLength : Integer) return Image_Access is
    begin
-        return Image_Package.createImage (imageData, imageOffset, imageLength);
+        return Image_Package.createImageFromByteArray (imageData, imageOffset, imageLength);
    end createImageFromByteArray;
 
    --  throws IOException
    function createImageFromInputStream (This : in out MIDPUtil; inputStream_Param : access InputStream_Package.InputStream'Class) return Image_Access is
       inputStream : constant InputStream_Access := InputStream_Access (inputStream_Param);
    begin
-        return Image_Package.createImage (inputStream);
+        return Image_Package.createImageFromInputStream (inputStream);
    end createImageFromInputStream;
 
    --  throws IOException, MediaException
    function createPlayerFromInputStream (This : in out MIDPUtil; inputStream_Param : access InputStream_Package.InputStream'Class; type_Id : Unbounded_String) return Player_Access is
       inputStream : constant InputStream_Access := InputStream_Access (inputStream_Param);
    begin
-        return Manager_Package.createPlayer (inputStream, type_Id);
+        return Player_Access (Manager_Package.createPlayerFromInputStream (inputStream, type_Id));
    end createPlayerFromInputStream;
 
    function appendItem (This : in out MIDPUtil; form_Param : access Form_Package.Form'Class; item_Param : access Item_Package.Item'Class) return Integer is
       form : constant Form_Access := Form_Access (form_Param);
       item : constant Item_Access := Item_Access (item_Param);
    begin
-        return form.append (item);
+        return form.appendItem (item);
    end appendItem;
 
    procedure createImageWH (This : in out MIDPUtil; width : Integer; height : Integer) is

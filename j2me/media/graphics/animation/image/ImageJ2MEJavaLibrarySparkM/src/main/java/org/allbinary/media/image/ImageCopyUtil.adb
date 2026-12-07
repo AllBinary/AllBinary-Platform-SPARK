@@ -27,11 +27,18 @@ with org.allbinary.string_Id.CommonStrings_Package; use org.allbinary.string_Id.
 with org.allbinary.string_Id.CommonStrings_Package_References;
 with org.allbinary.media.image.ImageCreationUtil_Package; use org.allbinary.media.image.ImageCreationUtil_Package;
 with org.allbinary.media.image.ImageCreationUtil_Package_References;
+with org.allbinary.util.ABHashtable_Package;
+with org.allbinary.util.ArrayUtil_Package;
+with org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.string_Id.CommonSeps_Package;
 with org.allbinary.logic.java.exception_Id.ExceptionUtil_Package;
+with org.allbinary.game.configuration.feature.Feature_Package;
+with javax.microedition.lcdui.Font_Package;
+with org.allbinary.game.configuration.feature.GameFeature_Package;
 with org.allbinary.media.image.ImageCreationUtil_Package;
 with org.allbinary.logic.communication.log.Log_Package;
 with org.allbinary.logic.communication.log.LogFormatUtil_Package;
+with org.allbinary.logic.math.MathUtil_Package;
 with org.allbinary.logic.NullUtil_Package;
 with org.allbinary.logic.string_Id.StringMaker_Package;
 with org.allbinary.logic.string_Id.StringUtil_Package;
@@ -171,8 +178,8 @@ package body org.allbinary.media.image.ImageCopyUtil_Package is
             This.logUtil.put (This.NO_COPY, ImageCopyUtil_Access'(This'Unchecked_Access), This.commonStrings.CONSTRUCTOR, Java_New_Exception ("Exception"));
             return originalImage;
         end if;
-        newWidth := Integer (((originalImage.getWidth) * (canvasScale)));
-        newHeight := Integer (((originalImage.getHeight) * (canvasScale)));
+        newWidth := Integer (((Float (originalImage.getWidth)) * (canvasScale)));
+        newHeight := Integer (((Float (originalImage.getHeight)) * (canvasScale)));
         if resize then
             if (newWidth) < (newHeight) then
                 newWidth := newHeight;

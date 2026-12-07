@@ -13,6 +13,7 @@
 --  Generated Code Do Not Modify
 
 
+with org.allbinary.graphics.color.BasicColor_Package;
 
 package body org.allbinary.graphics.paint.ProcessPaintable_Package is
 

@@ -44,8 +44,7 @@ with AllBinary_Java; use AllBinary_Java;
 limited with javax.microedition.lcdui.Graphics_Package;
 with javax.microedition.lcdui.Graphics_Package_References;
 with org.allbinary.game.input.PlayerGameInput_Package; use org.allbinary.game.input.PlayerGameInput_Package;
-limited with org.allbinary.game.input.event.GameKeyEvent_Package;
-with org.allbinary.game.input.event.GameKeyEvent_Package_References;
+with org.allbinary.game.input.event.GameKeyEvent_Package; use org.allbinary.game.input.event.GameKeyEvent_Package;
 limited with org.allbinary.game.score.displayable.HighScoresCanvas_Package;
 with org.allbinary.game.score.displayable.HighScoresCanvas_Package_References;
 
@@ -66,16 +65,6 @@ package org.allbinary.game.score.HighScoresCanvasInputProcessor_Package is
    use type Graphics_Access_Array_Access_Array;
    subtype Graphics_Access_Array_Access_Array_Access is javax.microedition.lcdui.Graphics_Package_References.Graphics_Access_Array_Access_Array_Access;
    use type Graphics_Access_Array_Access_Array_Access;
-   subtype GameKeyEvent_Access is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access;
-   use type GameKeyEvent_Access;
-   subtype GameKeyEvent_Access_Array is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access_Array;
-   use type GameKeyEvent_Access_Array;
-   subtype GameKeyEvent_Access_Array_Access is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access_Array_Access;
-   use type GameKeyEvent_Access_Array_Access;
-   subtype GameKeyEvent_Access_Array_Access_Array is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access_Array_Access_Array;
-   use type GameKeyEvent_Access_Array_Access_Array;
-   subtype GameKeyEvent_Access_Array_Access_Array_Access is org.allbinary.game.input.event.GameKeyEvent_Package_References.GameKeyEvent_Access_Array_Access_Array_Access;
-   use type GameKeyEvent_Access_Array_Access_Array_Access;
    subtype HighScoresCanvas_Access is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access;
    use type HighScoresCanvas_Access;
    subtype HighScoresCanvas_Access_Array is org.allbinary.game.score.displayable.HighScoresCanvas_Package_References.HighScoresCanvas_Access_Array;

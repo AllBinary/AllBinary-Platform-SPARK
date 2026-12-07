@@ -43,7 +43,6 @@ with javax.microedition.media.Player_Package; use javax.microedition.media.Playe
 with javax.microedition.media.PlayerListener_Package; use javax.microedition.media.PlayerListener_Package;
 with javax.microedition.media.PlayerListener_Package_References;
 with javax.microedition.media.TimeBase_Package; use javax.microedition.media.TimeBase_Package;
-with javax.microedition.media.TimeBase_Package_References;
 with org.allbinary.logic.string_Id.StringUtil_Package; use org.allbinary.logic.string_Id.StringUtil_Package;
 with org.allbinary.util.BasicArrayList_Package; use org.allbinary.util.BasicArrayList_Package;
 with org.allbinary.util.BasicArrayList_Package_References;
@@ -79,16 +78,6 @@ package body org.allbinary.media.audio.BasicPlayer_Package is
    function "=" (Left, Right : PlayerListener_Access_Array_Access_Array) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
    subtype PlayerListener_Access_Array_Access_Array_Access is javax.microedition.media.PlayerListener_Package_References.PlayerListener_Access_Array_Access_Array_Access;
    function "=" (Left, Right : PlayerListener_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.media.PlayerListener_Package_References."=";
-   subtype TimeBase_Access is javax.microedition.media.TimeBase_Package_References.TimeBase_Access;
-   function "=" (Left, Right : TimeBase_Access) return Boolean renames javax.microedition.media.TimeBase_Package_References."=";
-   subtype TimeBase_Access_Array is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array;
-   function "=" (Left, Right : TimeBase_Access_Array) return Boolean renames javax.microedition.media.TimeBase_Package_References."=";
-   subtype TimeBase_Access_Array_Access is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access;
-   function "=" (Left, Right : TimeBase_Access_Array_Access) return Boolean renames javax.microedition.media.TimeBase_Package_References."=";
-   subtype TimeBase_Access_Array_Access_Array is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access_Array;
-   function "=" (Left, Right : TimeBase_Access_Array_Access_Array) return Boolean renames javax.microedition.media.TimeBase_Package_References."=";
-   subtype TimeBase_Access_Array_Access_Array_Access is javax.microedition.media.TimeBase_Package_References.TimeBase_Access_Array_Access_Array_Access;
-   function "=" (Left, Right : TimeBase_Access_Array_Access_Array_Access) return Boolean renames javax.microedition.media.TimeBase_Package_References."=";
    subtype BasicArrayList_Access is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access;
    function "=" (Left, Right : BasicArrayList_Access) return Boolean renames org.allbinary.util.BasicArrayList_Package_References."=";
    subtype BasicArrayList_Access_Array is org.allbinary.util.BasicArrayList_Package_References.BasicArrayList_Access_Array;
@@ -146,15 +135,15 @@ package body org.allbinary.media.audio.BasicPlayer_Package is
    procedure addPlayerListener (This : in out BasicPlayer; playerListener_Param : access PlayerListener_Package.PlayerListener'Class) is
       playerListener : constant PlayerListener_Access := PlayerListener_Access (playerListener_Param);
    begin
-        if not (This.listenersList.contains (Java_Object_Access (playerListener))) then
-            This.listenersList.add (Java_Object_Access (playerListener));
+        if not (This.listenersList.contains (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener))) then
+            This.listenersList.add (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener));
         end if;
    end addPlayerListener;
 
    procedure removePlayerListener (This : in out BasicPlayer; playerListener_Param : access PlayerListener_Package.PlayerListener'Class) is
       playerListener : constant PlayerListener_Access := PlayerListener_Access (playerListener_Param);
    begin
-        This.listenersList.remove (Java_Object_Access (playerListener));
+        This.listenersList.remove (PlayerListener_Package.Java_Object_Access_From_PlayerListener (playerListener));
    end removePlayerListener;
 
    function getState (This : in out BasicPlayer) return Integer is

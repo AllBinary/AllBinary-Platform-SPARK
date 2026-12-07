@@ -456,7 +456,7 @@ package body org.allbinary.opengles.JOGL10_Package is
 
    procedure glRotatex (This : in out JOGL10; angle : Integer; x : Integer; y : Integer; z : Integer) is
    begin
-        This.gl10.glRotatef (angle, x, y, z);
+        This.gl10.glRotatef (Float (angle), Float (x), Float (y), Float (z));
    end glRotatex;
 
    procedure glSampleCoverage (This : in out JOGL10; value : Float; invert : Boolean) is
@@ -471,7 +471,7 @@ package body org.allbinary.opengles.JOGL10_Package is
 
    procedure glScalex (This : in out JOGL10; x : Integer; y : Integer; z : Integer) is
    begin
-        This.gl10.glScalef (x, y, z);
+        This.gl10.glScalef (Float (x), Float (y), Float (z));
    end glScalex;
 
    procedure glScissor (This : in out JOGL10; x : Integer; y : Integer; width : Integer; height : Integer) is

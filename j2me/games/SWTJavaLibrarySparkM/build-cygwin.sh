@@ -8,8 +8,12 @@
 #    exception handlers, goto, Unbounded_String or a runtime call other than the scalar Java bit helpers (the SPARK
 #    code is in the package bodies Pkg.Class_SPARK, see spark/JavaAsXmlToSPARK.xsl).
 # 2. GNATprove (when installed): gnatprove --mode=$SPARK_GNATPROVE_MODE (default flow) on the units with SPARK_Mode On.
-#    Found from SPARK_GNATPROVE (path of gnatprove.exe), PATH, or the Alire toolchain cache. SPARK_REQUIRE_GNATPROVE=true
-#    makes a missing GNATprove a failure.
+#    Found from SPARK_GNATPROVE (path of gnatprove.exe), PATH, or the Alire toolchain cache. A missing GNATprove is a
+#    failure (SPARK Tier 3: SPARK_REQUIRE_GNATPROVE defaults to true; SPARK_REQUIRE_GNATPROVE=false allows a build
+#    with the subset check only). SPARK_GNATPROVE_JOBS sets gnatprove -j (default 1, one process).
+# 3. Static initializers (Ada precedent: compiled, not run): Java static fields/blocks are the elaboration code of the
+#    package bodies; every unit is compiled like Ada, and the count line "SPARK static initializers compiled: N" gives
+#    the compiled package bodies whose elaboration part has a statement other than null.
 # Builds the generated Ada sources with the Cygwin GNAT toolchain.
 # The ADA converter generates .adb files that contain only the package body.
 # The ADS converter generates .ads files that contain only the package spec.
@@ -255,10 +259,17 @@ if [ -n "$gnatprove_exe" ] && [ -x "$gnatprove_exe" ]; then
     if [ "${#spark_units[@]}" -gt 0 ]; then
         prove_dir="$object_dir/gnatprove"
         rm -rf "$prove_dir"
-        mkdir -p "$prove_dir/obj"
-        split_windows="$(cygpath -m "$split_dir")"
-        dependency_windows="$(cygpath -m "$dependency_split_dir")"
-        cat > "$prove_dir/spark_check.gpr" << GPR
+        mkdir -p "$prove_dir"
+        # GNATprove runs on copies of the split sources in a short Cygwin /tmp folder and writes its objects there: under a
+        # deep target folder a Windows path of a long unit name passed 260 characters (gnat2why failed to spawn with
+        # ERRNO = 2, or reported an invalid path name).
+        prove_work="$(mktemp -d /tmp/spark_prove.XXXXXX)"
+        mkdir -p "$prove_work/obj" "$prove_work/s" "$prove_work/d"
+        cp -R "$split_dir"/. "$prove_work/s/"
+        cp -R "$dependency_split_dir"/. "$prove_work/d/"
+        split_windows="$(cygpath -m "$prove_work/s")"
+        dependency_windows="$(cygpath -m "$prove_work/d")"
+        cat > "$prove_work/spark_check.gpr" << GPR
 project Spark_Check is
    for Source_Dirs use ("$split_windows", "$dependency_windows");
    for Object_Dir use "obj";
@@ -281,22 +292,43 @@ GPR
             SPARK_RTS="$default_rts"
         fi
         runtime_dir="${SPARK_RTS:-$(cygpath -m "$(dirname "$(gcc -print-file-name=adainclude)")")}"
-        if (cd "$prove_dir" && "$gnatprove_exe" -P spark_check.gpr --RTS="$runtime_dir" --mode="${SPARK_GNATPROVE_MODE:-flow}" --checks-as-errors=on --report=fail -j0 -u "${unit_names[@]}") > "$prove_log" 2>&1 \
+        cp "$prove_work/spark_check.gpr" "$prove_dir/"
+        if (cd "$prove_work" && "$gnatprove_exe" -P spark_check.gpr --RTS="$runtime_dir" --mode="${SPARK_GNATPROVE_MODE:-flow}" --checks-as-errors=on --report=fail -j"${SPARK_GNATPROVE_JOBS:-1}" -u "${unit_names[@]}") > "$prove_log" 2>&1 \
             && ! grep -qE '^ *(error|high|medium):' "$prove_log"; then
             echo "GNATprove ${SPARK_GNATPROVE_MODE:-flow}: ${#spark_units[@]} units passed"
         else
             cat "$prove_log" >&2
             failures+=("gnatprove")
         fi
+        rm -rf "${prove_work:?}"
     else
         echo "GNATprove: no SPARK_Mode On units in this module"
     fi
 else
     echo "GNATprove not run (not installed or SPARK_GNATPROVE=none): only the SPARK subset check ran"
-    if [ "${SPARK_REQUIRE_GNATPROVE:-false}" = "true" ]; then
+    if [ "${SPARK_REQUIRE_GNATPROVE:-true}" = "true" ]; then
         failures+=("gnatprove not installed")
     fi
 fi
+
+# Static initializers (SPARK Tier 3; Ada precedent: compiled with the unit, not run): a compiled package body whose
+# elaboration part (begin ... end Pkg;) has a statement other than null holds the class's Java static initialization.
+static_initializers=0
+static_statements=0
+for index in "${!units[@]}"; do
+    source="${units[$index]}"
+    case "$source" in
+        *.adb) ;;
+        *) continue ;;
+    esac
+    [ "$(cat "$compile_log_dir/$index.status" 2> /dev/null)" = "0" ] || continue
+    count="$(sed -n '/^begin[[:space:]]*$/,/^end [A-Za-z0-9_.]*;[[:space:]]*$/p' "$source" | sed 's/--.*$//' | grep -vE '^begin[[:space:]]*$|^end [A-Za-z0-9_.]*;[[:space:]]*$|^[[:space:]]*(null;)?[[:space:]]*$' | grep -c ';')"
+    if [ "$count" -gt 0 ]; then
+        static_initializers=$((static_initializers + 1))
+        static_statements=$((static_statements + count))
+    fi
+done
+echo "SPARK static initializers compiled: $static_initializers ($static_statements statements)"
 
 echo "SPARK (Ada) units compiled: ${#objects[@]}"
 if [ "${#failures[@]}" -gt 0 ]; then

@@ -70,7 +70,7 @@ package org.allbinary.android.input.motion.button.TouchButtonAndroidResources_Pa
 
    procedure Initialize (This : in out TouchButtonAndroidResources'Class);
    function Create return TouchButtonAndroidResources_Access;
-   procedure init (This : in out TouchButtonAndroidResources);
+   procedure init_Method (This : in out TouchButtonAndroidResources);
 
 end org.allbinary.android.input.motion.button.TouchButtonAndroidResources_Package;
 

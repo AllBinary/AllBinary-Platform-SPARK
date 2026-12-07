@@ -63,7 +63,7 @@
         <module>../../../../work/j2me/media/graphics/FormJSEJavaLibrarySparkM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibrarySparkM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibrarySparkM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibrarySparkM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibrarySparkM</module>-->
 

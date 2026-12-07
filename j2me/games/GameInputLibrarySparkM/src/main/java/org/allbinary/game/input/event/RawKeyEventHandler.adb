@@ -119,29 +119,29 @@ package body org.allbinary.game.input.event.RawKeyEventHandler_Package is
    procedure addListenerSingleThreaded (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        if not (This.eventListenerInterfaceList.contains (Java_Object_Access (eventListenerInterface))) then
-            This.eventListenerInterfaceList.add (Java_Object_Access (eventListenerInterface));
+        if not (This.eventListenerInterfaceList.contains (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface))) then
+            This.eventListenerInterfaceList.add (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
         end if;
    end addListenerSingleThreaded;
 
    procedure addListener (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        if not (This.eventListenerInterfaceList.contains (Java_Object_Access (eventListenerInterface))) then
-            This.eventListenerInterfaceList.add (Java_Object_Access (eventListenerInterface));
+        if not (This.eventListenerInterfaceList.contains (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface))) then
+            This.eventListenerInterfaceList.add (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
         end if;
    end addListener;
 
    procedure removeListenerSingleThreaded (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        This.eventListenerInterfaceList.remove (Java_Object_Access (eventListenerInterface));
+        This.eventListenerInterfaceList.remove (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
    end removeListenerSingleThreaded;
 
    procedure removeListener (This : in out RawKeyEventHandler; eventListenerInterface_Param : access RawKeyEventListener_Package.RawKeyEventListener'Class) is
       eventListenerInterface : constant RawKeyEventListener_Access := RawKeyEventListener_Access (eventListenerInterface_Param);
    begin
-        This.eventListenerInterfaceList.remove (Java_Object_Access (eventListenerInterface));
+        This.eventListenerInterfaceList.remove (RawKeyEventListener_Package.Java_Object_Access_From_RawKeyEventListener (eventListenerInterface));
    end removeListener;
 
    --  throws Exception
